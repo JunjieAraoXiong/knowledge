@@ -2,6 +2,8 @@
 
 Presentation materials by **Junjie Xiong** for Math 199, introducing stochastic integration and its connection to mathematical finance.
 
+For the course notes, open the [complete study guide](study-guide/Math-199-Study-Guide.pdf) or [choose a section](study-guide/#sections). The presentation materials are listed below.
+
 ## Materials
 
 | Resource | Description |
@@ -21,7 +23,7 @@ Presentation materials by **Junjie Xiong** for Math 199, introducing stochastic 
 
 ## Notebook demonstrations
 
-1. **Quadratic variation:** compare the sum of squared Brownian increments with the time horizon as the partition changes
+1. **Quadratic variation:** choose $n$ intervals and compare the sum of the $n$ squared increments with $T$. The path plot marks $n+1$ points.
 2. **Random-walk scaling:** visualize the connection between scaled random walks and Brownian motion
 3. **Geometric Brownian motion:** toggle the Itô correction and compare the resulting paths
 4. **Stock-data example:** download recent price data and visualize prices and log returns
@@ -49,7 +51,17 @@ Run the setup cell first, then the demonstration cells in order. If you skip `yf
 
 For standard Brownian motion starting at zero:
 
-- **Quadratic variation:** the sum of squared increments converges to the elapsed time
+- **Quadratic variation:** for deterministic partitions $\Pi$ of $[0,T]$ whose mesh $|\Pi|$ tends to zero, $Q_\Pi=\sum_j(\Delta B_j)^2$ converges to $T$ in $L^2$.
 - **Itô's lemma:** `df(B_t) = f′(B_t) dB_t + ½ f″(B_t) dt`
 - **Brownian integral:** `∫₀ᵗ B_s dB_s = ½(B_t² - t)`
 - **Geometric Brownian motion:** `S_t = S_0 exp((μ - σ²/2)t + σB_t)`
+
+## Why the error can increase in Demo 1
+
+Let $h_j$ be the length of interval $j$ and $|\Pi|=\max_j h_j$. Rounding the sample indices can make the intervals unequal. The expected height of bar $j$ is $h_j$, and $T/n$ is the average interval length. Independence and the Gaussian fourth moment give
+
+$$
+\mathbb E[(Q_\Pi-T)^2]=2\sum_j h_j^2\le 2T|\Pi|\to0.
+$$
+
+This is a mean over paths. On the displayed path with seed 42 and $T=1$, moving from 15 to 20 intervals changes the sum from $1.050744$ to $0.840244$. The observed error increases even though the mesh gets smaller. See [lecture §10.2](full_lecture_stochastic_calculus.pdf#page=17) for the proof.

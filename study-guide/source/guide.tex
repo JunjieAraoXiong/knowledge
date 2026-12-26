@@ -207,10 +207,7 @@ The reversed promise says one integer must work for \emph{every} tolerance. To d
 \]
 Negate one quantifier at a time, switching every to some and some to every, then negate the final condition. Keep the allowed values unchanged.
 
-\subhead{Try it}
-Negate the claim that every real number \(x\) satisfies \(x^2>x\). Give a number that proves your negation.
-
-\takeaway{\textbf{Check.} There exists \(x\in\mathbb R\) with \(x^2\le x\). The choice \(x=1\) works because equality counts. A single such witness is a counterexample to the universal claim.}
+\takeaway{\textbf{Try it.} Negate the claim that every real number \(x\) satisfies \(x^2>x\). Give a number that proves your negation. \textbf{Answer.} There exists \(x\in\mathbb R\) with \(x^2\le x\). The choice \(x=1\) works because equality counts. A single such witness is a counterexample to the universal claim.}
 
 The same words describe membership in sets. Belonging to a union requires membership in \emph{some} set, while belonging to an intersection requires membership in \emph{every} set.
 
@@ -250,10 +247,7 @@ Write \(C\subseteq D\) when every element of \(C\) belongs to \(D\). Two sets ar
 \]
 Since this holds for arbitrary \(x\), the two sets coincide.
 
-\subhead{Try it}
-An index \(n\) labels a set in a list. The large symbols \(\bigcup\) and \(\bigcap\) take the union and intersection over all the indicated indices. For \(A_n=(0,1/n]\), find \(\bigcup_{n\ge1}A_n\) and \(\bigcap_{n\ge1}A_n\).
-
-\takeaway{\textbf{Check.} The sets shrink from \(A_1=(0,1]\), so their union is \((0,1]\). Zero belongs to none of them. For every \(x>0\), choose \(n>1/x\). Then \(x>1/n\), so \(x\notin A_n\). The intersection is empty, written \(\varnothing\).}
+\takeaway{\textbf{Try it.} An index \(n\) labels a set in a list. The large symbols \(\bigcup\) and \(\bigcap\) take the union and intersection over all the indicated indices. For \(A_n=(0,1/n]\), find \(\bigcup_{n\ge1}A_n\) and \(\bigcap_{n\ge1}A_n\). \textbf{Answer.} The sets shrink from \(A_1=(0,1]\), so their union is \((0,1]\). Zero belongs to none of them. For every \(x>0\), choose \(n>1/x\). Then \(x>1/n\), so \(x\notin A_n\). The intersection is empty, written \(\varnothing\).}
 
 That last choice of \(n\) turns an inequality into a proof. The next lesson shows how to decide which assumptions to start with.
 
@@ -278,10 +272,7 @@ For a claim about every positive integer, prove the first case and show how each
 \]
 That is the proposed formula with \(n+1\) in place of \(n\), completing the induction.
 
-\subhead{Try it}
-Use the same two steps to prove \(1+3+\cdots+(2n-1)=n^2\).
-
-\takeaway{\textbf{Check.} At \(n=1\), \(1=1^2\). Assuming the first \(n\) odd numbers sum to \(n^2\), add \(2(n+1)-1=2n+1\). The new total is \(n^2+2n+1=(n+1)^2\).}
+\takeaway{\textbf{Try it.} Use the same two steps to prove \(1+3+\cdots+(2n-1)=n^2\). \textbf{Answer.} At \(n=1\), \(1=1^2\). Assuming the first \(n\) odd numbers sum to \(n^2\), add \(2(n+1)-1=2n+1\). The new total is \(n^2+2n+1=(n+1)^2\).}
 
 Induction builds a proof forward. When solving an equation such as \(x^2=4\), we can also work backward from a specified output to the set of possible inputs. This is the idea behind inverse images.
 
@@ -313,10 +304,7 @@ A condition on \(f(x)\) can be tested one piece at a time. For \(B,C\subseteq Y\
 \]
 Replacing \emph{and} by \emph{or} proves the union rule. The argument works for any number of sets. Similarly, \(f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)\).
 
-\subhead{Try it}
-Let \(g(y)=y+1\). Find the preimage of \((-\infty,5]\) under \(g\circ f\), where \((g\circ f)(x)=g(f(x))\) and \(f(x)=x^2\) on \(\mathbb R\).
-
-\takeaway{\textbf{Check.} First solve \(y+1\le5\), giving \(y\le4\). Then solve \(x^2\le4\), giving \([-2,2]\). In general \((g\circ f)^{-1}(B)=f^{-1}(g^{-1}(B))\).}
+\takeaway{\textbf{Try it.} Let \(g(y)=y+1\). Find the preimage of \((-\infty,5]\) under \(g\circ f\), where \((g\circ f)(x)=g(f(x))\) and \(f(x)=x^2\) on \(\mathbb R\). \textbf{Answer.} First solve \(y+1\le5\), giving \(y\le4\). Then solve \(x^2\le4\), giving \([-2,2]\). In general \((g\circ f)^{-1}(B)=f^{-1}(g^{-1}(B))\).}
 
 We can now ask whether a function from the positive integers can reach every member of a given set. That question defines countability.
 
@@ -347,10 +335,7 @@ Suppose \(x_1,x_2,\ldots\) lists every real number in \((0,1)\). Write each numb
 
 Then \(y\in(0,1)\) and \(y\ne x_n\) for every \(n\), since their \(n\)th digits differ. The choice of decimals rules out two spellings of the same number. This contradiction proves the interval is \textbf{uncountable}.
 
-\subhead{Try it}
-Can you list every finite string made of zeros and ones?
-
-\takeaway{\textbf{Check.} Yes. List the empty string, then strings of length \(1\), then length \(2\), and so on. Each group of length \(k\) contains only \(2^k\) strings. Every finite string eventually appears.}
+\takeaway{\textbf{Try it.} Can you list every finite string made of zeros and ones? \textbf{Answer.} Yes. List the empty string, then strings of length \(1\), then length \(2\), and so on. Each group of length \(k\) contains only \(2^k\) strings. Every finite string eventually appears.}
 
 Countability tells us whether a list can exhaust a set. To locate its edges on the real line we need bounds, even when the set omits its endpoints.
 
@@ -373,10 +358,7 @@ A subcover is a selection from the original collection that still covers the tar
 
 The finite cover through \(t\), together with \((u,v)\), now covers through \(s\). If \(s<b\), it even covers through a point strictly between \(s\) and \(\min(v,b)\), contradicting the upper bound. Hence \(s=b\), and the finite selection covers the entire interval.
 
-\subhead{Try it}
-Why does the proof fail on \((0,1]\)? Consider the covering intervals \((1/n,2)\) for \(n\ge2\).
-
-\takeaway{\textbf{Check.} Each \(x>0\) in the set lies in an interval with \(n>1/x\). A finite selection has a largest index \(N\) and misses \(1/N\). There is no left endpoint in the set from which to start the proof.}
+\takeaway{\textbf{Try it.} Why does the proof fail on \((0,1]\)? Consider the covering intervals \((1/n,2)\) for \(n\ge2\). \textbf{Answer.} Each \(x>0\) in the set lies in an interval with \(n>1/x\). A finite selection has a largest index \(N\) and misses \(1/N\). There is no left endpoint in the set from which to start the proof.}
 
 Bounds also tell us where an increasing sequence must settle. The key step is again finding one value within \(\varepsilon\) of the supremum.
 
@@ -406,10 +388,7 @@ Conversely, a real Cauchy sequence is bounded. Its tail lies within \(1\) of one
 \]
 As the tail shrinks, \(\ell_n\) increases and \(u_n\) decreases, so both converge. Their limits are called the \(\liminf\) and \(\limsup\). In a sufficiently late tail, \(x_j\le x_k+\varepsilon\) for every pair \(j,k\ge n\). Take the supremum over \(j\), then the infimum over \(k\), giving \(u_n\le\ell_n+\varepsilon\). Since \(\varepsilon\) is arbitrary, the limits agree. Since \(\ell_n\le x_n\le u_n\), the terms \(x_n\) converge to that same number.
 
-\subhead{Try it}
-Find both tail limits of \(x_n=(-1)^n\). Is this sequence Cauchy?
-
-\takeaway{\textbf{Check.} Every tail contains \(1\) and \(-1\). Its lower bound is \(-1\), its upper bound is \(1\), and the gap stays \(2\). The Cauchy condition fails even with \(\varepsilon=1\).}
+\takeaway{\textbf{Try it.} Find both tail limits of \(x_n=(-1)^n\). Is this sequence Cauchy? \textbf{Answer.} Every tail contains \(1\) and \(-1\). Its lower bound is \(-1\), its upper bound is \(1\), and the gap stays \(2\). The Cauchy condition fails even with \(\varepsilon=1\).}
 
 We will use these limits both in calculations and in tests for infinite sums.
 
@@ -446,7 +425,7 @@ The statement \(a_n\to+\infty\) means for every real \(M\) there is an \(N\) wit
 \subhead{Try the rules on a fraction}
 Divide top and bottom of \((3n-1)/(2n+5)\) by \(n\). The new numerator \(3-1/n\) tends to \(3\) and the new denominator \(2+5/n\) tends to \(2\), so the ratio tends to \(3/2\).
 
-\takeaway{\textbf{Try it.} Does dividing two sequences that both tend to zero force a limit of zero? \textbf{Check.} Take \(a_n=1/n\) and \(b_n=1/n^2\). The ratio equals \(n\) and grows without bound.}
+\takeaway{\textbf{Try it.} Does dividing two sequences that both tend to zero force a limit of zero? \textbf{Answer.} Take \(a_n=1/n\) and \(b_n=1/n^2\). The ratio equals \(n\) and grows without bound.}
 
 Next we apply these rules to a formula for a running total with more and more terms.
 
@@ -477,10 +456,7 @@ These late blocks violate the Cauchy condition. The partial sums are increasing,
 \subhead{What if the signs change?}
 A series converges \textbf{absolutely} when \(\sum |a_k|\) is finite. Then \(\big|\sum_{k=n+1}^m a_k\big|\le\sum_{k=n+1}^m|a_k|\), so the Cauchy test gives convergence of the original series too.
 
-\subhead{Try it}
-Sum \(\sum_{k=1}^{\infty}1/[k(k+1)]\) by splitting each term into two fractions.
-
-\takeaway{\textbf{Check.} Since \(1/[k(k+1)]=1/k-1/(k+1)\), the partial sum telescopes to \(1-1/(n+1)\). Its limit is \(1\).}
+\takeaway{\textbf{Try it.} Sum \(\sum_{k=1}^{\infty}1/[k(k+1)]\) by splitting each term into two fractions. \textbf{Answer.} Since \(1/[k(k+1)]=1/k-1/(k+1)\), the partial sum telescopes to \(1-1/(n+1)\). Its limit is \(1\).}
 
 Many terms we will sum come from exponential growth or periodic motion. We first learn to read the functions that describe these patterns.
 
@@ -510,7 +486,7 @@ On a circle of radius one, start at \((1,0)\) and travel a signed distance \(t\)
 
 The circle equation gives \(\cos^2 t+\sin^2 t=1\), where \(\cos^2 t\) means \((\cos t)^2\). Each coordinate stays between \(-1\) and \(1\). This bound will control errors in approximations.
 
-\takeaway{\textbf{Try it.} When does \(e^{-3t}\) first fall to \(1/2\)? \textbf{Check.} Take logs to get \(-3t=\log(2^{-1})=-\log2\), so \(t=(\log2)/3\). The negative exponent makes the factor decrease.}
+\takeaway{\textbf{Try it.} When does \(e^{-3t}\) first fall to \(1/2\)? \textbf{Answer.} Take logs to get \(-3t=\log(2^{-1})=-\log2\), so \(t=(\log2)/3\). The negative exponent makes the factor decrease.}
 
 \lesson{Continuity and derivatives}{Foundations \(\cdot\) Local change}
 Let \(a\) have other domain points arbitrarily close to it. Write \(f(x)\to L\) as \(x\to a\) when every \(\varepsilon>0\) admits a \(\delta>0\) such that \(0<|x-a|<\delta\) implies \(|f(x)-L|<\varepsilon\). The condition tests nearby inputs in the domain and skips \(a\) itself. The function is \textbf{continuous} at \(a\) when it is defined there and this limit equals \(f(a)\). At an isolated domain point continuity holds automatically. The limit rules for sequences apply here too, using the smaller of two input tolerances \(\delta\) so both estimates hold.
@@ -538,10 +514,7 @@ Derivatives distribute over sums and constant multiples. Constants have derivati
  \underbrace{(f\circ g)'(x)=f'(g(x))g'(x)}_{\text{chain rule}} .
 \]
 
-\subhead{Try it}
-Differentiate \(x e^{-x^2}\). Which factor requires the chain rule?
-
-\takeaway{\textbf{Check.} The exponential contains an inner function \(-x^2\), so its derivative is \(-2xe^{-x^2}\). The product rule gives \(e^{-x^2}-2x^2e^{-x^2}=(1-2x^2)e^{-x^2}\).}
+\takeaway{\textbf{Try it.} Differentiate \(x e^{-x^2}\). Which factor requires the chain rule? \textbf{Answer.} The exponential contains an inner function \(-x^2\), so its derivative is \(-2xe^{-x^2}\). The product rule gives \(e^{-x^2}-2x^2e^{-x^2}=(1-2x^2)e^{-x^2}\).}
 
 We next derive the two rules and use slopes to control the change over a whole interval.
 
@@ -575,7 +548,7 @@ At an interior maximum, slopes from the left are nonnegative and those from the 
 \subhead{Use the rate bound}
 Let \(F\) record distance in kilometers with time in hours. Under the theorem's hypotheses, \(F'\le60\) bounds the distance traveled in \(1/6\) hour by \(60/6=10\) kilometers.
 
-\takeaway{\textbf{Try it.} If \(F'=G'\) throughout an interval, what can \(F-G\) be? \textbf{Check.} Apply the theorem between any two points to \(F-G\). Its change is zero, so it is constant. This explains why antiderivatives can differ by a constant.}
+\takeaway{\textbf{Try it.} If \(F'=G'\) throughout an interval, what can \(F-G\) be? \textbf{Answer.} Apply the theorem between any two points to \(F-G\). Its change is zero, so it is constant. This explains why antiderivatives can differ by a constant.}
 
 \lesson{From rectangles to antiderivatives}{Foundations \(\cdot\) Area and accumulation}
 Suppose water flows into a tank at \(2t\) liters per minute during the first minute. Over a short time of width \(\Delta t\), a nearly constant rate contributes about \(\text{rate}\times\Delta t\) liters. We can trap the total between two estimates that approach the same number.
@@ -599,10 +572,7 @@ This is the average height over the short interval. If \(f\) is continuous at \(
 
 If \(G'=f\), then \(G-F\) is constant by the mean value theorem. Since \(F(a)=0\), this constant is \(G(a)\). Hence \(F(b)=G(b)-G(a)\). For \(f(t)=2t\) we can take \(G(t)=t^2\), recovering \(1^2-0^2=1\).
 
-\subhead{Try it}
-What if the rate were \(3t^2\) and the measurement started at \(t=1\) and ended at \(t=2\)?
-
-\takeaway{\textbf{Check.} The derivative of \(t^3\) is \(3t^2\), so the total is \(2^3-1^3=7\). The next step is to recognize antiderivatives when several functions appear together.}
+\takeaway{\textbf{Try it.} What if the rate were \(3t^2\) and the measurement started at \(t=1\) and ended at \(t=2\)? \textbf{Answer.} The derivative of \(t^3\) is \(3t^2\), so the total is \(2^3-1^3=7\). The next step is to recognize antiderivatives when several functions appear together.}
 
 \lesson{Integrals and infinite intervals}{Foundations \(\cdot\) Accumulated change}
 The \textbf{fundamental theorem of calculus} turns the area argument into a recipe. For continuous \(f\) on \([a,b]\), find an antiderivative \(G\), meaning \(G'=f\), then subtract its endpoint values.
@@ -627,10 +597,7 @@ For continuously differentiable \(u,v\), integrate \((uv)'=u'v+uv'\) and rearran
 \subhead{An improper integral takes a limit}
 Write \(\int_0^\infty f=\lim_{R\to\infty}\int_0^R f\). Convergence to \(L\) requires every tolerance \(\varepsilon>0\) to hold for all real \(R\) beyond some threshold, meaning \(\big|\int_0^R f-L\big|<\varepsilon\). In the example above the limit is \(1\). Indeed \(e^x=1+\int_0^x e^t\,dt\ge1+x\) for \(x\ge0\). Substitute this bound for \(e^t\) in the integral to get \(e^R\ge1+R+R^2/2\). Thus \(0\le(R+1)e^{-R}\le2(R+1)/R^2\to0\) as \(R\) grows beyond every bound. For an unbounded integrand at zero use \(\lim_{\eta\downarrow0}\int_\eta^1 f\), approaching zero with positive \(\eta\). On the whole line, split at zero and require both tails to converge separately.
 
-\subhead{Try it}
-Do \(\int_1^\infty x^{-2}\,dx\) and \(\int_1^\infty x^{-1}\,dx\) both converge?
-
-\takeaway{\textbf{Check.} The first gives \([-1/x]_1^R=1-1/R\to1\). The second gives \([\log x]_1^R=\log R\to\infty\). Both integrands tend to zero, yet only the first has finite area.}
+\takeaway{\textbf{Try it.} Do \(\int_1^\infty x^{-2}\,dx\) and \(\int_1^\infty x^{-1}\,dx\) both converge? \textbf{Answer.} The first gives \([-1/x]_1^R=1-1/R\to1\). The second gives \([\log x]_1^R=\log R\to\infty\). Both integrands tend to zero, yet only the first has finite area.}
 
 We next estimate the size of an error after dividing by a small quantity.
 
@@ -876,7 +843,7 @@ For a sequence of measurable sets, write \(A_n\uparrow A\) when \(A_n\subseteq A
 \]
 For \(A_n\downarrow A\), the sets decrease to their intersection. If \(\mu(A_1)<\infty\), apply the increasing result to \(A_1\setminus A_n\uparrow A_1\setminus A\) and subtract from \(\mu(A_1)\) to get \(\mu(A_n)\downarrow\mu(A)\). Without finiteness, the rays \([n,\infty)\) all have infinite length yet decrease to \(\varnothing\).
 
-\takeaway{\textbf{Try it.} A point mass \(\delta_a\) gives a set value \(1\) if it contains \(a\) and \(0\) otherwise. Why is this a measure? \textbf{Check.} The empty set has value zero. In a disjoint union at most one set contains \(a\), so the sum gives the right answer. Moving a set can change its mass, since \(\delta_0(\{0\})=1\) and \(\delta_0(\{1\})=0\).}
+\takeaway{\textbf{Try it.} A point mass \(\delta_a\) gives a set value \(1\) if it contains \(a\) and \(0\) otherwise. Why is this a measure? \textbf{Answer.} The empty set has value zero. In a disjoint union at most one set contains \(a\), so the sum gives the right answer. Moving a set can change its mass, since \(\delta_0(\{0\})=1\) and \(\delta_0(\{1\})=0\).}
 
 \lesson{Tracking a point through a sequence of sets}{Set limits \enspace / \enspace After countable additivity}
 Imagine a row of lamps, one for each $x$ in a set $\Omega$. At time $n$ the lamps in $A_n$ light up. Some eventually stay on. Others keep flashing. Both behaviors can be described using countable unions and intersections.
@@ -929,7 +896,7 @@ In fact open intervals suffice. Given \(x\in U\), choose rationals \(p,q\) with 
 \subhead{Boxes in more dimensions}
 A point of \(\mathbb R^d\) is a list of \(d\) coordinates. A box \(\prod_{k=1}^d[a_k,b_k]\) contains the points satisfying \(a_k\le x_k\le b_k\) for every \(k\). For example \([0,2]\times[1,4]\) is a rectangle of area \(2\cdot3=6\). In \(\mathbb R^d\), an open set contains a small open box around each of its points. Closed boxes are Borel and generate all Borel sets. Indeed, the same rational argument covers every open set by countably many closed boxes lying inside it.
 
-\takeaway{\textbf{Try it.} Is \((2,5]\) Borel? \textbf{Check.} Yes. Subtract the open ray \((5,\infty)\) from \((2,\infty)\). We next need a measure that assigns consistent lengths to all these sets.}
+\takeaway{\textbf{Try it.} Is \((2,5]\) Borel? \textbf{Answer.} Yes. Subtract the open ray \((5,\infty)\) from \((2,\infty)\). We next need a measure that assigns consistent lengths to all these sets.}
 
 \lesson{From outer measure to Lebesgue measure}{Worksheet 1 \(\cdot\) 5 \quad Worksheet 2}
 A set \(E\subseteq\mathbb R\) is \textbf{Lebesgue measurable} if every test set \(A\subseteq\mathbb R\) satisfies the Carath\'eodory criterion
@@ -995,7 +962,7 @@ For a sequence of passing sets remove the earlier sets from each one. We get dis
 \]
 Let \(n\to\infty\). The sum dominates \(\mu^*(A\cap U)\) by countable subadditivity. Thus \(U\) passes and we have a \(\sigma\)-algebra.
 
-\takeaway{\textbf{Try it.} Obtain \((a,b)\) from the rays above. \textbf{Check.} The union of \((-\infty,b-1/n]\) over \(n\ge1\) is \((-\infty,b)\). Remove \((-\infty,a]\). Since open intervals generate the Borel sets, all Borel sets pass.}
+\takeaway{\textbf{Try it.} Obtain \((a,b)\) from the rays above. \textbf{Answer.} The union of \((-\infty,b-1/n]\) over \(n\ge1\) is \((-\infty,b)\). Remove \((-\infty,a]\). Since open intervals generate the Borel sets, all Borel sets pass.}
 
 \lesson{What a measurement can detect}{Measurable functions \enspace / \enspace Before integration}
 A set can pass a measurability test. A function passes a related test when every question about its output can be translated into a measurable question about the input. Start with a sensor that distinguishes only two groups of outcomes.
@@ -1078,7 +1045,7 @@ The expression on the right converges by continuity of measure from below on eac
 
 Approximate \(u,v\ge0\) from below by increasing simple functions \(s_n,t_n\). Their sums increase to \(u+v\), so \(\int(s_n+t_n)=\int s_n+\int t_n\) passes to the limit. Constant multiples work similarly. For integrable signed functions, splitting into positive and negative parts gives \textbf{linearity}, \(\int(au+bv)=a\int u+b\int v\) for real constants \(a,b\).
 
-\takeaway{\textbf{Try it.} Why use \(c<1\)? \textbf{Check.} If \(f_n=1-1/n\) and \(s=f=1\), the sequence never reaches \(s\), yet eventually exceeds every fixed \(c<1\).}
+\takeaway{\textbf{Try it.} Why use \(c<1\)? \textbf{Answer.} If \(f_n=1-1/n\) and \(s=f=1\), the sequence never reaches \(s\), yet eventually exceeds every fixed \(c<1\).}
 
 \lesson{Pointwise, uniform and almost everywhere}{Limits of functions \enspace / \enspace Before convergence theorems}
 Let $f_n(x)=x^n$ on $[0,1]$. Each graph passes through $(1,1)$ as the rest sinks toward the axis.
@@ -1189,7 +1156,7 @@ Changing the order changes the bounds. In both descriptions the outer variable r
 
 For signed heights, the two orders can disagree. On pairs of positive integers with counting measure, assign \(+1\) at \((i,i)\), \(-1\) at \((i,i+1)\), and zero elsewhere. Each row sums to zero. The first column sums to one, the others to zero. The two orders give \(0\) and \(1\). The sum of absolute values is infinite, so the hypothesis of Fubini's theorem fails.
 
-\takeaway{\textbf{Try it.} What if the height is \(1\) on \(T\)? \textbf{Check.} The vertical slice contributes \(x\), so the area is \(\int_0^1 x\,dx=1/2\). Horizontal slices give the same value from \(\int_0^1(1-y)\,dy\).}
+\takeaway{\textbf{Try it.} What if the height is \(1\) on \(T\)? \textbf{Answer.} The vertical slice contributes \(x\), so the area is \(\int_0^1 x\,dx=1/2\). Horizontal slices give the same value from \(\int_0^1(1-y)\,dy\).}
 
 \lesson{Weighted sums and iterated integrals}{Integration notes \enspace / \enspace Lawler 3.2.1, ordinary integrals}
 A partition $\pi$ gives points $a=t_0<\cdots<t_n=b$, widths $\Delta t_j=t_j-t_{j-1}$ and mesh $|\pi|=\max_j\Delta t_j$. A Riemann sum weights each sample $f(\xi_j)$ by its width. A Riemann--Stieltjes sum uses the change in $G$ instead. For continuous $f$ and nondecreasing $G$ the limit exists as the mesh shrinks,
@@ -3582,18 +3549,20 @@ Consider taking whichever of $S_1$ and $S_2$ is larger. This chooses time one pr
 \takeaway{\textbf{Try it.} Can you stop at the first visit to $-2$, with a deadline of ten steps? \textbf{Answer.} Yes. Before the deadline you can check the whole observed path for that visit. At step ten you know the game is over in every case.}
 
 \lesson{Stopping a fair game}{Lawler 1.2--1.3 \enspace / \enspace Wan 1.3 \enspace / \enspace Igusa 5.3}
-\setlength{\baselineskip}{14.3pt}\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}In discrete time a stopping time $T$ takes values in $\{0,1,\ldots\}\cup\{\infty\}$. It satisfies $\{T\le n\}\in\FF_n$ for every $n$. The first visit to zero qualifies. The last zero before a future deadline generally requires knowing what happens next.
-\subhead{Prove the bounded version first}
-Suppose $T\le N$ for a fixed integer $N$. Our goal is $\EE M_T=\EE M_0$ for a martingale $M$. Write $\Delta M_k=M_k-M_{k-1}$. A player receives this increment exactly when the game is still running at the start of round $k$. Thus
+\setlength{\baselineskip}{14.3pt}\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}In discrete time a stopping time $T$ takes values in $\{0,1,\ldots\}\cup\{\infty\}$. It satisfies $\{T\le n\}\in\FF_n$ for every $n$. By round $n$ you know whether you have stopped. The first visit to zero qualifies. The last zero before a future deadline generally requires knowing what happens next.
+\subhead{Prove the bounded stopping theorem}
+\textbf{Claim.} If $T\le N$ for a fixed integer $N$ and $M$ is a martingale, then $\EE M_T=\EE M_0$.
+
+\textbf{Proof.} Write $\Delta M_k=M_k-M_{k-1}$ and $k\wedge T=\min(k,T)$. The player receives $\Delta M_k$ exactly when the game is still running at the start of round $k$. Thus
 \[
  M_{k\wedge T}-M_{(k-1)\wedge T}=\ind_{\{T\ge k\}}\Delta M_k.
 \]
-The indicator is known before the round because $\{T\ge k\}=\{T\le k-1\}^c$. The martingale property now gives
+The indicator is known before the round because $\{T\ge k\}=\{T\le k-1\}^c$. Pull it outside the conditional mean and use the martingale property.
 \[
  \EE[\ind_{\{T\ge k\}}\Delta M_k\mid\FF_{k-1}]
  =\ind_{\{T\ge k\}}\,\EE[\Delta M_k\mid\FF_{k-1}]=0.
 \]
-Take expectations and add the $N$ equalities. The left sides telescope to $\EE[M_{N\wedge T}-M_0]$. Since $N\wedge T=T$, the claim follows. For unbounded $T$, the same calculation gives $\EE M_{n\wedge T}=\EE M_0$ for every finite $n$.
+Take expectations and sum over $k=1,\ldots,N$. The left sides telescope to $\EE[M_{N\wedge T}-M_0]$. Since $N\wedge T=T$, the claim follows. For unbounded $T$, the same calculation gives $\EE M_{n\wedge T}=\EE M_0$ for every finite $n$.
 \subhead{What lets us send the deadline to infinity?}
 Assume $T<\infty$ almost surely. Then $M_{n\wedge T}$ eventually equals $M_T$ on almost every path. To track what happens to the means, write
 \[
@@ -3613,17 +3582,18 @@ Use independent fair tosses. Bet one unit on heads. After each loss double the n
 \takeaway{The first win occurs almost surely and the terminal gain is $1$. The tail expectation $(2^n-1)2^{-n}$ tends to $1$. This is exactly where the proof of optional stopping breaks down.}
 
 \lesson{Gambler's ruin and expected duration}{Lawler 1.3, examples 1--3 \enspace / \enspace MIT lecture 5}
+\setlength{\baselineskip}{15pt}\setlength{\parskip}{5pt}
 A fair walk starts at $S_0=0$ and stops on hitting $a$ or $-b$, where $a,b$ are positive integers. Let $T$ be the first exit time from $(-b,a)$. How likely is the upper exit, and how long does the game last?
-\subhead{1\enspace Justify stopping}
+\subhead{Step 1\enspace Justify the limit at the exit time}
 From any interior point, $a+b$ consecutive upward steps guarantee an exit. Each disjoint block of $a+b$ steps has chance $2^{-(a+b)}$ of being all upward. Surviving $k$ blocks requires avoiding this event in all of them. Independence gives
 $\PP(T>k(a+b))\le(1-2^{-(a+b)})^k$, so $T<\infty$ almost surely. For every $n$, bounded stopping gives $\EE S_{n\wedge T}=0$. Since $|S_{n\wedge T}|\le\max(a,b)$, bounded convergence gives $\EE S_T=0$.
-\subhead{2\enspace Find the exit probability}
+\subhead{Step 2\enspace Find the exit probability}
 There is no overshoot for unit steps. Writing $p=\PP(S_T=a)$ gives
 \[
  0=\EE S_T=ap-b(1-p),\qquad p=\frac{b}{a+b}.
 \]
 Shift the interval to $[0,K]$. Starting at $i$ gives $b=i$, $a=K-i$ and chance $i/K$ of reaching $K$ before zero.
-\subhead{3\enspace Compute the expected duration}
+\subhead{Step 3\enspace Compute the expected duration}
 Stop $S_n^2-n$ at $n\wedge T$. Rearranging before taking limits gives
 \[
  \EE[n\wedge T]=\EE[S_{n\wedge T}^2].
@@ -3643,7 +3613,7 @@ $-k,\ k$ & $1/2$ & $k^2$ & Doubling distance quadruples time\\
 \bottomrule
 \end{tabular}
 \end{center}
-\takeaway{With only the lower barrier $-1$, the walk reaches it almost surely since $a/(a+1)\to1$. The one-sided waiting time dominates every two-barrier time of mean $a$, so its mean is infinite.}
+\takeaway{\textbf{One barrier.} Keep only $+100$. The chance of reaching it is at least $b/(100+b)$ for every $b$, hence is one. The waiting time is at least the exit time from $(-b,100)$, whose mean is $100b$. Letting $b\to\infty$ proves that the one-sided mean is infinite. The same argument with barriers $-1,a$ and $a\to\infty$ works for $-1$ alone.}
 
 \lesson{Martingale limits and maximum excursions}{Lawler 1.4--1.7 \enspace / \enspace Wan 1.4--1.7 \enspace / \enspace Igusa 5.4}
 \subhead{Which form of convergence do we get?}
@@ -4702,34 +4672,39 @@ At level $k$, each of the $2^k$ midpoint displacements has size $2^{-k/2}|Z|/2$ 
 \takeaway{\textbf{Simulation check.} If $B_0=0$ and $B_1=2$, then $B_{1/2}$ has conditional mean $1$ and variance $1/4$. Drawing an independent unconditioned midpoint would ignore the observed endpoint.}
 
 \lesson{How rough is a Brownian path?}{Week 9, variation exercise \enspace / \enspace Lawler 2.6, 2.8 \enspace / \enspace Igusa 8.1}
-\setlength{\baselineskip}{15pt}\setlength{\parskip}{5pt}For a partition $\pi$ of $[0,T]$, put $\Delta f_j=f(t_{j+1})-f(t_j)$ and let $|\pi|$ be the longest time step. Compare the sums
+\setlength{\baselineskip}{14pt}\setlength{\parskip}{3.5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+For a partition $\pi$ of $[0,T]$, put $\Delta f_j=f(t_{j+1})-f(t_j)$ and let $|\pi|$ be the longest time step. Compare the sums
 \[
  V_\pi(f)=\sum_j|\Delta f_j|,\qquad Q_\pi(f)=\sum_j(\Delta f_j)^2.
 \]
-Total variation is $\sup_\pi V_\pi(f)$. Squared increments answer a different question about small-scale motion.
+Total variation is $\sup_\pi V_\pi(f)$.
 \subhead{The smooth benchmark}
 If $f\in C^1[0,T]$, set $K=\max|f'|$. The mean value theorem gives $|\Delta f_j|\le K\Delta t_j$. Hence $V_\pi(f)\le KT$, and
 \[
  Q_\pi(f)\le K^2\sum_j(\Delta t_j)^2\le K^2 T|\pi|\to0 .
 \]
 More generally, any continuous path of finite variation has $Q_\pi\le\max_j|\Delta f_j|\cdot V_\pi\to0$ by uniform continuity.
-\subhead{A mean-square limit for deterministic partitions}
-For Brownian motion write $\Delta B_j=\sqrt{\Delta t_j}\,Z_j$ with independent standard normals $Z_j$. The square is $\Delta t_j\,Z_j^2$. Since $\EE Z_j^2=1$ and $\EE Z_j^4=3$, its mean is $\Delta t_j$ and its variance is $(\Delta t_j)^2(3-1)$. Add the means and use independence to add variances,
+\subhead{Quadratic variation of Brownian motion}
+\textbf{Claim.} For deterministic partitions, $Q_\pi(B)\to T$ in $L^2$ as $|\pi|\to0$.
+
+\textbf{Proof.} Write $\Delta B_j=\sqrt{\Delta t_j}\,Z_j$ with independent standard normals $Z_j$. Since $\EE Z_j^2=1$ and $\EE Z_j^4=3$, the square $\Delta t_j\,Z_j^2$ has mean $\Delta t_j$ and variance $(\Delta t_j)^2(3-1)$. Independence lets us add variances.
 \[
  \EE Q_\pi(B)=T,\qquad
  \EE[(Q_\pi(B)-T)^2]=2\sum_j(\Delta t_j)^2\le2T|\pi|.
 \]
-As $|\pi|\to0$ this proves convergence in $L^2$. At dyadic level $n$, $|\pi|=T2^{-n}$. Markov's inequality bounds the probability of an error above $\varepsilon$ by $2T^2 2^{-n}/\varepsilon^2$. Sum over $n$ and use Borel--Cantelli for $\varepsilon=1,1/2,1/3,\ldots$ to get almost sure convergence along these grids. For $T>0$ this rules out finite total variation almost surely.
+As the mesh tends to zero, so does the mean squared error. For $n$ equal intervals it is $2T^2/n$. At dyadic level $n$, $|\pi|=T2^{-n}$. Markov's inequality bounds the probability of an error above $\varepsilon$ by $2T^2 2^{-n}/\varepsilon^2$. Sum over $n$ and use Borel--Cantelli for $\varepsilon=1,1/2,1/3,\ldots$ to get almost sure convergence along these grids. For $T>0$ this rules out finite total variation almost surely.
 
 \textbf{L\'evy's characterization (stated theorem).} A continuous martingale $M$ starting at zero is Brownian motion exactly when $M_t^2-t$ is a martingale, equivalently when its quadratic variation equals $t$ for all $t$.
-\subhead{A fixed point versus every point}
-Fix $t$ and set $D_n=n(B_{t+1/n}-B_t)$. Its distribution is $N(0,n)$. For positive integers $K,N$ and every $m\ge N$,
+\subhead{A fixed time versus all times}
+\textbf{Fixed-time proof.} Fix $t$ and set $D_n=n(B_{t+1/n}-B_t)$. If the derivative were $A$, some integers $K>|A|$ and $N\ge1$ would give $|D_n|\le K$ for all $n\ge N$. Fix $K,N$. For $m\ge N$, $D_m\sim N(0,m)$, so with $Z\sim N(0,1)$,
 \[
  \PP\big(|D_n|\le K\ \text{for all }n\ge N\big)
  \le\PP(|D_m|\le K)=\PP(|Z|\le K/\sqrt m)\longrightarrow0.
 \]
-A finite derivative would force one of these countably many events. A stronger theorem gives almost surely nowhere differentiable paths and local H\"older bounds $|B_t-B_s|\le C|t-s|^\alpha$ for every $0<\alpha<1/2$.
-\takeaway{The fixed-time argument alone cannot prove the stronger statement. For every fixed $t>0$, $\PP(B_t=0)=0$, yet a typical path has many zeros. An uncountable union of null events can have positive probability.}
+The countable union over $K,N$ is null. Almost surely no derivative exists at this fixed $t$.
+
+\textbf{Stronger theorem.} Almost surely the path is nowhere differentiable and satisfies local H\"older bounds $|B_t-B_s|\le C|t-s|^\alpha$ for every $0<\alpha<1/2$.
+\takeaway{\textbf{Check.} For every fixed $t>0$, $\PP(B_t=0)=0$, yet a typical path has many zeros. An uncountable union of null events can have positive probability.}
 
 \lesson{Restarting at a random time}{First hits \enspace / \enspace Why the stopping rule matters}
 For Brownian motion $B$ and a fixed time $s$, the future process $(B_{s+u}-B_s)_{u\ge0}$ is a fresh Brownian motion independent of the past. Why can we use a similar statement when $s$ is chosen by watching the path?
