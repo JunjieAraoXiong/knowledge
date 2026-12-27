@@ -42,7 +42,7 @@ mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 var(--spac
 .steps{list-style:none;counter-reset:s;padding:0;margin:0 0 var(--space-lg)}.steps>li{position:relative;counter-increment:s;padding:0 0 var(--space-lg) var(--space-xl);margin:0}.steps>li:before{content:counter(s);position:absolute;left:0;top:0;font:400 1.625rem/1.15 var(--serif);color:var(--teal);font-variant-numeric:lining-nums}.steps h4{font:600 1.125rem/1.4 var(--sans);margin:0 0 var(--space-2xs)}.steps .dm{padding-left:0}.steps>li:last-child{padding-bottom:0}
 /* a long formula may use the whole column; the words beside it keep the measure */
 section.lesson>.defn{width:fit-content;min-width:min(100%,var(--measure));max-width:100%}.defn>:not(.dm){max-width:calc(var(--measure) - 2*var(--space-lg))}section.lesson>.steps{max-width:none}.steps>li>:not(.dm){max-width:calc(var(--measure) - var(--space-xl))}
-.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.more{-webkit-mask-image:linear-gradient(90deg,var(--navy) calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,var(--navy) calc(100% - 56px),transparent)}
 .dm{scrollbar-width:thin;scrollbar-color:var(--lt) transparent;overflow-x:auto;overflow-y:hidden;margin:var(--space-xs) 0 var(--space-lg);padding:var(--space-2xs) 0 var(--space-2xs) var(--space-lg)}.katex{font-size:1.06em}.katex-display{margin:0}.katex-display>.katex{text-align:left}
 table.map{border-collapse:collapse;width:100%;font:17px/1.4 var(--serif);margin:0 0 var(--space-md)}.map th{font:400 var(--text-sm)/1.3 var(--sans);color:var(--slate)}.map td,.map th{padding:var(--space-sm) var(--space-lg) var(--space-sm) 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}.map td:first-child{width:44px;font-variant-numeric:tabular-nums}.map td:nth-child(2){font-size:19px}.map td:nth-child(3){color:var(--slate)}.map a{color:var(--navy);text-decoration:none}.map a:hover{color:var(--rust);text-decoration:underline}
 table.tx{border-collapse:collapse;margin:var(--space-xs) 0 var(--space-md);font:16px/1.4 var(--sans)}.tx td,.tx th{padding:var(--space-xs) var(--space-lg) var(--space-xs) 0;border-bottom:1px solid var(--line);text-align:left}.tw{overflow-x:auto}
@@ -176,7 +176,7 @@ table.stack{border-collapse:collapse;width:100%;font:17px/1.45 var(--serif)}.sta
 <p class="key ui"><i style="background:var(--rust);border-color:var(--rust)"></i>selected<i style="background:var(--teal);border-color:var(--teal)"></i>needed directly<i style="border-color:var(--teal)"></i>needed earlier<i style="border-color:var(--rust)"></i>uses it</p>
 <div id="steps"></div></div><aside id="card" aria-live="polite"></aside></div><h3>Where this order differs from the lecture numbers</h3><div class="cols">
 <div><h4>Read 65 before 58</h4><p>Lesson 58 turns the averaging property into an equation for the hitting chance. That step is proved only in lesson 65.</p></div>
-<div><h4>Read 69 before 68</h4><p>Itô’s lemma contains an integral dB, which is first defined on the setup slide of lesson 69. Read its setup and Method 2, then 72, then 68, then return to Method 1.</p></div>
+<div><h4>Read 69 before 68</h4><p>Itô’s lemma contains an integral dB, which is first defined in the setup of lesson 69. Read that setup and Method 2, then 72, then 68, then return to Method 1.</p></div>
 <div><h4>Fourier waits until just before Brownian motion</h4><p>Probability and martingales do not need Lecture 3. Lessons 23 and 24 supply the normal transform and the convolution used in 51 and 57. You can move this block earlier if you prefer.</p></div>
 <div><h4>Five facts are used but never proved</h4><p>The strong Markov property, independence of uncorrelated jointly normal variables, conditional Jensen, the strong law of large numbers, and that a characteristic function determines its law. Keep a page of statements for these.</p></div>
 <div><h4>Four proofs the notes leave out</h4><p>They are written out on this page: <a href="#lab-monotone">monotone convergence</a> (07), <a href="#lab-fourier">completeness of the Fourier system</a> (17), <a href="#lab-existence">existence of conditional expectation</a> (34) and <a href="#lab-lemma">Itô’s lemma</a> (68). Many later lessons rest on them.</p></div>
@@ -5309,7 +5309,7 @@ window.COURSE = {
       "This is at most 2T times the longest step, which tends to 0."
      ],
      "status": "proved",
-     "crux": "Squares of size h add to T while their fluctuations average out. The slide does not name the mode of convergence."
+     "crux": "Squares of size h add to T while their fluctuations average out. The convergence is in L²."
     },
     {
      "claim": "(dB)^2 = dt",
@@ -5376,7 +5376,7 @@ window.COURSE = {
     {
      "claim": "df(B) = f'(B) dB + (1/2) f''(B) dt",
      "steps": [
-      "Taylor expand f over each small step and sum (implicit in the slides).",
+      "Taylor expand f over each small step and sum.",
       "The first-order sum becomes the Ito integral.",
       "In the second-order sum replace (Delta B)^2 by h.",
       "Cubic and mixed terms are of order h^{3/2} per step and vanish.",
@@ -5531,7 +5531,7 @@ window.COURSE = {
     "controls": "lambda in [0,1]; n; number of paths; toggle Brownian or smooth path.",
     "moves": "The height marker slides within each step. The running sum moves by lambda times the sum of squares, and a mean-over-paths line has slope lambda.",
     "shows": "At lambda = 0 the mean is flat, at 1/2 the curve lies exactly on B_t^2/2 for every n, and no lambda does both. For a smooth path the slider has no lasting effect as n grows.",
-    "limits": "The sample mean only suggests the martingale property, which concerns every conditional mean. The slides' midpoint is the average of end values, not the value at the middle time."
+    "limits": "The sample mean only suggests the martingale property, which concerns every conditional mean. The midpoint here is the average of the end values, not the value at the middle time."
    },
    "given": "",
    "web": "09-ito-calculus.html"
@@ -5659,7 +5659,7 @@ window.COURSE = {
       "Pass to general adapted integrands by L2 limits."
      ],
      "status": "sketched",
-     "crux": "Adaptedness makes every off-diagonal term vanish. The slide states the theorem; the step argument sits only in the picture caption, and the density step is quoted."
+     "crux": "Adaptedness makes every off-diagonal term vanish. The lesson states the theorem, its figure caption has the step argument, and the density step is quoted."
     },
     {
      "claim": "Check for integral of B dB: both sides are t^2/2",
@@ -6687,7 +6687,7 @@ Promise.all(['600 14px "Source Sans 3 Variable"', '13px "Source Sans 3 Variable"
   ];
   const TOOLS = [
     ['Your lecture figure kit', '', 'New figures inside a lecture page. It is viz.js in source/web/kit, with instructions in source/web/WEB.md.', 'Rebuild the page after each change, as CLAUDE.md describes.'],
-    ['Your Jupyter notebook', 'https://ipywidgets.readthedocs.io/en/stable/embedding.html', 'Trying out an idea with sliders. You already have one in the presentation folder.', 'Needs Python running, so it is hard to share. Port only the visuals worth keeping.'],
+    ['Your Jupyter notebook', 'https://ipywidgets.readthedocs.io/en/stable/embedding.html', 'Trying out an idea with sliders. There is one in the repository, demo.ipynb.', 'Needs Python running, so it is hard to share. Port only the visuals worth keeping.'],
     ['Plain canvas', 'https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API', 'Random walks, Brownian paths, Markov chains, anything with thousands of points. Works offline with no library.', 'You write axes and dragging yourself. Copy the helpers in source/proof-lab/kit.js.'],
     ['JSXGraph with KaTeX', 'https://jsxgraph.uni-bayreuth.de/home/', 'Dragging points in Lecture 2, and formulas beside the figure. Free. It worked as one offline file of 1.6 MB when tested.', 'Draw long random paths on a canvas instead. Dragging was not tested offline.'],
     ['marimo', 'https://docs.marimo.io/guides/publishing/self_host_wasm/', 'A Python notebook that runs in the browser, for transition matrices and simulation.', 'Must be served as a folder, not opened with a double-click.'],
