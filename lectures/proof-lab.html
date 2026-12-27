@@ -201,11 +201,19 @@ table.stack{border-collapse:collapse;width:100%;font:17px/1.45 var(--serif)}.sta
 .view{scroll-margin-top:200px}
 /* mid-size windows: beside the text the figure would be too narrow, so it gets its own row */
 @media(max-width:1180px){.stage{grid-template-columns:minmax(0,1fr)}.plate{position:static;order:2}.numbers .ln{grid-template-columns:minmax(0,1fr)}}
-</style></head><body>
-<div class="wrap"><nav class="side" aria-label="Proof lab"><a class="crs" href="index.html">All lectures</a><details open><summary>Proof lab: choose a proof</summary><div class="lt"><a href="#start" style="color:inherit;text-decoration:none">Proof lab</a></div><ol id="lab-picker"></ol><p class="grp">Plan your study</p><ol><li><a href="#order"><b></b><span>Study order</span></a></li><li><a href="#before"><b></b><span>Before you start</span></a></li><li><a href="#ready"><b></b><span>Visuals by others</span></a></li><li><a href="#build"><b></b><span>Build your own</span></a></li><li><a href="#limits"><b></b><span>Sources and limits</span></a></li></ol></details></nav>
-<main>
+</style><link rel="stylesheet" href="../assets/course.css">
+<script defer src="../assets/course.js"></script></head><body class="course-lab" data-site="lab">
+<a class="skip-main" href="#main-content">Skip to content</a>
+<div class="course-bar"><div class="rail">
+ <a class="wordmark" href="../index.html" aria-label="Math 199 home"><svg viewBox="0 0 34 31" width="34" height="31" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 5q7-2 15 2 8-4 15-2v21q-7-2-15 1-8-3-15-1Z" fill="var(--tint)"/><path d="M17 7v20M6 12q4-1 7 1m-7 4q4-1 7 1"/><path d="M21 20c4 0 3-10 7-10" stroke-width="2.3" stroke="var(--rust)" stroke-linecap="round"/></svg>Math 199</a>
+ <nav aria-label="Site" id="site-links"><a data-page="home" href="../index.html">Home</a><a data-page="catalog" href="index.html#all">Lessons</a><a data-page="lab" href="proof-lab.html" aria-current="page">Proof lab</a><a data-page="sources" href="sources.html">References</a><a data-page="guide" href="../index.html#study-guide">Study guide</a></nav>
+ <details class="recent"><summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v5h5M3.5 9a9 9 0 1 1 .6 7M12 7v5l3 2"/></svg>Recent</summary><div class="history-panel"><strong>Recently viewed</strong><div id="recent-list">Open a lesson to save your place in this browser.</div></div></details>
+ <button type="button" id="menu-toggle" aria-label="Site menu" aria-controls="site-links" aria-expanded="false"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 5h18M2 11h18M2 17h18"/></svg></button>
+</div></div>
+<div class="wrap"><nav class="side" aria-label="Proof lab"><a class="crs" href="index.html">Lessons</a><details open><summary>Proof lab: choose a proof</summary><div class="lt"><a href="#start" style="color:inherit;text-decoration:none">Proof lab</a></div><ol id="lab-picker"></ol><p class="grp">Plan your study</p><ol><li><a href="#order"><b></b><span>Study order</span></a></li><li><a href="#before"><b></b><span>Before you start</span></a></li><li><a href="#ready"><b></b><span>Visuals by others</span></a></li><li><a href="#build"><b></b><span>Build your own</span></a></li><li><a href="#limits"><b></b><span>Sources and limits</span></a></li></ol></details></nav>
+<main id="main-content">
 <section class="view" id="start"><h1>Proof lab</h1><p class="facts">Eleven proofs, explained line by line for a first-time reader.</p><p class="plain" style="font-size:1.1875rem">Each proof starts from plain words and an example with numbers. Then it goes one step at a time, with a reason for every line and a figure you can move. They are in study order.</p>
-<table class="map"><thead><tr><th></th><th>Proof</th><th>The question it answers</th></tr></thead><tbody id="lab-table"></tbody></table>
+<table class="map"><thead><tr><th>Lesson</th><th>Proof</th><th>The question it answers</th></tr></thead><tbody id="lab-table"></tbody></table>
 <h3>First time reading proofs</h3><div class="cols"><div><h4>How to read one</h4><ol><li>Read the plain words and the example. Do the arithmetic yourself.</li><li>Make a guess before you open the proof.</li><li>Take one step at a time. For each line, cover the reason and try to say it first.</li><li>Move the figure until it shows what the step says.</li><li>Close the page and write the proof on paper. Then compare it with the last box.</li></ol></div><div><h4>Phrases that come up everywhere</h4><p><strong>Fix ε &gt; 0.</strong> Someone names an error they can accept. You must meet it, however small it is.</p><p><strong>For all large n.</strong> From some index on, without exception.</p><p><strong>Almost everywhere, almost surely.</strong> Everywhere except on a set of size 0, or with probability 1.</p><p><strong>It is enough to show.</strong> The goal is replaced by an easier one. Check that the easier one really gives the old one.</p><p><strong>□</strong> The proof is finished.</p></div></div>
 <p>Not sure where to begin? The <a href="#order">study order</a> shows what each lesson needs, and <a href="#before">Before you start</a> lists the background.</p></section>
 <section class="view" id="order" hidden><h2>Study order</h2>
@@ -7467,6 +7475,37 @@ window.COURSE.math = {"$\\frac{\\sin x}{x}$":"<span class=\"katex\"><span class=
 window.COURSE.foundations = ["01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","26","27","28","29","30","31","32","33","34","35","74","75","76","77","78"];
 </script>
 <script>
+// A new visit resumes the latest position for this route and view. A history
+// traversal restores that particular visit, even if the same view occurs twice.
+const labPlaces = (() => {
+  const prefix = 'math199:lab:' + location.pathname + ':', memory = new Map();
+  const read = key => {
+    if (memory.has(key)) return memory.get(key);
+    try { return JSON.parse(sessionStorage.getItem(prefix + key)); } catch { }
+  };
+  const write = (key, value) => {
+    memory.set(key, value);
+    try { sessionStorage.setItem(prefix + key, JSON.stringify(value)); } catch { }
+  };
+  const path = () => {
+    const value = new URL(location.href).searchParams.get('path');
+    return value === 'foundations' ? 'foundations' : value === 'ito' ? 'short' : 'all';
+  };
+  const enter = (id, route = path()) => {
+    const key = route + ':' + id;
+    let visit = history.state?.math199Lab;
+    if (visit?.key !== key) {
+      visit = { key, token: Date.now() + '-' + Math.random().toString(36).slice(2) };
+      try { history.replaceState({ ...history.state, math199Lab: visit }, ''); } catch { }
+    }
+    const entry = key + ':' + visit.token;
+    return {
+      saved: read(entry) ?? read(key),
+      save(value) { write(entry, value); write(key, value); }
+    };
+  };
+  return { read, write, path, enter, views: new Map() };
+})();
 {
 /* Drawing helpers and shared numbers for the proof figures. Plain canvas, no libraries. */
 const probe = document.createElement('i'); probe.hidden = true; document.documentElement.append(probe);
@@ -8073,12 +8112,26 @@ for (const [at, tx] of TEXT.entries()) {
     el.querySelectorAll('[data-s]').forEach((b, i) => { b.classList.toggle('past', i < step); i === step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
     $('[data-n="-1"]').disabled = step === 0; $('[data-n="1"]').disabled = step === N - 1;
   };
-  const go = i => { step = Math.max(0, Math.min(N - 1, i)); draw(); const t = whole ? el.querySelector(`.st[data-i="${step}"]`) : $('.pills'), y = t.getBoundingClientRect().top; if (y < 60 || y > innerHeight - 160) t.scrollIntoView({ block: 'start' }); };
+  let place;
+  const showSteps = () => {
+    $('[data-all]').setAttribute('aria-pressed', whole);
+    $('[data-all]').textContent = whole ? 'One at a time' : 'Show all';
+    draw();
+    place.save({ step, whole });
+  };
+  labPlaces.views.set(tx.id, () => {
+    place = labPlaces.enter(tx.id);
+    const saved = place.saved;
+    step = Number.isInteger(saved?.step) && saved.step >= 0 && saved.step < N ? saved.step : 0;
+    whole = saved?.whole === true;
+    showSteps();
+  });
+  const go = i => { step = Math.max(0, Math.min(N - 1, i)); showSteps(); const t = whole ? el.querySelector(`.st[data-i="${step}"]`) : $('.pills'), y = t.getBoundingClientRect().top; if (y < 60 || y > innerHeight - 160) t.scrollIntoView({ block: 'start' }); };
   for (const k of lab.controls) { const inp = $(`#${tx.id}-${k.k}`); if (k.t === 'button') inp.onclick = () => { s[k.k]++; lab.changed?.(s, k.k); draw(); }; else inp.oninput = () => { s[k.k] = k.t === 'range' ? +inp.value : inp.value; lab.changed?.(s, k.k); draw(); }; }
   el.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
     if (t.dataset.s) go(+t.dataset.s); if (t.dataset.n) go(step + +t.dataset.n);
-    if ('all' in t.dataset) { whole = !whole; t.setAttribute('aria-pressed', whole); t.textContent = whole ? 'One at a time' : 'Show all'; draw(); }
+    if ('all' in t.dataset) { whole = !whole; showSteps(); }
     if (t.dataset.g) { const ok = +t.dataset.g === tx.predict.a; el.querySelectorAll('[data-g]').forEach((b, i) => { b.classList.toggle('right', i === tx.predict.a); b.classList.toggle('wrong', b === t && !ok); }); $('.guess p').innerHTML = `<strong>${ok ? 'Yes.' : 'Not quite.'}</strong> ${tx.predict.why}`; }
   });
   if (lab.handles) {
@@ -8098,11 +8151,19 @@ const show = (id, jump) => {
   const el = document.getElementById(id); if (!el?.classList.contains('view')) return;
   document.querySelectorAll('.view').forEach(e => e.hidden = e !== el);
   document.querySelectorAll('nav.side li a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  labPlaces.views.get(id)?.();
   if (jump) scrollTo({ top: 0, behavior: 'instant' });
 };
-const here = () => show(location.hash.slice(1) || 'start', true);
-here(); addEventListener('hashchange', here);
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) here(); });
+// Native fragment navigation may dispatch both popstate and hashchange.
+let shownAddress;
+const here = () => {
+  shownAddress = location.href;
+  show(location.hash.slice(1) || 'start', !history.state?.math199);
+};
+here();
+addEventListener('popstate', here);
+addEventListener('hashchange', () => { if (shownAddress !== location.href) here(); });
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) scrollTo({ top: 0, behavior: 'instant' }); });
 { const d = document.querySelector('nav.side details'), mq = matchMedia('(min-width:1021px)'), f = () => d.open = mq.matches; f(); mq.onchange = f; d.addEventListener('click', e => { if (e.target.closest('a') && !mq.matches) d.open = false; }); }
 const all = () => redraws.forEach(d => d());
 // The charts are drawn on canvas, so load their font first and then draw again.
@@ -8216,7 +8277,37 @@ Promise.all(['600 14px "Source Sans 3 Variable"', '13px "Source Sans 3 Variable"
     const bx = b.left - R.left + b.width / 2, by = b.top - R.top;
     svg.innerHTML = direct(sel).map(id => { const a = box(id); if (!a) return ''; const ax = a.left - R.left + a.width / 2, ay = a.bottom - R.top, same = Math.abs(a.top - b.top) < 4; return `<path d="${same ? `M${ax} ${a.top - R.top}Q${(ax + bx) / 2} ${by - 22} ${bx} ${by}` : `M${ax} ${ay}C${ax} ${(ay + by) / 2} ${bx} ${(ay + by) / 2} ${bx} ${by}`}" fill="none" stroke="var(--teal)" stroke-width="2.5" opacity=".75"/>`; }).join('');
   };
-  const paint = () => {
+  const refreshMarks = () => {
+    updateProgress();
+    $('steps').querySelectorAll('.chips button').forEach(b => b.classList.toggle('done', done.has(b.dataset.id)));
+    const tick = $('tick');
+    if (tick) {
+      tick.setAttribute('aria-pressed', done.has(sel));
+      tick.textContent = done.has(sel) ? 'Studied' : 'Mark as studied';
+    }
+  };
+  const card = $('card'), cardKey = () => active + ':card:' + sel;
+  let orderPlace, cardTop = 0;
+  const saveCard = () => {
+    if (!orderPlace || $('order').hidden) return;
+    // On phones the card expands into the page. Keep its last desktop offset.
+    if (!narrow.matches) cardTop = card.scrollTop;
+    const open = Array.from(card.querySelectorAll('details'), detail => detail.open);
+    const state = { sel, top: cardTop, open };
+    labPlaces.write(cardKey(), state);
+    orderPlace.save(state);
+  };
+  card.addEventListener('scroll', saveCard, { passive: true });
+  card.addEventListener('toggle', saveCard, true);
+  addEventListener('pagehide', saveCard);
+  const positionCard = () => {
+    // On a narrow screen the card opens under the row that holds the lesson.
+    const row = $('steps').querySelector(`.row [data-id="${sel}"]`)?.closest('.row');
+    if (narrow.matches && row) row.after(card); else document.querySelector('.map2').append(card);
+    if (!narrow.matches) card.scrollTop = cardTop;
+    wires();
+  };
+  const paint = (saved = labPlaces.read(cardKey())) => {
     updateProgress();
     const A = above(sel), D = new Set(direct(sel)), U = new Set(users(sel));
     $('steps').querySelectorAll('.chips button').forEach(b => { const i = b.dataset.id; b.setAttribute('aria-pressed', i === sel); b.className = (i === sel ? 'sel' : D.has(i) ? 'up' : A.has(i) ? 'far' : U.has(i) ? 'down' : 'dim') + (done.has(i) ? ' done' : ''); });
@@ -8230,16 +8321,12 @@ Promise.all(['600 14px "Source Sans 3 Variable"', '13px "Source Sans 3 Variable"
       ${l.visual ? `<h4>Idea for a proof visual</h4><p>${esc(l.visual.idea)}</p><details><summary>Controls, and what it would show</summary><p><strong>Controls.</strong> ${esc(l.visual.controls)}</p><p><strong>What moves.</strong> ${esc(l.visual.moves)}</p><p><strong>What it shows.</strong> ${esc(l.visual.shows)}</p><p><strong>What it cannot show.</strong> ${esc(l.visual.limits)}</p></details>` : ''}
       ${rs.length ? `<h4>Ready-made</h4><ul>${rs.map(r => `<li><a href="${r[1]}">${r[0]}</a>. ${r[2]}.</li>`).join('')}</ul>` : ''}
       <h4>Why this step comes here</h4><p>${esc(st.why)}</p><p class="key ui">From outside the course: ${esc(st.outside.join('; '))}.</p>`;
-    // On a narrow screen the card opens under the row that holds the lesson.
-    const card = $('card'), row = $('steps').querySelector(`.row [data-id="${sel}"]`)?.closest('.row');
-    if (narrow.matches && row) row.after(card); else document.querySelector('.map2').append(card);
-    card.scrollTop = 0; wires();
+    card.querySelectorAll('details').forEach((detail, i) => detail.open = saved?.open?.[i] === true);
+    cardTop = Number.isFinite(saved?.top) ? Math.max(0, saved.top) : 0;
+    positionCard();
+    saveCard();
   };
-  const pathFromAddress = () => {
-    const value = new URL(location.href).searchParams.get('path');
-    return value === 'foundations' ? 'foundations' : value === 'ito' ? 'short' : 'all';
-  };
-  const mode = (name, writeAddress = true) => {
+  const mode = (name, writeAddress = true, requested) => {
     active = name;
     if (writeAddress) {
       const url = new URL(location.href);
@@ -8248,24 +8335,27 @@ Promise.all(['600 14px "Source Sans 3 Variable"', '13px "Source Sans 3 Variable"
       // Some browsers disallow changing the query of a page opened from disk.
       try { history.replaceState(history.state, '', url); } catch { }
     }
-    if (!paths[name].includes(sel)) sel = name === 'foundations' ? firstUnfinished() || foundations[0] : '69';
+    orderPlace = $('order').hidden ? null : labPlaces.enter('order', active);
+    const saved = orderPlace?.saved;
+    if (paths[name].includes(requested)) sel = requested;
+    else if (paths[name].includes(saved?.sel)) sel = saved.sel;
+    else if (!paths[name].includes(sel)) sel = name === 'foundations' ? firstUnfinished() || foundations[0] : '69';
     for (const k of Object.keys(paths)) $(k).setAttribute('aria-pressed', k === name);
     $('order-intro').textContent = intros[name];
     $('overview').hidden = name !== 'foundations';
     const back = document.querySelector('nav.side .crs');
     back.href = name === 'foundations' ? 'index.html#foundations' : 'index.html';
-    back.textContent = name === 'foundations' ? 'AI foundations' : 'All lectures';
+    back.textContent = name === 'foundations' ? 'AI foundations' : 'Lessons';
     document.querySelectorAll('#order [data-path]').forEach(el => el.hidden = !el.dataset.path.split(' ').includes(name));
     // A mobile card lives among the rows, so move it out before replacing them.
     document.querySelector('.map2').append($('card'));
     rows();
-    paint();
+    if (orderPlace) paint(saved?.sel === sel ? saved : undefined);
   };
-  for (const name of Object.keys(paths)) $(name).onclick = () => mode(name);
+  for (const name of Object.keys(paths)) $(name).onclick = () => { saveCard(); mode(name); };
   const choose = (id, move) => {
-    sel = id;
-    if (!paths[active].includes(id)) mode('all');
-    else paint();
+    if (!paths[active].includes(id)) mode('all', true, id);
+    else if (sel !== id) { sel = id; paint(); }
     const b = $('steps').querySelector(`.chips [data-id="${id}"]`);
     if (!b) return;
     b.focus({ preventScroll: true });
@@ -8277,13 +8367,14 @@ Promise.all(['600 14px "Source Sans 3 Variable"', '13px "Source Sans 3 Variable"
   };
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-id]');
+    if (b || e.target.closest('a')) saveCard();
     if (b) {
       if ($('order').hidden) {
         location.hash = 'order';
         addEventListener('hashchange', () => choose(b.dataset.id, true), { once: true });
       } else choose(b.dataset.id, !b.closest('#steps .chips'));
     }
-    if (e.target.id === 'tick') { const on = !done.has(sel); done[on ? 'add' : 'delete'](sel); tick(sel, on); paint(); $('tick').focus(); }
+    if (e.target.id === 'tick') { const on = !done.has(sel); done[on ? 'add' : 'delete'](sel); tick(sel, on); refreshMarks(); }
   });
 
   $('pre').innerHTML = PRE.map(([a, b, c, d, u]) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td><td>${u ? `<a href="${u}">${d}</a>` : d}</td></tr>`).join('');
@@ -8292,17 +8383,19 @@ Promise.all(['600 14px "Source Sans 3 Variable"', '13px "Source Sans 3 Variable"
   $('res').innerHTML = RES.map(([a, u, b, L]) => `<tr><td><a href="${u}">${a}</a></td><td>${b}</td><td>${L.map(i => `<button type="button" class="link" data-id="${i}" aria-label="Lesson ${i}">${i}</button>`).join(', ')}</td></tr>`).join('');
   $('next').innerHTML = ['05', '14', '35', '52', '57', '65', '72', '73'].map(id => chip(id)).join('');
   if (!local) document.querySelectorAll('[data-local]').forEach(a => a.replaceWith(a.textContent));
-  mode(pathFromAddress(), false);
+  const restoreOrder = () => mode(labPlaces.path(), false);
+  labPlaces.views.set('order', restoreOrder);
+  restoreOrder();
   const syncProgress = () => {
     const current = readDone();
     if (current.size === done.size && [...current].every(id => done.has(id))) return;
     done = current;
-    paint();
+    refreshMarks();
   };
   addEventListener('pageshow', e => { if (e.persisted) syncProgress(); });
   addEventListener('storage', e => { if (e.key === 'math199-done' || e.key === null) syncProgress(); });
-  addEventListener('popstate', () => { const name = pathFromAddress(); if (name !== active) mode(name, false); });
-  narrow.addEventListener('change', paint);
+  addEventListener('popstate', () => { if ($('order').hidden && labPlaces.path() !== active) restoreOrder(); });
+  narrow.addEventListener('change', positionCard);
   new ResizeObserver(wires).observe($('steps'));
   document.fonts?.ready.then(wires);
 }

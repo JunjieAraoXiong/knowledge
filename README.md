@@ -16,6 +16,12 @@ It has three aims.
 
 It is written for students who want a solid foundation in measure-theoretic probability, and for machine learning researchers who want to understand the mathematics their methods rely on.
 
+## Finding your place
+
+[Lessons](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html#all) lets you expand a lecture or search by lesson number, title or a term such as “outer measure” or “外测度”. Select **Lessons** in a lecture to return to your filtered list. The browser’s Back button returns to the passage you left, including an open solution.
+
+On the home page, **Continue** reopens your last reading position. **Recent** keeps the last six lessons you visited. Check off a lesson when you finish it. Both reading routes share those checkmarks. Reading history and progress stay in this browser. Clearing site data removes them.
+
 ## Lectures
 
 [Sources by lesson](https://junjiearaoxiong.github.io/measure-theory/lectures/sources.html) lets you search by topic, author or lesson number. In any web lecture, select a bracketed number beside a proof step to see the source and open the cited PDF page. **Source result** identifies a result from the reference. **Course application** explains how the lesson uses or adapts it.
