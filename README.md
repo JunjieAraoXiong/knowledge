@@ -29,9 +29,9 @@ Each lesson has the text, a figure you can move, exercises and solutions.
 | 7 | Random walks and Brownian motion | 51 to 59 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/07-random-walks-and-brownian-motion.html) | [PDF](lectures/pdf/lecture-07-random-walks-and-brownian-motion.pdf) |
 | 8 | Jump processes and harmonic functions | 60 to 66 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/08-jump-processes-and-harmonic-functions.html) | [PDF](lectures/pdf/lecture-08-jump-processes-and-harmonic-functions.pdf) |
 | 9 | Itô calculus | 67 to 73 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/09-ito-calculus.html) | [PDF](lectures/pdf/lecture-09-ito-calculus.pdf) |
-| 10 | Lᵖ and Hilbert spaces for AI (draft) | 74 to 78 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/10-lp-and-hilbert-spaces-for-ai.html) | [PDF](lectures/pdf/lecture-10-lp-and-hilbert-spaces-for-ai.pdf) |
+| 10 | Lᵖ and Hilbert spaces for AI | 74 to 78 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/10-lp-and-hilbert-spaces-for-ai.html) | [PDF](lectures/pdf/lecture-10-lp-and-hilbert-spaces-for-ai.pdf) |
 
-The interactive pages are first drafts, and Lecture 10 is a draft in both formats with corrections still to come. Where an interactive page and the PDF of Lectures 1 to 9 disagree, go by the PDF.
+The PDFs are up to date. The interactive pages are still being revised, so where a page and its PDF disagree, go by the PDF.
 
 The lectures use lesson numbers 01 to 78. The study guide has its own 145 lesson numbers, and the two do not match.
 
