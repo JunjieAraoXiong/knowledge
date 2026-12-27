@@ -169,6 +169,9 @@ section.lesson>.path-nav{display:flex;align-items:center;justify-content:space-b
 .path-nav a{padding:8px 0}
 .path-nav a:last-child{max-width:100%}
 .side .off-path{font:15px/1.4 var(--sans);color:var(--slate);margin:16px 0 7px;padding-top:10px;border-top:1px solid var(--line)}
+.map .route-break th{padding:var(--space-md) 0 var(--space-xs);font:16px/1.45 var(--sans)}
+.map .route-break a{color:var(--teal-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.map .route-break span{display:block;margin-top:var(--space-md);font-size:15px;font-weight:600}
 details.note>summary{font-size:17px;min-height:38px}
 details.note[open]>summary{margin-bottom:10px}
 @media(max-width:1020px){.plan-intro{grid-template-columns:1fr}.lecs .goal{margin-left:2.1em;max-width:36rem}}
@@ -195,7 +198,9 @@ details.note[open]>summary{margin-bottom:10px}
  <div class="tally"><progress id="book-progress" aria-label="Lessons completed" max="78" value="0"></progress><span id="book-count" aria-live="polite"></span></div>
  </nav>
  <section id="plan-intro" class="plan-intro" hidden>
- <div><h2>A first pass in 31 lessons</h2><a id="resume" href="01-measure-and-integration.html?path=foundations#L01">Start with lesson 01 →</a></div>
+ <div><h2>A first pass in 31 lessons</h2>
+ <p><a id="resume" href="01-measure-and-integration.html?path=foundations#L01">Start with lesson 01 →</a></p>
+ <p>Mark lessons as done to resume here in this browser.</p></div>
  <div><p>Follow lectures <strong>1 → 2 → 4 → 5 → 10</strong>. Orthogonal projection explains the best prediction under squared error. Changing the norm shows what happens under other losses.</p>
  <p>Leave Fourier analysis, stopping times and stochastic calculus for a second pass. <a href="proof-lab.html?path=foundations#order">See the prerequisites</a></p></div>
  </section>
@@ -387,6 +392,8 @@ V.add('hero', w => {
   const all = [...main.querySelectorAll('.lecs ol a[data-l]')];
   const first = all.filter(a => a.hasAttribute('data-core'));
   const lectures = [...main.querySelectorAll('.lecs > li')];
+  const lab = main.querySelector('.top a[href="proof-lab.html"]');
+  const start = main.querySelector('.start-choices a:not(.go)');
   const mobile = matchMedia('(max-width:699px)');
   const byId = id => document.getElementById(id);
   const inRoute = () => location.hash === '#foundations';
@@ -409,6 +416,9 @@ V.add('hero', w => {
   const base = a => a.dataset.base ||= a.getAttribute('href');
   function render() {
     const route = inRoute();
+    // The offline catalog has no site header. Restore the original URLs in full view.
+    if (lab) lab.href = base(lab) + (route ? '?path=foundations#order' : '');
+    start.href = base(start) + (route ? '?path=foundations' : '');
     for (const a of main.querySelectorAll('.course-views a'))
       if (a.hash === (route ? '#foundations' : '#all')) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');

@@ -169,6 +169,9 @@ section.lesson>.path-nav{display:flex;align-items:center;justify-content:space-b
 .path-nav a{padding:8px 0}
 .path-nav a:last-child{max-width:100%}
 .side .off-path{font:15px/1.4 var(--sans);color:var(--slate);margin:16px 0 7px;padding-top:10px;border-top:1px solid var(--line)}
+.map .route-break th{padding:var(--space-md) 0 var(--space-xs);font:16px/1.45 var(--sans)}
+.map .route-break a{color:var(--teal-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.map .route-break span{display:block;margin-top:var(--space-md);font-size:15px;font-weight:600}
 details.note>summary{font-size:17px;min-height:38px}
 details.note[open]>summary{margin-bottom:10px}
 @media(max-width:1020px){.plan-intro{grid-template-columns:1fr}.lecs .goal{margin-left:2.1em;max-width:36rem}}
@@ -1038,12 +1041,23 @@ document.querySelectorAll('.clip').forEach(box=>{const calm=matchMedia('(prefers
     const a = document.createElement('a'); a.href = href; a.textContent = name; return a;
   };
   const extra = section.nextElementSibling;
+  const next = order[order.indexOf(last)+1];
   if (extra?.classList.contains('lesson')) {
     const item = document.createElement('li'); item.className = 'off-path';
     item.textContent = 'For later';
     document.querySelector('nav.side a[data-l="'+extra.id.slice(1)+'"]').closest('li').before(item);
+    const row = document.querySelector('.opening .map a[href="#'+extra.id+'"]').closest('tr');
+    const divider = document.createElement('tr');
+    divider.className = 'route-break';
+    const cell = document.createElement('th');
+    cell.colSpan = 3;
+    if (next) cell.append('After lesson ' + last.id + ', ', link(url(next), 'continue to lesson ' + next.id + ' →'));
+    const label = document.createElement('span');
+    label.textContent = 'For later';
+    cell.append(label);
+    divider.append(cell);
+    row.before(divider);
   }
-  const next = order[order.indexOf(last)+1];
   if (next) foot.prepend(link(url(next),'Next on this route · Lesson ' + next.id + ' →'));
   foot.append(link('index.html#all','All 78 lessons'));
   for (const a of document.querySelectorAll('a[href]')) {
