@@ -18,7 +18,7 @@ It is written for students who want a solid foundation in measure-theoretic prob
 
 ## Lectures
 
-There are ten lectures with 78 lessons. Each lesson has the text, an interactive figure, exercises and full solutions. The website is the best way to read them, since GitHub shows the HTML files as code.
+There are sixteen lectures with 113 lessons. Each lesson has the text, an interactive figure, exercises and full solutions. The website is the best way to read them, since GitHub shows the HTML files as code.
 
 For a first pass, [AI foundations](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html#foundations) takes you through 31 lessons on integration, Hilbert spaces, probability, conditional expectation and machine learning. Follow the same continuous functions from the [uniform limit proof](https://junjiearaoxiong.github.io/measure-theory/lectures/02-vector-spaces-and-hilbert-geometry.html?path=foundations#banach) to an [interactive comparison of two norms](https://junjiearaoxiong.github.io/measure-theory/lectures/10-lp-and-hilbert-spaces-for-ai.html?path=foundations#ramps). The full course and the shorter route share your progress in this browser.
 
@@ -34,8 +34,22 @@ For a first pass, [AI foundations](https://junjiearaoxiong.github.io/measure-the
 | 8 | Jump processes and harmonic functions | 60 to 66 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/08-jump-processes-and-harmonic-functions.html) | [PDF](lectures/pdf/lecture-08-jump-processes-and-harmonic-functions.pdf) |
 | 9 | Itô calculus | 67 to 73 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/09-ito-calculus.html) | [PDF](lectures/pdf/lecture-09-ito-calculus.pdf) |
 | 10 | Lᵖ and Hilbert spaces for AI | 74 to 78 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/10-lp-and-hilbert-spaces-for-ai.html) | [PDF](lectures/pdf/lecture-10-lp-and-hilbert-spaces-for-ai.pdf) |
+| 11 | Construction and extension of measures | 79 to 84 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/11-construction-and-extension-of-measures.html) | [PDF](lectures/pdf/lecture-11-construction-and-extension-of-measures.pdf) |
+| 12 | Product measures and iterated integration | 85 to 89 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/12-product-measures-and-iterated-integration.html) | [PDF](lectures/pdf/lecture-12-product-measures-and-iterated-integration.pdf) |
+| 13 | Modes of convergence | 90 to 95 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/13-modes-of-convergence.html) | [PDF](lectures/pdf/lecture-13-modes-of-convergence.pdf) |
+| 14 | Signed measures and decomposition | 96 to 101 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/14-signed-measures-and-decomposition.html) | [PDF](lectures/pdf/lecture-14-signed-measures-and-decomposition.pdf) |
+| 15 | Differentiation and absolute continuity | 102 to 107 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/15-differentiation-and-absolute-continuity.html) | [PDF](lectures/pdf/lecture-15-differentiation-and-absolute-continuity.pdf) |
+| 16 | Advanced Lᵖ spaces and duality | 108 to 113 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/16-advanced-lp-spaces-and-duality.html) | [PDF](lectures/pdf/lecture-16-advanced-lp-spaces-and-duality.pdf) |
 
 The web pages and the PDFs have the same exercises and solutions. The web pages explain the material in more detail.
+
+### From extension to duality
+
+[Download Lectures 11 to 16 in one PDF](lectures/pdf/measure-theory-11-16.pdf) with a clickable contents page and bookmarks for every lesson.
+
+For a proof of why a distribution function determines a law, go from lesson 31 to lessons 79 and 84. For the change of order in lesson 08, work through lessons 85 to 89. The Cantor distribution in lesson 101 connects the decomposition in lesson 100 to the differentiation argument in lesson 106. Lessons 108 to 113 supply proofs for the norm and duality results in lessons 74 and 75.
+
+The [reading list for Lectures 11 to 16](https://junjiearaoxiong.github.io/measure-theory/lectures/readings.html) links each topic to the relevant pages in books and notes hosted by their authors or universities.
 
 ## Further material
 
