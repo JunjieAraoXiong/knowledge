@@ -197,8 +197,8 @@ details.note[open]>summary{margin-bottom:10px}
  .side .crs{font-size:14px}
 }
 @media print{.course-views,.start-choices,.wrap .path-nav{display:none!important}}
-.lecs ol a{grid-template-columns:40px minmax(0,1fr) 18px}</style></head><body>
-<main class="ix"><nav class="top" aria-label="Site"><a href="../index.html">Home</a><a href="proof-lab.html">Proof lab</a><a href="readings.html">Reading list</a></nav>
+.lecs ol a{grid-template-columns:40px minmax(0,1fr) 18px}</style><!--proof-links--><style>.ix .top{flex-wrap:wrap;row-gap:8px}</style><!--/proof-links--></head><body>
+<main class="ix"><nav class="top" aria-label="Site"><a href="../index.html">Home</a><a href="proof-lab.html">Proof lab</a><a href="readings.html">Reading list</a><!--proof-links--><a href="sources.html" id="by-lesson">Sources by lesson</a><!--/proof-links--></nav>
  <div class="hero"><div><h1>Measure theory for AI research</h1>
  <p>How does a model learn to remove noise? Start with measure and integration, then follow the mathematics of prediction from conditional means to diffusion.</p>
  <div class="start-choices"><a class="go" href="#foundations">AI foundations · 31 lessons</a><a href="01-measure-and-integration.html">Start Lecture 1 →</a></div></div><div class="viz" id="viz-hero"></div></div>
@@ -509,4 +509,4 @@ V.add('hero', w => {
     if (inRoute() || location.hash === '#all') document.querySelector('.course-views').scrollIntoView({behavior:'instant'});
   });
 })();
-</script></body></html>
+</script><!--proof-links--><script>(()=>{const a=document.getElementById('by-lesson');const refresh=()=>a.href='sources.html'+(location.hash==='#foundations'?'?path=foundations':'');refresh();addEventListener('hashchange',refresh)})()</script><!--/proof-links--></body></html>

@@ -18,6 +18,8 @@ It is written for students who want a solid foundation in measure-theoretic prob
 
 ## Lectures
 
+[Sources by lesson](https://junjiearaoxiong.github.io/measure-theory/lectures/sources.html) lets you search by topic, author or lesson number. In any web lecture, select a bracketed number beside a proof step to see the source and open the cited PDF page. **Source result** identifies a result from the reference. **Course application** explains how the lesson uses or adapts it.
+
 There are sixteen lectures with 113 lessons. Each lesson has the text, an interactive figure, exercises and full solutions. The website is the best way to read them, since GitHub shows the HTML files as code.
 
 For a first pass, [AI foundations](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html#foundations) takes you through 31 lessons on integration, Hilbert spaces, probability, conditional expectation and machine learning. Follow the same continuous functions from the [uniform limit proof](https://junjiearaoxiong.github.io/measure-theory/lectures/02-vector-spaces-and-hilbert-geometry.html?path=foundations#banach) to an [interactive comparison of two norms](https://junjiearaoxiong.github.io/measure-theory/lectures/10-lp-and-hilbert-spaces-for-ai.html?path=foundations#ramps). The full course and the shorter route share your progress in this browser.
