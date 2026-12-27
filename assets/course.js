@@ -12,13 +12,13 @@
     {"num": "07", "title": "Random walks and Brownian motion", "file": "07-random-walks-and-brownian-motion.html", "pdf": "pdf/lecture-07-random-walks-and-brownian-motion.pdf", "description": "From scaled walks to Brownian paths, reflection and the heat equation.", "lessons": [{"id": "51", "title": "Why a walk scales like the square root of time", "core": false}, {"id": "52", "title": "Brownian motion from its covariance", "core": false}, {"id": "53", "title": "Building a continuous Gaussian path", "core": false}, {"id": "54", "title": "How rough is a Brownian path?", "core": false}, {"id": "55", "title": "Reflection and the first time a path hits a level", "core": false}, {"id": "56", "title": "Zero crossings, scaling and time inversion", "core": false}, {"id": "57", "title": "The heat equation as a moving average", "core": false}, {"id": "58", "title": "Returning to a ball in different dimensions", "core": false}, {"id": "59", "title": "Drift by changing weights", "core": false}]},
     {"num": "08", "title": "Jump processes and harmonic functions", "file": "08-jump-processes-and-harmonic-functions.html", "pdf": "pdf/lecture-08-jump-processes-and-harmonic-functions.pdf", "description": "Jumps, stable laws, boundary values and changes of clock.", "lessons": [{"id": "60", "title": "Independent increments and jumps", "core": false}, {"id": "61", "title": "Compound jumps and changes of rate", "core": false}, {"id": "62", "title": "How infinitely many jumps can add up", "core": false}, {"id": "63", "title": "Stable laws and the scale of a sum", "core": false}, {"id": "64", "title": "Fractional Brownian motion", "core": false}, {"id": "65", "title": "Harmonic functions and boundary values", "core": false}, {"id": "66", "title": "Conditioning and changing the clock", "core": false}]},
     {"num": "09", "title": "Itô calculus", "file": "09-ito-calculus.html", "pdf": "pdf/lecture-09-ito-calculus.pdf", "description": "Quadratic variation, Itô’s lemma, stochastic integrals and diffusion models.", "lessons": [{"id": "67", "title": "Quadratic variation", "core": false}, {"id": "68", "title": "Itô’s lemma", "core": false}, {"id": "69", "title": "The integral of BdB", "core": false}, {"id": "70", "title": "Itô and Stratonovich", "core": false}, {"id": "71", "title": "Geometric Brownian motion", "core": false}, {"id": "72", "title": "Itô isometry", "core": false}, {"id": "73", "title": "From Itô to diffusion models", "core": false}]},
-    {"num": "10", "title": "Lᵖ and Hilbert spaces for AI", "file": "10-lp-and-hilbert-spaces-for-ai.html", "pdf": "pdf/lecture-10-lp-and-hilbert-spaces-for-ai.pdf", "description": "How norms shape prediction, optimization, kernels and embeddings.", "lessons": [{"id": "74", "title": "What the exponent p cares about", "core": true}, {"id": "75", "title": "Duality turns a norm into an optimizer", "core": true}, {"id": "76", "title": "Kernels: functions you can evaluate", "core": true}, {"id": "77", "title": "Low rank: from L2 to embeddings", "core": true}, {"id": "78", "title": "Is latent space a Hilbert space?", "core": true}]},
+    {"num": "10", "title": "Lᵖ and Hilbert spaces for AI", "file": "10-lp-and-hilbert-spaces-for-ai.html", "pdf": "pdf/lecture-10-lp-and-hilbert-spaces-for-ai.pdf", "description": "How norms shape prediction, optimization, kernels and embeddings.", "lessons": [{"id": "74", "title": "What the exponent p cares about", "core": true}, {"id": "75", "title": "Duality turns a norm into an optimizer", "core": true}, {"id": "76", "title": "Kernels: functions you can evaluate", "core": true}, {"id": "77", "title": "Low rank: from L² to embeddings", "core": true}, {"id": "78", "title": "Is latent space a Hilbert space?", "core": true}]},
     {"num": "11", "title": "Construction and extension of measures", "file": "11-construction-and-extension-of-measures.html", "pdf": "pdf/lecture-11-construction-and-extension-of-measures.pdf", "description": "Uniqueness on generators, extension from an algebra and laws from distribution functions.", "lessons": [{"id": "79", "title": "When do test sets determine a measure?", "core": false}, {"id": "80", "title": "From an algebra to monotone limits", "core": false}, {"id": "81", "title": "Premeasures and countable covers", "core": false}, {"id": "82", "title": "The Carathéodory extension theorem", "core": false}, {"id": "83", "title": "When is an extension unique?", "core": false}, {"id": "84", "title": "Building a law from a distribution function", "core": false}]},
     {"num": "12", "title": "Product measures and iterated integration", "file": "12-product-measures-and-iterated-integration.html", "pdf": "pdf/lecture-12-product-measures-and-iterated-integration.pdf", "description": "Measurable sections, product measures and proofs of Tonelli and Fubini.", "lessons": [{"id": "85", "title": "Measurable sections", "core": false}, {"id": "86", "title": "Constructing the product measure", "core": false}, {"id": "87", "title": "Tonelli’s theorem", "core": false}, {"id": "88", "title": "Fubini’s theorem", "core": false}, {"id": "89", "title": "When the order changes the answer", "core": false}]},
     {"num": "13", "title": "Modes of convergence", "file": "13-modes-of-convergence.html", "pdf": "pdf/lecture-13-modes-of-convergence.pdf", "description": "Limits in measure, almost everywhere convergence, regularity and uniform integrability.", "lessons": [{"id": "90", "title": "Convergence in measure", "core": false}, {"id": "91", "title": "Almost everywhere along a subsequence", "core": false}, {"id": "92", "title": "Egorov’s theorem", "core": false}, {"id": "93", "title": "Regularity of Lebesgue measure", "core": false}, {"id": "94", "title": "Lusin’s theorem", "core": false}, {"id": "95", "title": "Uniform integrability and Vitali’s theorem", "core": false}]},
     {"num": "14", "title": "Signed measures and decomposition", "file": "14-signed-measures-and-decomposition.html", "pdf": "pdf/lecture-14-signed-measures-and-decomposition.pdf", "description": "Hahn and Jordan decompositions, variation and singular continuous distributions.", "lessons": [{"id": "96", "title": "Finite signed measures", "core": false}, {"id": "97", "title": "Hahn decomposition", "core": false}, {"id": "98", "title": "Jordan decomposition and total variation", "core": false}, {"id": "99", "title": "Absolute continuity and mutual singularity", "core": false}, {"id": "100", "title": "Lebesgue decomposition", "core": false}, {"id": "101", "title": "The Cantor distribution", "core": false}]},
     {"num": "15", "title": "Differentiation and absolute continuity", "file": "15-differentiation-and-absolute-continuity.html", "pdf": "pdf/lecture-15-differentiation-and-absolute-continuity.pdf", "description": "Maximal averages, differentiation, bounded variation and the fundamental theorem of calculus.", "lessons": [{"id": "102", "title": "Selecting disjoint intervals", "core": false}, {"id": "103", "title": "The maximal function", "core": false}, {"id": "104", "title": "Recovering a function from its averages", "core": false}, {"id": "105", "title": "Measuring the variation of a function", "core": false}, {"id": "106", "title": "Differentiating a singular measure", "core": false}, {"id": "107", "title": "Absolute continuity and the fundamental theorem", "core": false}]},
-    {"num": "16", "title": "Advanced Lᵖ spaces and duality", "file": "16-advanced-lp-spaces-and-duality.html", "pdf": "pdf/lecture-16-advanced-lp-spaces-and-duality.pdf", "description": "Completeness, approximation, bounded linear functionals and weak convergence.", "lessons": [{"id": "108", "title": "Why the p-norm obeys the triangle inequality", "core": false}, {"id": "109", "title": "Completeness of Lp", "core": false}, {"id": "110", "title": "Approximating by smooth functions", "core": false}, {"id": "111", "title": "All bounded linear tests on Lp", "core": false}, {"id": "112", "title": "Extending a functional and finding its measure", "core": false}, {"id": "113", "title": "Weak and weak-star convergence", "core": false}]},
+    {"num": "16", "title": "Advanced Lᵖ spaces and duality", "file": "16-advanced-lp-spaces-and-duality.html", "pdf": "pdf/lecture-16-advanced-lp-spaces-and-duality.pdf", "description": "Completeness, approximation, bounded linear functionals and weak convergence.", "lessons": [{"id": "108", "title": "Why the p-norm obeys the triangle inequality", "core": false}, {"id": "109", "title": "Completeness of Lᵖ", "core": false}, {"id": "110", "title": "Approximating by smooth functions", "core": false}, {"id": "111", "title": "All bounded linear tests on Lᵖ", "core": false}, {"id": "112", "title": "Extending a functional and finding its measure", "core": false}, {"id": "113", "title": "Weak and weak-star convergence", "core": false}]},
   ];
 
   const kind = document.body.dataset.site;
@@ -29,7 +29,8 @@
   const lessons = chapters.flatMap(c => c.lessons.map(l => ({...l, chapter:c})));
   const allById = new Map(lessons.map(l => [l.id,l]));
   const core = lessons.filter(l => l.core);
-  const path = () => (kind === 'catalog' ? location.hash === '#foundations' :
+  const path = () => (kind==='catalog' || kind==='home' ?
+    /^#(?:outline-)?foundations(?:-\d+)?$/.test(location.hash) :
     new URLSearchParams(location.search).get('path') === 'foundations') ? 'foundations' : 'all';
   const route = () => path() === 'foundations' ? core : lessons;
   const indexUrl = () => site + 'index.html#' + path();
@@ -73,18 +74,24 @@
       a.prepend(tag);
       list.append(a);
     }
-    const first = recent.find(entry => kind === 'home' || entry.path === path());
+    const current=library?.currentChapter();
+    const choices=route().filter(l=>!current || current===l.chapter);
+    const first=recent.find(entry=>{
+      if (current && current!==allById.get(entry.id).chapter) return false;
+      return (!current && kind==='home' && path()==='all') || entry.path===path();
+    });
     const resume = $('#home-resume, .course-catalog #resume');
     if (resume) {
-      const next = route().find(l => !done[l.id]);
-      const target = first ? allById.get(first.id) : next || route()[0];
+      const next = choices.find(l => !done[l.id]);
+      const target = first ? allById.get(first.id) : next || choices[0];
       resume.href = lessonUrl(target, first?.path || path(), !!first);
       resume.textContent = (first ? 'Continue' : next ? 'Start' : 'Review') + ' lesson ' + target.id;
       if (kind === 'home') {
-        $('#last-lesson').hidden = !first;
+        $('#last-lesson').hidden = !first || !!current;
         $('#last-lesson').textContent = (first?.path === 'foundations' ? 'AI foundations' : 'Lecture ' + target.chapter.num) + ' / ' + target.title;
       }
     }
+    library?.progress();
     const count = route().filter(l => done[l.id]).length;
     if (kind === 'home') {
       $('#home-count').textContent = count + ' of ' + lessons.length;
@@ -110,7 +117,7 @@
   function setPathLinks() {
     const guide = kind === 'home' && location.hash === '#study-guide';
     const menu = $('#site-links');
-    menu.querySelector('[data-page=catalog]').href = indexUrl();
+    menu.querySelector('[data-page=catalog]').href = site+'index.html#outline'+(path()==='foundations'?'-foundations':'');
     const short = path() === 'foundations';
     menu.querySelector('[data-page=sources]').href = site + 'sources.html' + (short ? '?path=foundations' : '');
     for (const tab of $$('.reference-tabs a')) tab.search = short ? '?path=foundations' : '';
@@ -238,7 +245,7 @@
       $('#plan-intro').hidden=!plan;
       $('#catalog-hint').hidden=plan;
       for (const a of $$('.course-views a')) {
-        if (a.hash === '#'+path()) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+        if (a.hash === '#'+path() || a.hash===(plan?'#outline-foundations':'#outline')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
       }
       button();
     }
@@ -519,16 +526,19 @@
     const first = chapter.lessons[0];
     const menu = $('nav.side .lt');
     menu.replaceChildren(makeLink('#start','Lecture '+chapter.num+' · '+chapter.title));
-    $('nav.side .crs').href=indexUrl();
-    $('nav.side .crs').textContent=path()==='foundations'?'AI foundations':'Lessons';
+    const folderUrl='index.html#'+(path()==='foundations'?'foundations-':'folder-')+chapter.num;
+    $('nav.side .crs').href=folderUrl;
+    $('nav.side .crs').textContent='Chapter '+chapter.num;
     const trail=document.createElement('nav');
     trail.className='trail';
     trail.setAttribute('aria-label','Reading position');
     trail.innerHTML='<div class="rail"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a id="parent-folder"></a><span aria-hidden="true">/</span><a id="chapter-top" href="#start"></a><span aria-hidden="true">/</span><span id="trail-title"></span><div class="step-links"><a id="prev-step">'+arrow+'</a><div class="step-track"></div><a id="next-step">'+arrow+'</a></div></div>';
     $('.wrap').before(trail);
-    $('#parent-folder').textContent=path()==='foundations'?'AI foundations':'Lessons';
+    $('#parent-folder').textContent=path()==='foundations'?'AI foundations':'All chapters';
     $('#parent-folder').href=indexUrl();
-    $('#chapter-top').textContent='Lecture '+chapter.num;
+    $('#chapter-top').textContent='Chapter '+chapter.num;
+    $('#chapter-top').href=folderUrl;
+    $('#chapter-top').title='Open chapter folder';
     const actions=document.createElement('div');
     actions.className='actions';
     const jump=makeLink('#L'+first.id,'Start lesson '+first.id,'primary-action');
@@ -559,14 +569,11 @@
     });
   }
   if (kind==='reader' && chapter) initReader();
-  if (kind==='home') {
-    $$('.directory .chapter').forEach((a,i)=>{
-      const c=chapters[i];
-      const art=document.createElement('span');
-      art.className='chapter-art';
-      art.innerHTML=lessonArt(allById.get(c.lessons[0].id));
-      a.firstElementChild.after(art);
-    });
+  const library = (kind==='home'||kind==='catalog') && window.createCourseLibrary ?
+    window.createCourseLibrary({chapters,lessons,allById,lessonArt,lessonUrl,makeLink,fold,site,kind,path,read,write}) : null;
+  if (library && catalog) {
+    $('#all-route').href='#outline';
+    $('#core-route').href='#outline-foundations';
   }
 
   // Persist layout relative to a specific paragraph, so reopening a disclosure
@@ -579,7 +586,8 @@
   };
   function capture() {
     const state = {y:scrollY,hash:location.hash};
-    if (catalog) state.folder=catalog.state();
+    if (library && !library.isOutline()) state.library=library.state();
+    else if (catalog) state.folder=catalog.state();
     if (kind==='sources') state.sources={lecture:$('#lecture').value, query:$('#q').value};
     if (kind==='reader') {
       const section = activeSection();
@@ -607,7 +615,9 @@
     if (restoring || document.visibilityState==='prerender') return;
     const state=capture();
     try { history.replaceState({...history.state,math199:state},''); } catch { /* May be disabled for file URLs. */ }
-    if (catalog) write(session,folderKey(),state);
+    if (state.library && (!location.hash || /^#(all|starred|models|foundations|folder-|foundations-|lecture-)/.test(location.hash))) {
+      write(session,library.key(),state);
+    } else if (state.folder) write(session,folderKey(),state);
     if (state.id) {
       const track=path()==='foundations' && allById.get(state.id)?.core?'foundations':'all';
       write(local,posKey(track,state.id),state);
@@ -639,9 +649,13 @@
     const url=new URL(location.href);
     let state=history.state?.math199;
     if (state?.hash!==location.hash) state=null;
-    const destination=fragment();
-    const folder=catalog && destination?.matches('.lecs > li') ? destination : null;
-    if (!state && catalog && !destination) {
+    const browsing=library && !library.isOutline();
+    const destination=browsing && /^#(lecture-\d+|lectures)$/.test(location.hash) ? null : fragment();
+    if (!state && browsing && location.hash && !destination) {
+      state=read(session,library.key());
+    }
+    if (library) library.restore(state?.library);
+    if (!state && catalog && !browsing && !destination) {
       const previous=read(session,folderKey());
       if (isArrival) state=previous;
       else if (previous) state={folder:previous.folder,y:0};
@@ -657,10 +671,8 @@
       url.searchParams.delete('resume');
       try { history.replaceState(history.state,'',url); } catch { }
     }
-    if (catalog) {
-      const number=folder?.id.split('-')[1].padStart(2,'0');
-      catalog.restore(state?.folder || (number ? {open:[number]} : undefined));
-    }
+    if (catalog && !browsing) catalog.restore(state?.folder);
+    if (browsing && !isArrival && document.activeElement===document.body) library.focusPath();
     if (Array.isArray(state?.open)) {
       const expanded=new Set(state.open);
       details.forEach((d,i)=>d.open=expanded.has(i));
@@ -676,7 +688,7 @@
     const draw=()=>{
       if (visit!==token || !restoring) return;
       if (state) moveTo(state);
-      else if (kind==='lab' || (catalog && !to)) scrollTo({top:0,behavior:'instant'});
+      else if (kind==='lab' || ((library || catalog) && !to)) scrollTo({top:0,behavior:'instant'});
       else if (to) to.scrollIntoView({block:'start',behavior:'instant'});
       else if (!location.hash) scrollTo({top:0,behavior:'instant'});
       if (kind==='reader') updateTrail();

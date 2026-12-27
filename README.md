@@ -18,9 +18,11 @@ It is written for students who want a solid foundation in measure-theoretic prob
 
 ## Finding your place
 
-[Lessons](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html#all) lets you expand a lecture or search by lesson number, title or a term such as “outer measure” or “外测度”. Select **Lessons** in a lecture to return to your filtered list. The browser’s Back button returns to the passage you left, including an open solution.
+Open a [chapter folder](https://junjiearaoxiong.github.io/measure-theory/) to see its lessons, or switch to the [full outline](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html#outline). For example, [Chapter 01](https://junjiearaoxiong.github.io/measure-theory/#folder-01) contains eight lessons. Select a lesson to start reading, **Overview** to see the chapter introduction, or **PDF** for a printable copy.
 
-On the home page, **Continue** reopens your last reading position. **Recent** keeps the last six lessons you visited. Check off a lesson when you finish it. Both reading routes share those checkmarks. Reading history and progress stay in this browser. Clearing site data removes them.
+Search across the course or inside one chapter by number, title, or a term such as “outer measure” or “外测度”. Use the up arrow to return to the parent folder. Your browser’s Back button restores the previous view, including your search. Select the star beside any folder or lesson to add it to [Starred](https://junjiearaoxiong.github.io/measure-theory/#starred).
+
+On the home page, **Continue** reopens your last reading position. Inside a chapter it resumes that chapter. **Recent** keeps the last six lessons you visited. Both reading routes share completion checkmarks. Stars, layout preferences, reading history and progress stay in this browser. Clearing site data removes them.
 
 ## Lectures
 
