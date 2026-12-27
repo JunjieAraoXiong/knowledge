@@ -1,12 +1,14 @@
 # Math 199 study guide
 
-[**Read the complete guide**](Math-199-Study-Guide.pdf) · [Reading list](#reading-list) · [Source checks](#source-checks) · [Editable LaTeX](source)
+[**Read the complete guide**](Math-199-Study-Guide.pdf) · [Proof companion](Math-199-Proof-Companion.pdf) · [Measure theory route](#measure-theory-route) · [Reading list](#reading-list) · [Source checks](#source-checks) · [Editable LaTeX](source)
+
+The complete PDF contains 332 pages. The first 172 pages retain their lesson and review numbering. The remaining 160 pages contain proof indexes and 149 pages of derivations and examples.
 
 Start with ordinary algebra. The guide builds from proofs and calculus to Fourier analysis, probability, and random processes. Its 145 lessons include 79 foundation lessons, shown with orange numbers on the section contents pages.
 
 1. For a first pass, work through the sections in order. Try each warm-up before looking at the explanation.
 2. For a worksheet, turn to page 3 of the complete guide. The preparation column points to earlier skills. Lesson numbers match across PDFs.
-3. To test what you know, try the three problems at the end of each section. The final review has eight mixed problems with worked solutions.
+3. To test what you know, try the three problems at each section checkpoint. The final review has eight mixed problems with worked solutions.
 
 The individual PDFs are linked below. Download a PDF to use its internal navigation if the browser preview does not follow the links.
 
@@ -25,6 +27,49 @@ The individual PDFs are linked below. Download a PDF to use its internal navigat
 | [08 · Jump processes and harmonic functions](sections/08-jumps-and-harmonic-functions.pdf) | 131–145 | pp. 150–166 | Count jumps of different sizes and solve a boundary problem by averaging. |
 | [09 · Formula sheets and mixed review](sections/09-mixed-review.pdf) | Review | pp. 167–172 | Use two formula sheets and solve eight problems with worked answers. |
 
+## Measure theory route
+
+The [measure and integration PDF](sections/01-measure-and-integration.pdf) contains the lessons, both proof sequences and the four worked problems on its last page. For a first reading, use the pages below in order. The second column gives pages within that PDF.
+
+| Study target | Pages | Explain without looking |
+| --- | --- | --- |
+| Lessons 16–30 and the checkpoint | 2–17 | How can a dense set have length zero? Which limit may pass through an integral? |
+| P1.1–P1.9 · Construction, extension, completion and regularity | 19–27 | Why does the cutting test produce a measure? Why do Borel and Lebesgue sets differ? |
+| P1.10–P1.19 · Simple functions, convergence and approximation | 28–37 | How do monotone convergence, Fatou and dominated convergence fit together? When can Egorov or Lusin help? |
+| P1.20–P1.24 · Product measures, Tonelli, Fubini and weighted sums | 38–42 | Where does integrability enter the change of order? |
+| PM.1–PM.3 · Pushforwards and Lebesgue–Stieltjes measures | 44–46 | How can the Cantor function have derivative zero almost everywhere and still increase by one? |
+| PM.4–PM.8 · Hahn, Jordan, Lebesgue decomposition and Radon–Nikodym | 47–51 | Construct a density, isolate singular mass and compute total variation. Defer the complex case until Lesson 37. |
+| PM.9–PM.13 · Maximal averages, differentiation, bounded variation and absolute continuity | 52–56 | Which part of a distribution is lost by taking derivatives? When does integration recover the original function? |
+| PM.14 · Vitali convergence | 57 | How can a sequence converge in measure and keep its integral? |
+| PM.15–PM.16 · Local inverses and the Jacobian | 58–59 | Why does the determinant measure local volume change? Return here after Lessons 31–35 and 126. |
+| PM.17 · Four worked tests | 60 | Try all four before reading the calculations. |
+
+Continue with [Section 02](sections/02-linear-algebra-and-hilbert-spaces.pdf) for Hölder, Minkowski, completeness, density and duality of function spaces. Compare the construction in PM.6 with the projection argument in [P4.5](sections/04-probability.pdf). Then use [P5.1](sections/05-conditional-expectation-and-martingales.pdf) to construct conditional expectation.
+
+For extra exercises use [Axler, Measure, Integration & Real Analysis](https://measure.axler.net/MIRA.pdf), especially 2D–2E, 3A–3B, 4A–4B, 5A–5C, 7A–7B and 9A–9B. Topic selection also draws on [Carnegie Mellon’s graduate measure course](https://www.math.cmu.edu/~gautam/sj/teaching/2020-21/720-measure/index.html) and [Florida’s analysis syllabus](https://math.ufl.edu/qualifying-exam-syllabi/maa-6616-6617-analysis/).
+
+**Further directions.** The guide treats Lebesgue and finite Borel regularity and the Hilbert space representation theorem. Representation of positive functionals on continuous functions by Radon measures, disintegration on general spaces and the full theory of Hausdorff measures remain further courses of study. The dimension arguments here focus on Brownian paths. For those, see [Mörters and Peres, Brownian Motion, Chapter 4](https://www.mi.uni-koeln.de/~moerters/book/book.pdf#page=116).
+
+## Proof companion
+
+Use **Related proof** on a lesson to jump to one starting argument. Select **Proofs** for the whole section. In the complete guide and section PDFs, the lesson numbers above each proof go back to the examples. The [standalone companion](Math-199-Proof-Companion.pdf) uses the same proof labels, with the lessons in the separate guide.
+
+| Group | Complete guide | Companion | Topics |
+| --- | --- | --- | --- |
+| 0 · Proofs, limits and calculus | pp. 174–184 | pp. 2–12 | Real completeness, compactness, calculus and Taylor remainders. |
+| 1 · Measure and integration | pp. 185–209 | pp. 13–37 | Extension, regularity, convergence, products and the order of integration. |
+| M · Densities and differentiation | pp. 210–227 | pp. 38–55 | Signed measures, Radon–Nikodym, maximal averages and the fundamental theorem. |
+| 2 · Linear algebra and Hilbert spaces | pp. 228–248 | pp. 56–76 | Spectral theorems, function spaces, projection, bases and duality. |
+| 3 · Fourier series and transforms | pp. 249–266 | pp. 77–94 | Approximation, Gibbs overshoot, convolution, inversion and Plancherel. |
+| 4 · Probability and distributions | pp. 267–272 | pp. 95–100 | Distributions, independence, Borel–Cantelli and a second proof of the density theorem. |
+| 5 · Conditional expectation and martingales | pp. 273–280 | pp. 101–108 | Conditional means, optional stopping, maximal inequalities and the strong law. |
+| 6 · Markov chains, stopping and renewal | pp. 281–300 | pp. 109–128 | Returns, lattice probabilities, continuous time, renewal limits and queues. |
+| 7 · Random walks and Brownian motion | pp. 301–317 | pp. 129–145 | Transform limits, path convergence, roughness, dimension and heat flow. |
+| 8 · Jump processes and harmonic functions | pp. 318–332 | pp. 146–160 | Jump laws, stable limits, fractional paths, boundary problems and conformal maps. |
+
+The starting assumptions include the ordered complete real numbers, elementary geometry, induction and ordinary set theory. The choice of representatives in the Vitali example and Zorn’s lemma for arbitrary orthonormal families are explicit inputs. Some theorems are proved in the form needed for a lesson. For instance P6.7 treats the simple lattice walk, P6.16 uses nonarithmetic positive lifetimes with finite mean, P7.5 treats independent identically distributed centered increments of finite variance after normalization, and P8.6 treats symmetric densities with a power tail.
+
+
 ## Source checks
 
 Page 172 of the complete guide and page 6 of the [review](sections/09-mixed-review.pdf) explain five points worth checking against the reference material.
@@ -34,7 +79,7 @@ Page 172 of the complete guide and page 6 of the [review](sections/09-mixed-revi
 - In the reflection argument the unconditional upper-tail probability equals the probability of a hit times the conditional upper-tail probability. See [MIT 18.S096, lecture 17, pp. 3–4](https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/3b97c6b0c282dd9dc024c4c7ffe3fba8_MIT18_S096F13_lecnote17.pdf#page=4).
 - The expected number of cells intersecting the Brownian zero set suggests an exponent. An almost sure dimension result requires a separate argument. See [Igusa, Section 8.3.4](https://people.brandeis.edu/~igusa/Math56F06/Math56a_lectures.pdf#page=80).
 
-Run [check_examples.py](check_examples.py) with Python 3 to recalculate 43 selected values by direct enumeration, numerical integration and other independent calculations. These tests use the standard library. They check particular worked examples. The notes use some advanced results as stated theorems, including the general renewal theorem and the functional central limit theorem.
+Run [check_examples.py](check_examples.py) with Python 3 to recalculate 52 selected values by direct enumeration, numerical integration and other independent calculations. These tests use the standard library. They check particular worked examples. The proofs of the renewal limit and functional central limit theorem are in P6.13–P6.17 and P7.5.
 
 ## Reading list
 

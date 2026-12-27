@@ -57,6 +57,24 @@ def run():
     for n in (1, 5, 50):
         check(f"Area of spike at n={n}", integral(lambda x: n, 0, 1/n), 1)
 
+    print("M   Measure proofs")
+    # Construct the actual surviving intervals, including the mass of each.
+    intervals = [(F(0), F(1), F(1))]
+    for level in range(1, 9):
+        intervals = [(a + j*(b-a)/3, a + (j+1)*(b-a)/3, mass/2)
+                     for a, b, mass in intervals for j in (0, 2)]
+    check("Cantor length at level eight", sum(b-a for a,b,_ in intervals), F(2,3)**8)
+    check("Cantor mass at level eight", sum(w for _,_,w in intervals), 1)
+    check("Largest interval mass", max(w for _,_,w in intervals), F(1,256))
+    check("Jordan positive mass", integral(lambda x: max(2*x-1, 0), 0, 1), 0.25)
+    check("Total variation of signed density", integral(lambda x: abs(2*x-1), 0, 1), 0.5)
+    check("Density chain rule", integral(lambda x: 2*x*1.5*x, 0, 1), 1)
+    check("Stieltjes integral with a jump", integral(lambda x: x*2*x, 0, 1)+3/2, F(13,6))
+    check("Polar integral of unit disk", integral(lambda r: 2*pi*r, 0, 1), pi)
+    draws = [sum(i<2 for i in pair) for pair in permutations(range(5),2)]
+    avg = F(sum(draws), len(draws))
+    check("Hypergeometric variance", sum((x-avg)**2 for x in draws)/len(draws), F(9,25))
+
     print("02  Linear algebra and Hilbert spaces")
     residual = lambda x: x*x - 1/3
     check("Dot product with constant", integral(residual, -1, 1), 0)
