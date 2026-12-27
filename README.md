@@ -10,7 +10,7 @@ The website is the best way to read everything here. The figures move, and the l
 | --- | --- |
 | [Home page](https://junjiearaoxiong.github.io/measure-theory/) | Links to everything in this repository |
 | [All 78 lessons](https://junjiearaoxiong.github.io/measure-theory/lectures/) | The ten lectures, lesson by lesson |
-| [Proof lab](https://junjiearaoxiong.github.io/measure-theory/lectures/proof-lab.html) | A study order for the lessons, and seven key proofs to step through |
+| [Proof lab](https://junjiearaoxiong.github.io/measure-theory/lectures/proof-lab.html) | A study order for the lessons, and eleven key proofs explained line by line |
 | [Study guide](study-guide/Math-199-Study-Guide.pdf) | A separate set of notes that starts from ordinary algebra ([sections](study-guide/#sections)) |
 | [Presentation](#presentation-itô-calculus-and-stochastic-integration) | Slides, handout, lecture notes and a Python notebook |
 
@@ -31,7 +31,7 @@ Each lesson has the text, a figure you can move, exercises and solutions.
 | 9 | Itô calculus | 67 to 73 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/09-ito-calculus.html) | [PDF](lectures/pdf/lecture-09-ito-calculus.pdf) |
 | 10 | Lᵖ and Hilbert spaces for AI | 74 to 78 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/10-lp-and-hilbert-spaces-for-ai.html) | [PDF](lectures/pdf/lecture-10-lp-and-hilbert-spaces-for-ai.pdf) |
 
-The PDFs are up to date. The interactive pages are still being revised, so where a page and its PDF disagree, go by the PDF.
+On the web, each lesson gives the definition first, then the explanation in short steps, and then the pattern to reuse. The PDFs keep the original notes pages. Both have the same exercises and solutions.
 
 The lectures use lesson numbers 01 to 78. The study guide has its own 145 lesson numbers, and the two do not match.
 
