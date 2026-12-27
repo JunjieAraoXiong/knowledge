@@ -270,33 +270,246 @@
   const activeSection = () => sections.findLast(el => el.getBoundingClientRect().top <= Math.max(110,innerHeight*.33));
   const narrow = matchMedia('(max-width:1020px)');
   let activeId = '';
+  function lessonArt(lesson) {
+    const n = +lesson.id, k = n % 3, ink = 'var(--diagram)', gold = 'var(--highlight)';
+    let art = '';
+    const line = (d, color = ink, opacity = 1, fill = 0) => {
+      art += `<path d="${d}" stroke="${color}" opacity="${opacity}" fill="${color}" fill-opacity="${fill}"/>`;
+    };
+    const ghost = d => line(d, ink, .3);
+    const mark = (x,y,r=3.5,color=gold) => {
+      art += `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="none"/>`;
+    };
+    const series = (m,fn) => Array.from({length:m},(_,i)=>fn(i)).join(' ');
+    const curve = fn => 'M' + series(41,i=>`${10+3*i},${Math.round(fn(i/40))}`);
+    const axis = 'M9 79H131M19 88V12';
+    const wave = 'M10 70C39 73 35 20 64 23S97 74 130 38';
+    const walk = 'M10 64l8 -10 6 6 8 -21 6 10 7 -6 6 21 4 -7 5 11 8 -23 5 7 6 -26 7 8 5 -14 5 23 6 -8 5 17 8 -23 7 9 8 -16';
+    switch (+lesson.chapter.num) {
+      case 1:
+        if (n === 1) {
+          ghost('M10 76H130M22 70V82M64 70V82M89 70V82M118 70V82');
+          line('M22 53V31H89V53ZM64 65V43H118V65Z',ink,1,.09);
+          line('M64 43H89V53H64Z',gold,1,.4);
+          mark(22,76); mark(118,76);
+        } else if (n === 2) {
+          ghost('M10 50H130');
+          [19,44,69,94,119].forEach((x,i)=>{
+            const w=[9,5,17,7,4][i];
+            line(`M${x-w} 50a${w} ${w} 0 0 1 ${2*w} 0`);
+            mark(x,50,2.8);
+          });
+          ghost('M52 60V68H86V60M14 60V64H24V60M111 60V64H127V60');
+        } else if (n === 3) {
+          line('M46 50a31 31 0 1 0 62 0a31 31 0 1 0 -62 0M16 50a31 31 0 1 0 62 0a31 31 0 1 0 -62 0',ink,1,.06);
+          line('M62 23A31 31 0 0 1 62 77A31 31 0 0 1 62 23Z',gold,1,.23);
+          mark(120,27);
+        } else if (n === 4) {
+          [1,2,4,8].forEach((m,j)=>line(series(m,i=>`M${12+116*i/m} ${28+17*j}v-8h${116/m-4}v8Z`),j===2?gold:ink,1,.12));
+        } else if (n === 5) {
+          ghost('M18 37h45v39H18ZM54 14h42v42H54ZM88 32h36v51H88ZM53 54h36v30H53Z');
+          line('M27 60C24 32 58 50 67 28S91 55 108 48S112 83 78 72S31 92 27 60Z',ink,1,.09);
+          mark(68,28); mark(108,48);
+        } else if (n === 6) {
+          ghost(axis);
+          line('M20 79V64H36V39H52V24H68V31H84V52H100V57H116V79Z',ink,.7,.12);
+          line(wave,gold);
+        } else if (n === 7) {
+          ghost(axis);
+          [1,2,4,8].forEach((a,i)=>line(curve(t=>75-60*(1-Math.exp(-a*t))),i===3?gold:ink,.35+i*.21));
+          mark(10,75);
+        } else {
+          ghost('M15 58L73 26L126 51L68 83Z');
+          for(let i=0;i<5;i++) line(`M${15+i*14} ${62-i*8}l53 25v${-6-i*4}l-53 -25Z`,i===2?gold:ink,.87,.11);
+        }
+        break;
+      case 2: {
+        const x=74+9*k;
+        ghost('M15 83H129M28 89V12');
+        line(`M28 83L${x} 22V83M${x-9} 83v-9h9`);
+        line(`M28 83H${x}`,gold);
+        mark(x,22); mark(x,83);
+        break;
+      }
+      case 3:
+        ghost('M9 50H131');
+        [1,3,5].forEach(j=>line(curve(t=>50-28*Math.sin((2+k)*Math.PI*t*j)/j),ink,.35));
+        line(curve(t=>50-[1,3,5].reduce((s,j)=>s+28*Math.sin((2+k)*Math.PI*t*j)/j,0)),gold);
+        break;
+      case 4: {
+        const bell=t=>79-60*Math.exp(-(18+8*k)*(t-.5)**2);
+        const d=curve(bell);
+        line(d+'V79H10Z',ink,.35,.18); line(d);
+        line('M10 79H130M70 79V19',ink,.65);
+        mark(70,19); mark(70,79);
+        break;
+      }
+      case 5:
+        line('M13 50L48 29L84 19L120 10M13 50L48 71L84 81L120 90M48 29L84 50L120 29M48 71L84 50L120 71M48 29L84 19L120 29M48 71L84 81L120 71',ink,.5);
+        line(['M13 50L48 29L84 50L120 71','M13 50L48 71L84 50L120 29','M13 50L48 29L84 19L120 29'][k],gold);
+        [[13,50],[48,29],[48,71],[84,19],[84,50],[84,81]].forEach(([x,y])=>mark(x,y,3.4,ink));
+        mark(120,k?29:71); break;
+      case 6:
+        line('M33 63L59 30M50 33L59 30L58 39M81 30L107 63M98 60L107 63V54M101 73H39L46 67M39 73L46 79');
+        [[26,73],[70,20],[114,73]].forEach(([x,y],i)=>{
+          line(`M${x-12} ${y}a12 12 0 1 0 24 0a12 12 0 1 0 -24 0`,i===k?gold:ink,1,.1);
+          mark(x,y,3,i===k?gold:ink);
+        }); break;
+      case 7:
+        ghost('M10 64H130M10 20H130');
+        line(walk); mark(91,20); mark(130,22); break;
+      case 8:
+        if(n>=65) {
+          line('M33 50a37 37 0 1 0 74 0a37 37 0 1 0 -74 0',ink,1,.06);
+          line('M52 18A37 37 0 0 1 100 28',gold);
+          line('M60 64l12 -8 -6 -12 12 4 -1 -14 12 -16'); mark(89,18);
+        } else {
+          ghost(axis);
+          line('M10 72H38M38 51H61M61 62H82M82 35H107M107 15H130');
+          [[38,51],[61,62],[82,35],[107,15]].forEach(([x,y])=>mark(x,y));
+        } break;
+      case 9:
+        ghost('M10 83H130M10 64L32 39L51 64L79 26L102 35L130 22');
+        line('M10 83V64H32V39H51V64H79V26H102V35H130V83Z',ink,.56,.11);
+        line(walk,gold); break;
+      case 10:
+        line('M70 12L108 50L70 88L32 50ZM32 50a38 38 0 1 0 76 0a38 38 0 1 0 -76 0M32 12H108V88H32Z',ink,.72,.04);
+        line('M70 50L97 23',gold); mark(97,23); break;
+      case 11:
+        line('M18 15H122V85H18ZM59 15V85M59 47H122M88 47V85M18 65H59M88 66H122M102 66V85');
+        line(['M18 15H59V65H18Z','M59 47H88V85H59Z','M88 47H122V66H88Z'][k],gold,1,.23); break;
+      case 12:
+        ghost(series(6,i=>`M${20+i*20} 15V85M20 ${15+i*14}H120`));
+        line('M20 85V15H120V85ZM20 85Q41 19 120 15',ink,1,.05);
+        line(`M${40+20*k} 15V85M20 ${71-14*k}H120`,gold);
+        mark(40+20*k,71-14*k,4,ink); break;
+      case 13:
+        ghost(axis);
+        [1,2,4,8].forEach((p,i)=>line(curve(t=>79-63*t**p),i===k+1?gold:ink,.85));
+        mark(130,16); break;
+      case 14:
+        ghost('M10 50H130');
+        line('M10 50C28 50 27 9 50 16S64 50 79 50Z',ink,1,.15);
+        line('M79 50C95 50 91 86 111 83S119 50 130 50Z',gold,1,.17);
+        mark(79,50); break;
+      case 15:
+        ghost(axis); line(wave);
+        line('M24 75L65 11',gold); mark(44,44);
+        ghost('M44 44V79H82V44Z'); break;
+      case 16:
+        ghost('M10 48L50 88M20 12L97 89M45 10L122 87');
+        line('M40 50a30 30 0 1 0 60 0a30 30 0 1 0 -60 0',ink,1,.08);
+        line('M70 50L91 29M70 8L131 69',gold);
+        mark(91,29); mark(70,50,3,ink); break;
+    }
+    return `<svg aria-hidden="true" viewBox="0 0 140 100" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">${art}</svg>`;
+  }
+
+  // Use the same order for the pager, mini outline and end-of-lesson previews.
+  const routeFor = l => path()==='foundations' && (!l || l.core) ? core : lessons;
+  const arrow = '<svg class="turn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"/></svg>';
+  const bookIcon = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h1m4 0h9M3 10h1m4 0h9M3 15h1m4 0h9"/></svg>';
+  function destination(current,delta) {
+    const order=routeFor(current);
+    const target=current ? order[order.indexOf(current)+delta] :
+      delta>0 && order.find(l=>l.chapter===chapter);
+    if (target) return {
+      href:linkTo(target,order===core?'foundations':'all'),
+      label:(delta<0?'Previous':'Next')+' · Lesson '+target.id,
+      title:target.title, illustration:lessonArt(target)
+    };
+    const overview=current && delta<0;
+    return {
+      href:overview?'#start':indexUrl(),
+      label:overview?'Lecture '+chapter.num:'Directory',
+      title:overview?'Lecture overview':order===core?'AI foundations':'All lessons',
+      illustration:bookIcon
+    };
+  }
+  function preview(current,delta) {
+    const d=destination(current,delta);
+    const a=makeLink(d.href,'',delta<0?'lesson-card previous':'lesson-card following');
+    const label=document.createElement('small');
+    label.textContent=d.label;
+    label.insertAdjacentHTML(delta<0?'afterbegin':'beforeend',arrow);
+    const title=document.createElement('strong');
+    title.textContent=d.title;
+    a.append(label,title);
+    a.insertAdjacentHTML('beforeend',d.illustration);
+    return a;
+  }
+  function installCards(section) {
+    const lesson=allById.get(section.id.slice(1));
+    const order=routeFor(lesson);
+    const row=section.querySelector('.path-nav') || document.createElement('nav');
+    row.className='path-nav';
+    row.setAttribute('aria-label','Lesson '+lesson.id+' navigation');
+    const tools=document.createElement('div');
+    tools.className='lesson-tools';
+    const task=section.querySelector('label.done');
+    const box=task.querySelector('input');
+    // The completion store is authoritative when Back restores form controls.
+    box.autocomplete='off';
+    box.setAttribute('aria-label','Mark lesson '+lesson.id+' as complete');
+    task.replaceChildren(box);
+    task.insertAdjacentHTML('beforeend','<span class="unchecked">Mark complete</span><span class="checked">Completed</span>');
+    const directory=makeLink(order===core?'index.html#foundations':'index.html#all',
+      order===core?'AI foundations':'All lessons','path-step');
+    directory.insertAdjacentHTML('afterbegin',bookIcon);
+    const count=document.createElement('span');
+    count.textContent=(order.indexOf(lesson)+1)+' / '+order.length;
+    directory.append(count);
+    tools.append(task,directory);
+    row.replaceChildren(preview(lesson,-1),preview(lesson,1));
+    section.append(tools,row);
+  }
+  function installSteps() {
+    const dock=$('.step-links');
+    const track=$('.step-track');
+    for (const item of chapter.lessons) {
+      if (path()==='foundations' && !item.core) continue;
+      const a=makeLink('#L'+item.id,'');
+      a.setAttribute('aria-label','Lesson '+item.id+' · '+item.title);
+      a.dataset.tip=a.getAttribute('aria-label');
+      a.dataset.lesson=item.id;
+      track.append(a);
+    }
+    const mount=()=> {
+      if (narrow.matches) $('nav.side').append(dock);
+      else $('.trail .rail').append(dock);
+    };
+    mount();
+    narrow.addEventListener('change',mount);
+  }
   function updateTrail() {
     const el=activeSection();
     const id=el?.id.slice(1) || '';
+    const dock=$('.step-links');
+    const fraction=el?(Math.max(110,innerHeight*.33)-el.getBoundingClientRect().top)/el.offsetHeight:0;
+    const progress=Math.min(1,Math.max(0,fraction));
+    dock.style.setProperty('--read',progress);
+    if (narrow.matches) $('nav.side').style.setProperty('--read',progress);
     if (id === activeId) return;
     activeId=id;
     const lesson = allById.get(id);
-    const short = path()==='foundations' && (!lesson || lesson.core);
-    const order = short?core:lessons;
-    const ix=order.indexOf(lesson);
     const label = $('#trail-title');
     label.textContent=lesson?'Lesson '+id+' · '+lesson.title:chapter.title;
     label.title=label.textContent;
-    const prev = $('#prev-step'), next = $('#next-step');
-    const earlier = ix>0 ? order[ix-1] : null;
-    const later = lesson ? order[ix+1] : order.find(l=>l.chapter===chapter);
-    for (const [a,l,dir] of [[prev,earlier,'Previous'],[next,later,'Next']]) {
-      const text = l ? dir+' lesson '+l.id+' · '+l.title : lesson && a===prev ? 'Lecture overview' : 'Lesson directory';
-      a.href=l?linkTo(l,short?'foundations':'all'):lesson && a===prev?'#start':indexUrl();
-      a.title=text;
-      a.setAttribute('aria-label',text);
+    for (const [a,delta] of [[$('#prev-step'),-1],[$('#next-step'),1]]) {
+      const d=destination(lesson,delta);
+      a.href=d.href;
+      a.dataset.tip=d.label+' · '+d.title;
+      a.setAttribute('aria-label',a.dataset.tip);
     }
-    for (const a of $$('nav.side a[data-l]')) {
-      if (a.dataset.l===id) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');
+    for (const a of $$('nav.side a[data-l],.step-track a')) {
+      const target=a.dataset.lesson || a.dataset.l;
+      if (target===id) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');
+      if (a.dataset.lesson) a.classList.toggle('earlier',Number(target)<Number(id));
     }
     const summary = $('nav.side summary');
-    summary.textContent=lesson?'Lecture '+chapter.num+' / Lesson '+id:'Lecture '+chapter.num+' contents';
+    summary.textContent=lesson?'Lesson '+id:'Lecture '+chapter.num;
   }
+
   function initReader() {
     const intro = $('main header');
     const first = chapter.lessons[0];
@@ -307,7 +520,7 @@
     const trail=document.createElement('nav');
     trail.className='trail';
     trail.setAttribute('aria-label','Reading position');
-    trail.innerHTML='<div class="rail"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a id="parent-folder"></a><span aria-hidden="true">/</span><a id="chapter-top" href="#start"></a><span aria-hidden="true">/</span><span id="trail-title"></span><div class="step-links"><a id="prev-step">‹</a><a id="next-step">›</a></div></div>';
+    trail.innerHTML='<div class="rail"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a id="parent-folder"></a><span aria-hidden="true">/</span><a id="chapter-top" href="#start"></a><span aria-hidden="true">/</span><span id="trail-title"></span><div class="step-links"><a id="prev-step">'+arrow+'</a><div class="step-track"></div><a id="next-step">'+arrow+'</a></div></div>';
     $('.wrap').before(trail);
     $('#parent-folder').textContent=path()==='foundations'?'AI foundations':'Lessons';
     $('#parent-folder').href=indexUrl();
@@ -330,21 +543,8 @@
       while (ai.nextElementSibling && ai.nextElementSibling!==pre) note.append(ai.nextElementSibling);
       ai.remove();
     }
-    // The original core-path pager already handles the jumps from 16 to 26
-    // and from 35 to 74. Supply the same control for the full course.
-    for (const section of sections) {
-      if (section.querySelector('.path-nav')) continue;
-      const lesson=allById.get(section.id.slice(1));
-      const i=lessons.indexOf(lesson);
-      const row=document.createElement('nav');
-      row.className='path-nav';
-      row.setAttribute('aria-label','Lesson '+lesson.id+' navigation');
-      const prev=lessons[i-1],next=lessons[i+1];
-      row.append(prev?makeLink(linkTo(prev,'all'),'← Previous · '+prev.id):makeLink('#start','Overview'),
-        makeLink('index.html#all','All lessons','path-step'),
-        next?makeLink(linkTo(next,'all'),'Next · '+next.id+' '+next.title+' →'):makeLink('index.html#all','Review your progress →'));
-      section.append(row);
-    }
+    installSteps();
+    for (const section of sections) installCards(section);
     activeId=null;
     updateTrail();
     let frame=0;
@@ -355,6 +555,15 @@
     });
   }
   if (kind==='reader' && chapter) initReader();
+  if (kind==='home') {
+    $$('.directory .chapter').forEach((a,i)=>{
+      const c=chapters[i];
+      const art=document.createElement('span');
+      art.className='chapter-art';
+      art.innerHTML=lessonArt(allById.get(c.lessons[0].id));
+      a.firstElementChild.after(art);
+    });
+  }
 
   // Persist layout relative to a specific paragraph, so reopening a disclosure
   // or changing viewport size does not move the reader to a different lesson.
@@ -374,7 +583,12 @@
       if (section && scrollY>=section.offsetTop-140) {
         state.id=section.id.slice(1);
         const children=[...section.children];
-        const block=children.findLast(el=>el.getBoundingClientRect().top<=115 && el.getClientRects().length);
+        // At the end of a lesson the exercise above the cards can reflow when
+        // its math fonts load. Keep the visible navigation itself in place.
+        const cards=section.querySelector('.path-nav');
+        const bounds=cards?.getBoundingClientRect();
+        const block=bounds && bounds.top<innerHeight*.7 && bounds.bottom>100 ? cards :
+          children.findLast(el=>el.getBoundingClientRect().top<=115 && el.getClientRects().length);
         state.block=children.indexOf(block);
         state.top=(block || section).getBoundingClientRect().top;
       }
@@ -484,16 +698,88 @@
     else queueSave();
     if (kind==='lab') requestAnimationFrame(setPathLinks);
   },true);
-  addEventListener('pagehide',remember);
+  function saveOnLeave() {
+    // A departing document may have already relaid out its figures. Prefer
+    // the position saved at the click if the reader hasn't moved since then.
+    const last=history.state?.math199;
+    if (kind==='reader' && last?.y===scrollY && last.hash===location.hash &&
+        last.open?.join()===details.flatMap((d,i)=>d.open?[i]:[]).join()) return;
+    remember();
+  }
+  addEventListener('pagehide',saveOnLeave);
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden) remember();
+    if (document.hidden) saveOnLeave();
   });
   addEventListener('storage',setProgress);
+  if (kind==='reader') {
+    // Browsers can restore old form values after firing pageshow/popstate.
+    const refreshChecks=()=>requestAnimationFrame(()=>{
+      const done=read(local,'math199-done');
+      if (!done) return;
+      for (const input of $$('.done input[data-l]')) input.checked=!!done[input.dataset.l];
+    });
+    addEventListener('pageshow',refreshChecks);
+    addEventListener('popstate',refreshChecks);
+  }
   addEventListener('pageshow',e=>{
     setProgress();
     if (e.persisted) position(false);
   });
   let address=location.href;
+  // Keep short jumps spatially connected. Crossfade long jumps so a reader
+  // needn't watch several screens of equations fly by. Leave Back to position().
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('click',e=>{
+    if (kind!=='reader' || reducedMotion.matches || e.defaultPrevented || e.button!==0 ||
+        e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const a=e.target.closest('a[href]');
+    if (!a || a.target || a.hasAttribute('download') || a.origin!==location.origin || a.pathname!==location.pathname ||
+        a.search!==location.search || !/^#(L\d+|start)$/.test(a.hash)) return;
+    const target=byId(a.hash.slice(1));
+    if (!target || !a.closest('.lesson-card,.step-links,nav.side,.trail,main header,.opening')) return;
+    const offset=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const distance=target.getBoundingClientRect().top-offset;
+    const short=Math.abs(distance)<innerHeight*1.45;
+    if (!short && !document.startViewTransition) return;
+    e.preventDefault();
+    const url=a.href;
+    // A second click, a manual scroll, or Back can cancel a turn.
+    const turn=++token;
+    restoring=true;
+    clearTimeout(pending);
+    const jump=()=>{
+      if (turn!==token || !restoring) return;
+      try {
+        if (location.href!==url || Math.abs(distance)>1) history.pushState(null,'',url);
+        else history.replaceState(null,'',url);
+      } catch {
+        restoring=false;
+        location.assign(url);
+        return;
+      }
+      address=location.href;
+      position(false);
+      if (!a.closest('.step-links') && (!a.closest('nav.side') || narrow.matches)) {
+        const heading=target.querySelector('h2,h1') || target;
+        heading.tabIndex=-1;
+        heading.focus({preventScroll:true});
+      }
+    };
+    if (short) {
+      const initial=scrollY, time=performance.now();
+      const frame=now=>{
+        if (turn!==token || !restoring) return;
+        const t=Math.min(1,Math.max(0,(now-time)/245));
+        scrollTo({top:initial+distance*t*t*(3-2*t),behavior:'instant'});
+        if (t===1) jump(); else requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    } else {
+      document.startViewTransition(jump);
+    }
+  });
+
+
   addEventListener('popstate',()=>{position(false);address=location.href;});
   addEventListener('hashchange',()=>{
     if (location.href!==address) {position(false);address=location.href;}

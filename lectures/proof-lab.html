@@ -8093,9 +8093,13 @@ for (const [at, tx] of TEXT.entries()) {
     <h3>The proof, step by step</h3>
     <div class="stage"><div class="plate"><canvas role="img" aria-label="${tx.title.replace(/<[^>]+>/g, '')}: interactive figure. The numbers below it give the current values." style="height:${lab.height}px"></canvas>
       <div class="ctl">${lab.controls.map(k => k.t === 'range' ? `<label for="${tx.id}-${k.k}">${k.label} <output></output><input type="range" id="${tx.id}-${k.k}" min="${k.min}" max="${k.max}" step="${k.step || 1}" value="${k.v}"></label>` : k.t === 'pick' ? `<label for="${tx.id}-${k.k}">${k.label}<select id="${tx.id}-${k.k}">${k.o.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>` : `<button type="button" id="${tx.id}-${k.k}">${k.label}</button>`).join('')}</div><dl class="read"></dl></div>
-    <div class="proof"><div class="pills" role="group" aria-label="Steps">${tx.steps.map((p, i) => `<button type="button" data-s="${i}" aria-label="Step ${i + 1}: ${p.t.replace(/<[^>]+>/g, '')}">${i + 1}</button>`).join('')}<button type="button" class="wide" data-all aria-pressed="false">Show all</button></div>
+    <div class="proof"><div class="pills" role="group" aria-label="Steps">
+        <span class="proof-place" role="status"></span>
+        <button type="button" class="wide" data-all aria-pressed="false">Show all</button>
+        <div class="proof-steps">${tx.steps.map((p, i) => `<button type="button" data-s="${i}" aria-label="Step ${i + 1}: ${p.t.replace(/<[^>]+>/g, '')}">${i + 1}</button>`).join('')}</div>
+      </div>
       ${tx.steps.map((p, i) => `<section class="st" data-i="${i}"><p class="tag">Step ${i + 1} of ${N}</p><h3>${p.t}</h3><p>${p.idea}</p>${rowsOf(p.lines)}<p class="look"><strong>In the figure.</strong> ${p.look}</p></section>`).join('')}
-      <div class="nav"><button type="button" data-n="-1">Back</button><button type="button" data-n="1">Next step</button></div></div></div>
+      <div class="nav"><button type="button" data-n="-1"><span aria-hidden="true">←</span> Previous</button><button type="button" data-n="1">Next step <span aria-hidden="true">→</span></button></div></div></div>
     <div class="after"><div><h4>Common mistake</h4><p>${tx.mistake}</p></div><div><h4>Break it</h4><p>${tx.breakit}</p></div><div><h4>What the picture does not prove</h4><p>${tx.limit}</p></div></div>
     <h3>Used here without proof</h3><dl class="words">${tx.given.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
     <h3>Check yourself</h3>${tx.checks.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
@@ -8116,6 +8120,13 @@ for (const [at, tx] of TEXT.entries()) {
   const showSteps = () => {
     $('[data-all]').setAttribute('aria-pressed', whole);
     $('[data-all]').textContent = whole ? 'One at a time' : 'Show all';
+    $('.proof-place').textContent = 'Step ' + (step+1) + ' of ' + N;
+    $('.proof-steps').style.setProperty('--progress', step / (N-1));
+    for (const delta of [-1, 1]) {
+      const next = $('[data-s="' + (step+delta) + '"]');
+      const button = $('[data-n="' + delta + '"]');
+      button.title = next?.getAttribute('aria-label') || '';
+    }
     draw();
     place.save({ step, whole });
   };
@@ -8126,7 +8137,25 @@ for (const [at, tx] of TEXT.entries()) {
     whole = saved?.whole === true;
     showSteps();
   });
-  const go = i => { step = Math.max(0, Math.min(N - 1, i)); showSteps(); const t = whole ? el.querySelector(`.st[data-i="${step}"]`) : $('.pills'), y = t.getBoundingClientRect().top; if (y < 60 || y > innerHeight - 160) t.scrollIntoView({ block: 'start' }); };
+  const go = i => {
+    const previous = step;
+    step = Math.max(0, Math.min(N - 1, i));
+    if (previous === step) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.documentElement.classList.add('proof-turn');
+    showSteps();
+    const panel = $('.st[data-i="' + step + '"]');
+    const target = whole ? panel : $('.pills');
+    const y = target.getBoundingClientRect().top;
+    if (y < 60 || y > innerHeight - 160) {
+      target.scrollIntoView({block:'start',behavior:reduce ? 'instant' : 'smooth'});
+    }
+    if (!reduce && panel.animate) {
+      panel.animate([{opacity:.45, transform:'translateX(' + Math.sign(step-previous)*9 + 'px)'}, {opacity:1, transform:'none'}],
+        {duration:190, easing:'ease-out'});
+    }
+    requestAnimationFrame(() => document.documentElement.classList.remove('proof-turn'));
+  };
   for (const k of lab.controls) { const inp = $(`#${tx.id}-${k.k}`); if (k.t === 'button') inp.onclick = () => { s[k.k]++; lab.changed?.(s, k.k); draw(); }; else inp.oninput = () => { s[k.k] = k.t === 'range' ? +inp.value : inp.value; lab.changed?.(s, k.k); draw(); }; }
   el.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
