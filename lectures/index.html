@@ -80,6 +80,13 @@ input[type=range]:active::-webkit-slider-thumb{background:var(--teal-deep)}
 .btn.play{background:var(--teal);border-color:var(--teal);color:var(--plate)}.btn.play:hover:not(:disabled){background:var(--teal-deep);border-color:var(--teal-deep)}.btn.play.on{background:var(--rust);border-color:var(--rust)}
 .btn.quiet{color:var(--teal);flex:none;margin-right:calc(-1*var(--space-md));border-color:transparent;background:none}.btn:disabled{color:var(--off);cursor:not-allowed}
 .toggle{display:flex;gap:var(--space-xs);align-items:center;min-height:40px;cursor:pointer}.toggle input{width:18px;height:18px;accent-color:var(--teal);margin:0}
+.viz-frac{display:inline-grid;vertical-align:middle;text-align:center;font-size:.89em;line-height:1.07;margin-inline:.08em;white-space:nowrap}
+.viz-frac>span{padding:.07em .16em}
+.viz-frac>span+span{border-top:1px solid currentColor}
+.viz-frac>span:first-child:has(sub){padding-bottom:.22em}
+.viz-frac>span:last-child:has(sup){padding-top:.22em}
+.viz sup:has(.viz-frac){vertical-align:.65em}
+#banach-demo .ptitle .viz-frac span{margin:0;font:inherit}
 .viz sub,.viz sup{font-size:.74em;line-height:0}
 @keyframes nudge{50%{stroke-opacity:1;stroke-width:6}}@media(prefers-reduced-motion:no-preference){.viz.fresh.seen .handle .ring{animation:nudge 1.1s ease-in-out .4s 3}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.viz .handle .ring{animation:none}}
@@ -142,6 +149,8 @@ details{margin:var(--space-2xs) 0 var(--space-md)}summary{cursor:pointer;font:60
  .viz{padding:var(--space-md) var(--gutter) var(--space-sm);margin-inline:calc(-1*var(--gutter));border-radius:0}.panels{gap:var(--space-lg)}.slider{max-width:none;flex-basis:100%}
  .dockhead{align-items:center}.readout{flex-wrap:nowrap;gap:var(--space-lg);overflow-x:auto;scrollbar-width:none}.kv{flex:none;max-width:none;white-space:nowrap}.kv .k{font-size:14px}.kv .v{font-size:1.0625rem}.katex-display>.katex{font-size:1em}.controls{gap:var(--space-xs) var(--space-sm)}
  .dm{padding-left:0}.solb,.note{padding:var(--space-md)}.map th:nth-child(3),.map td:nth-child(3){display:none}.lecs ol{columns:1}.lecs ol a{padding:var(--space-sm) 0;text-wrap:wrap}.lecs>li{gap:var(--space-2xs)}.lecs summary{margin-left:2.2rem;padding:var(--space-sm) 0}.next a{font-size:1.125rem}.next{gap:var(--space-lg)}}
+/* Keep the widest inline equations inside the answer panel on narrow phones. */
+@media(max-width:379px){.solb{padding-inline:var(--space-xs)}.solb p>.katex{font-size:min(1.06em,4.8vw)}}
 @media print{nav.side,.controls,.done,.next{display:none}.wrap{display:block}}
 .zh{font-family:'PingFang SC','Hiragino Sans GB','Noto Sans SC','Noto Sans CJK SC','Microsoft YaHei',var(--sans);font-size:.82em;font-weight:400;color:var(--slate)}.pattern .zh,.pattern mark .zh{color:inherit}
 /* Default links and the full catalog stay usable without JavaScript. */
@@ -239,14 +248,51 @@ const V = (() => {
   const NS='http://www.w3.org/2000/svg', reg=[];
   const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
   const h=(n,c,p,t)=>{const e=document.createElement(n);if(c)e.className=c;if(t!=null)e.textContent=t;p&&p.appendChild(e);return e};
-  /* 'x_{n}' subscript, 'e^{t}' superscript, '*x*' italic */
-  /* text of a sub- or superscript, which may itself hold *italic* parts */
-  const inner=(e,s,svg)=>s.split(/\*([^*]+)\*/).forEach((p,i)=>{if(!p)return;if(i%2){if(svg)el('tspan',{'font-style':'italic'},e).textContent=p;else h('i','',e,p)}else e.appendChild(document.createTextNode(p))});
-  function rich(t,s,svg){const re=/([_^])\{([^}]*)\}|\*([^*]+)\*/g;let i=0,m,back=0;const put=(txt,o={})=>{if(!txt)return;
-      if(svg){const a={};if(o.i)a['font-style']='italic';if(o.v){a['font-size']='72%'}a.dy=(o.v==='_'?.32:o.v==='^'?-.55:0)*1+'em';const e=el('tspan',a,t);inner(e,o.v?txt:txt.replace(/\*/g,''),svg);
-        if(o.v){const z=el('tspan',{dy:(o.v==='_'?-.23:.4)+'em'},t);z.textContent='\u200b'}else e.removeAttribute('dy')}
-      else inner(h(o.v==='_'?'sub':o.v==='^'?'sup':o.i?'i':'span','',t),o.v?txt:txt.replace(/\*/g,''),svg)};
-    while(m=re.exec(s)){put(s.slice(i,m.index));m[1]?put(m[2],{v:m[1]}):put(m[3],{i:1});i=re.lastIndex}put(s.slice(i));return t}
+  /* Numeric fractions are automatic. Mark compound terms as [[numerator/denominator]].
+     Only parse the small label language, never page text, links or arithmetic. */
+  const halves={'¼':'1/4','½':'1/2','¾':'3/4','⅓':'1/3','⅔':'2/3'};
+  const normal=s=>String(s).replace(/[¼½¾⅓⅔]/g,c=>halves[c]);
+  const spoken=s=>normal(s).replace(/\[\[|\]\]|[*{}]/g,'').replace(/\s*\/\s*/g,' over ');
+  function fraction(t,a,b,svg){
+    if(!svg){
+      const f=h('span','viz-frac',t);
+      f.setAttribute('role','math'); f.setAttribute('aria-label',spoken(a)+' over '+spoken(b));
+      for(const part of [a,b])rich(h('span','',f),part,false);
+      return;
+    }
+    /* Stay inside one SVG text run so anchoring and collision detection use
+       the whole label. Return to the initial baseline after the denominator. */
+    const top=el('tspan',{'font-size':'86%',dy:'-.6em'},t);
+    const rule=el('tspan',{dy:'.44em',lengthAdjust:'spacingAndGlyphs'},t);
+    const bottom=el('tspan',{'font-size':'86%',dy:'.56em'},t);
+    rich(top,a,true); rule.textContent='−'; rich(bottom,b,true);
+    const A=top.getComputedTextLength(),B=bottom.getComputedTextLength(),W=Math.max(A,B)+4;
+    top.setAttribute('dx',(W-A)/2);
+    rule.setAttribute('dx',-(A+W)/2); rule.setAttribute('textLength',W);
+    bottom.setAttribute('dx',-(B+W)/2);
+    el('tspan',{dx:(W-B)/2,dy:'-.406em'},t).textContent='\u200b';
+  }
+  function rich(t,s,svg){
+    const re=/\[\[([^/]+?)\/(.+?)\]\]|(\d+(?:,\d{3})*(?:\.\d+)?)\s*\/\s*(\d+(?:,\d{3})*(?:\.\d+)?)|([_^])\{([^}]*)\}|\*([^*]+)\*/g;
+    const plain=txt=>{if(txt)t.appendChild(document.createTextNode(txt))};
+    s=normal(s).replace(/^([a-z]+) \/ ([a-z]+)$/i,'[[$1/$2]]');
+    let i=0,m;
+    while(m=re.exec(s)){
+      plain(s.slice(i,m.index)); i=re.lastIndex;
+      const [,num,den,n,d,script,part,italic]=m;
+      if(num||n)fraction(t,num||n,den||d,svg);
+      else if(italic){
+        if(svg)el('tspan',{'font-style':'italic'},t).textContent=italic;
+        else h('i','',t,italic);
+      }else if(svg){
+        const sub=script==='_';
+        rich(el('tspan',{'font-size':'72%',dy:sub?'.32em':'-.55em'},t),part,true);
+        el('tspan',{dy:sub?'-.23em':'.396em'},t).textContent='\u200b';
+      }else rich(h(script==='_'?'sub':'sup','',t),part,false);
+    }
+    plain(s.slice(i));return t;
+  }
+  function label(t,s){t.replaceChildren();rich(t,s,t.namespaceURI===NS)}
   function ticks(a,b,n){const st=(b-a)/n,p=10**Math.floor(Math.log10(st)),q=st/p,s=(q<1.5?1:q<3.5?2:q<7.5?5:10)*p,r=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9*s;v+=s)r.push(Math.abs(v)<s*1e-9?0:+v.toPrecision(12));return r}
   const tf=v=>String(v).replace('-','−');
 
@@ -255,12 +301,14 @@ const V = (() => {
     const box=h('div','panel',w.panels); /* the minimum grows with the plate, so rows break as they did at the 782 px they were designed for */ box.style.flex=`${o.weight||1} 1 max(${o.min||230}px,${((o.min||230)/8).toFixed(2)}%)`;
     P.titleEl=h('div','ptitle',box);
     P.title=s=>{P.titleEl.replaceChildren();rich(P.titleEl,s||'',0);P.titleEl.style.display=s?'':'none'}; P.title(o.title||'');
-    const svg=P.svg=el('svg',{role:'img','aria-label':o.alt||o.title||'figure'},box);
+    const svg=P.svg=el('svg',{role:'img','aria-label':o.alt||spoken(o.title||'figure')},box);
     const uid='c'+Math.random().toString(36).slice(2), cp=el('clipPath',{id:uid},el('defs',{},svg)), cr=el('rect',{},cp);
     const gA=el('g',{},svg), gD=el('g',{'clip-path':`url(#${uid})`},svg), gT=el('g',{class:'lab'},svg), gH=el('g',{},svg);
     P.H=new Map(); let act=null, seen=new Set();
+    // Stacked axis labels need more room between the tick marks and the edge.
+    const xGap=normal(o.xlabel).includes('/')?7:0, yGap=normal(o.ylabel).includes('/')?7:0;
     P.size=()=>{const W=Math.max(200,box.clientWidth); const none=o.axes==='none';
-      const L=none?6:(o.left||(o.ylabel?50:36)),R=none?6:14,T=none?6:10,B=none?6:(o.xlabel?44:28);
+      const L=none?6:(o.left||(o.ylabel?50:36))+2*yGap,R=none?6:14,T=none?6:10,B=none?6:(o.xlabel?44:28)+2*xGap;
       let Hh=(o.h||250)*(none?1:W>600?w.fit||1:M.clamp(W/430,1,1.15)); P.wide=W>600&&!none&&!o.equal; if(o.equal){const s=(W-L-R)/(P.x[1]-P.x[0]);Hh=Math.min((o.maxh||380)*M.clamp(W/430,1,1.12),s*(P.y[1]-P.y[0])+T+B)}
       P.W=W;P.Hh=Hh;P.b={L,R,T,B};svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.setAttribute('width',W);svg.setAttribute('height',Hh);scale()};
     function scale(){const {L,R,T,B}=P.b,iw=P.W-L-R,ih=P.Hh-T-B;let [x0,x1]=P.x,[y0,y1]=P.y;
@@ -275,11 +323,11 @@ const V = (() => {
       const lt=(v0,v1)=>{const r=[];for(let k=Math.ceil(Math.log10(v0)-1e-9);k<=Math.log10(v1)+1e-9;k++)r.push(+(10**k).toPrecision(3));return r.length>1?r:ticks(v0,v1,4)};
       let xt=o.xticks||(o.xlog?lt(...P.vx):ticks(P.vx[0],P.vx[1],Math.max(2,Math.floor((b-a)/70)))),yt=o.yticks||(o.ylog?lt(...P.vy):ticks(P.vy[0],P.vy[1],Math.max(2,Math.floor((B-t)/48))));
       if(typeof xt==='function')xt=xt();if(typeof yt==='function')yt=yt();
-      for(const v of yt){const y=P.Y(v);if(y<t-1||y>B+1)continue;if(o.grid!==false)el('line',{x1:a,x2:b,y1:y,y2:y,stroke:'#E4EBEE'},gA);rich(el('text',{x:a-7,y:y+4,'text-anchor':'end',class:'tick'},gA),(o.yfmt||tf)(v),1)}
+      for(const v of yt){const y=P.Y(v);if(y<t-1||y>B+1)continue;if(o.grid!==false)el('line',{x1:a,x2:b,y1:y,y2:y,stroke:'#E4EBEE'},gA);const label=(o.yfmt||tf)(v);rich(el('text',{x:a-(normal(label).includes('/')?11:7),y:y+4,'text-anchor':'end',class:'tick'},gA),label,1)}
       let last=-1e9;for(const v of xt){const x=P.X(v);if(x<a-1||x>b+1)continue;el('line',{x1:x,x2:x,y1:B,y2:B+4,stroke:C.slate},gA);const e=rich(el('text',{x,y:B+19,'text-anchor':'middle',class:'tick'},gA),(o.xfmt||tf)(v),1),q=e.getBBox();if(q.x<last+4){e.remove();continue}if(q.x+q.width>P.W){e.setAttribute('text-anchor','end');e.setAttribute('x',P.W-1)}last=q.x+q.width}
       el('path',{d:`M${a},${t}V${B}H${b}`,fill:'none',stroke:C.slate},gA);
-      if(o.xlabel)rich(el('text',{x:(a+b)/2,y:B+35,'text-anchor':'middle',class:'axl'},gA),o.xlabel,1);
-      if(o.ylabel)rich(el('text',{transform:`translate(13 ${(t+B)/2}) rotate(-90)`,'text-anchor':'middle',class:'axl'},gA),o.ylabel,1)}
+      if(o.xlabel)rich(el('text',{x:(a+b)/2,y:B+35+xGap,'text-anchor':'middle',class:'axl'},gA),o.xlabel,1);
+      if(o.ylabel)rich(el('text',{transform:`translate(${13+yGap} ${(t+B)/2}) rotate(-90)`,'text-anchor':'middle',class:'axl'},gA),o.ylabel,1)}
     P._begin=()=>{scale();axes();gD.replaceChildren();gT.replaceChildren();seen.clear()};
     P._end=()=>{for(const [k,g] of P.H)if(!seen.has(k)){g.remove();P.H.delete(k)}
       /* keep labels inside, and move a label off another label or tick when things are dragged together */
@@ -343,12 +391,12 @@ const V = (() => {
     w.shows=[];w.show=a=>{w.shows=a};w.go=k=>{inits.forEach(f=>f());w.shows[k]();w.touch();w.redraw()};
     w.slider=o=>{const b=h('label','ctl slider',w.controls),top=h('span','cl',b);rich(top,o.label,0);const out=h('output','',b),i=h('input','',b);i.type='range';const log=o.log;
       const N=o.step||(o.max-o.min)/200,to=v=>log?Math.log(v):v,fr=v=>{v=log?Math.exp(v):v;return o.int?Math.round(v):+v.toPrecision(10)};
-      i.min=to(o.min);i.max=to(o.max);i.step=log?(to(o.max)-to(o.min))/(o.n||200):o.int?1:N;i.setAttribute('aria-label',o.label.replace(/[*{}]/g,''));
+      i.min=to(o.min);i.max=to(o.max);i.step=log?(to(o.max)-to(o.min))/(o.n||200):o.int?1:N;i.setAttribute('aria-label',spoken(o.label));
       const s={get v(){return cur},set v(x){cur=M.clamp(x,o.min,o.max);i.value=to(cur);show()},input:i};let cur=o.value;
-      const show=()=>{const t=o.fmt?o.fmt(cur):o.int?String(cur):M.f(cur,2);out.replaceChildren();rich(out,t,0);i.setAttribute('aria-valuetext',t.replace(/[*{}]/g,''));i.style.setProperty('--p',100*(i.value-i.min)/(i.max-i.min)+'%')};s.v=o.value;inits.push(()=>s.v=o.value);
+      const show=()=>{const t=o.fmt?o.fmt(cur):o.int?String(cur):M.f(cur,2);out.replaceChildren();rich(out,t,0);i.setAttribute('aria-valuetext',spoken(t));i.style.setProperty('--p',100*(i.value-i.min)/(i.max-i.min)+'%')};s.v=o.value;inits.push(()=>s.v=o.value);
       i.addEventListener('input',()=>{cur=fr(+i.value);show();w.touch();o.on&&o.on(cur);w.redraw()});w.ctl.push(s);return s};
     /* choice: opts = [[value,label],...] or [label,...] */
-    w.choice=o=>{const b=h('div','ctl choice',w.controls);if(o.label)rich(h('span','cl',b),o.label,0);const g=h('div','seg',b);g.setAttribute('role','group');o.label&&g.setAttribute('aria-label',o.label.replace(/[*{}]/g,''));const op=o.opts.map(x=>Array.isArray(x)?x:[x,x]);let cur=o.value??op[0][0];const init=cur;
+    w.choice=o=>{const b=h('div','ctl choice',w.controls);if(o.label)rich(h('span','cl',b),o.label,0);const g=h('div','seg',b);g.setAttribute('role','group');o.label&&g.setAttribute('aria-label',spoken(o.label));const op=o.opts.map(x=>Array.isArray(x)?x:[x,x]);let cur=o.value??op[0][0];const init=cur;
       const bs=op.map(([v,l])=>{const t=h('button','',g);t.type='button';rich(t,l,0);t.onclick=()=>{s.v=v;w.touch();o.on&&o.on(v);w.redraw()};return t});
       const s={get v(){return cur},set v(x){cur=x;bs.forEach((t,i)=>t.setAttribute('aria-pressed',op[i][0]===cur))}};s.v=cur;inits.push(()=>s.v=init);w.ctl.push(s);return s};
     w.toggle=o=>{const b=h('label','ctl toggle',w.controls),i=h('input','',b);i.type='checkbox';rich(h('span','',b),o.label,0);i.checked=!!o.value;const s={get v(){return i.checked},set v(x){i.checked=!!x}};inits.push(()=>i.checked=!!o.value);i.onchange=()=>{w.touch();o.on&&o.on(i.checked);w.redraw()};w.ctl.push(s);return s};
@@ -364,7 +412,7 @@ const V = (() => {
     w.read=r=>{w.readEl.replaceChildren();for(const [a,b,c] of r){const d=h('div','kv',w.readEl);rich(h('span','k',d),a,0);const v=h('span','v',d);if(c)v.style.color=c;rich(v,typeof b==='number'?M.f(b,3):b,0)}hold(w.readEl)};
     w.say=s=>{w.msgEl.replaceChildren();rich(w.msgEl,s||'',0);if(s)hold(w.msgEl)};
   }
-  return {add(id,f){reg.push([id,f])},all:{},start(){for(const [id,f] of reg){const r=document.getElementById('viz-'+id);if(!r){console.error('no place for viz '+id);continue}const w=new Widget(r,id);V.all[id]=w;try{f(w);w.reset();w.fitTo();w.stick();if(w.plots.some(p=>p.H.size)){r.classList.add('fresh');const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){r.classList.add('seen');io.disconnect()}},{threshold:.35});io.observe(r)}}catch(e){console.error('viz '+id+': '+e.stack)}}}};
+  return {label,add(id,f){reg.push([id,f])},all:{},start(){for(const [id,f] of reg){const r=document.getElementById('viz-'+id);if(!r){console.error('no place for viz '+id);continue}const w=new Widget(r,id);V.all[id]=w;try{f(w);w.reset();w.fitTo();w.stick();if(w.plots.some(p=>p.H.size)){r.classList.add('fresh');const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){r.classList.add('seen');io.disconnect()}},{threshold:.35});io.observe(r)}}catch(e){console.error('viz '+id+': '+e.stack)}}}};
 })();
 /* The picture on the index page: the integral of f as slices stacked by height. f is a sum of two bumps on [0, 1]. */
 V.add('hero', w => {
