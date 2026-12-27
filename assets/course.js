@@ -194,7 +194,10 @@
       return {row,c,d,heading,caption,links};
     });
     let open = new Set();
-    const state = () => ({query:field.value,open:[...open],example:$('#integral-example').open});
+    const models=$('.space-directory');
+    const state = () => ({
+      query:field.value, open:[...open], example:$('#integral-example').open, models:models?.open
+    });
     const visible = () => groups.filter(g => !g.row.hidden);
     const button = () => {
       expand.disabled=!visible().length || !!field.value.trim();
@@ -254,6 +257,7 @@
       const first=visited().find(item=>item.path===path());
       open=new Set(Array.isArray(s?.open)?s.open:[allById.get(first?.id)?.chapter.num || '01']);
       $('#integral-example').open=!!s?.example;
+      if (models) models.open=!!s?.models;
       render();
     };
     return {state,restore};
