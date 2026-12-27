@@ -1,24 +1,24 @@
 // The static pages remain readable with scripting or browser storage disabled.
 (() => {
   'use strict';
-  // Stable lecture and lesson IDs, shared with the original math199-done checkboxes.
+  // Stable course IDs keep existing links, recent lessons and notes usable.
   const chapters = [
-    {"num": "01", "title": "Measure and integration", "file": "01-measure-and-integration.html", "pdf": "pdf/lecture-01-measure-and-integration.pdf", "description": "Length, measurable sets, the Lebesgue integral and when limits pass through it.", "lessons": [{"id": "01", "title": "Length, overlap and covers", "core": true}, {"id": "02", "title": "Why the rationals have length zero", "core": true}, {"id": "03", "title": "Which sets can we measure?", "core": true}, {"id": "04", "title": "What countable additivity buys us", "core": true}, {"id": "05", "title": "From outer measure to Lebesgue measure", "core": true}, {"id": "06", "title": "Two ways to integrate a function", "core": true}, {"id": "07", "title": "When a limit can pass through an integral", "core": true}, {"id": "08", "title": "Weighted sums and iterated integrals", "core": true}]},
-    {"num": "02", "title": "Vector spaces and Hilbert geometry", "file": "02-vector-spaces-and-hilbert-geometry.html", "pdf": "pdf/lecture-02-vector-spaces-and-hilbert-geometry.pdf", "description": "Banach spaces, inner products, completeness and closest points.", "lessons": [{"id": "09", "title": "From symmetries to vector spaces", "core": true}, {"id": "10", "title": "Norms, metrics and Cauchy sequences", "core": true}, {"id": "11", "title": "How inner products give lengths", "core": true}, {"id": "12", "title": "Using Cauchy–Schwarz", "core": true}, {"id": "13", "title": "Recovering inner products from norms", "core": true}, {"id": "14", "title": "Completeness of the square-integrable space", "core": true}, {"id": "15", "title": "Closest points and orthogonal projection", "core": true}, {"id": "16", "title": "Coordinates in a Hilbert space", "core": true}]},
-    {"num": "03", "title": "Fourier series and transforms", "file": "03-fourier-series-and-transforms.html", "pdf": "pdf/lecture-03-fourier-series-and-transforms.pdf", "description": "Series as projections, transforms, convolution and filters.", "lessons": [{"id": "17", "title": "Fourier series as orthogonal projections", "core": false}, {"id": "18", "title": "Two series from Parseval’s identity", "core": false}, {"id": "19", "title": "Why a jump gives the midpoint", "core": false}, {"id": "20", "title": "From a series to a continuous spectrum", "core": false}, {"id": "21", "title": "Symmetry and the rectangular pulse", "core": false}, {"id": "22", "title": "A cosine heard for three cycles", "core": false}, {"id": "23", "title": "Shifts, scaling and differentiation", "core": false}, {"id": "24", "title": "Convolution and time-invariant filters", "core": false}, {"id": "25", "title": "How averaging changes a signal", "core": false}]},
-    {"num": "04", "title": "Probability and distributions", "file": "04-probability-and-distributions.html", "pdf": "pdf/lecture-04-probability-and-distributions.pdf", "description": "Random variables, independence, bounds and laws.", "lessons": [{"id": "26", "title": "From outcomes to random variables", "core": true}, {"id": "27", "title": "Independence on coins and intervals", "core": true}, {"id": "28", "title": "Which events keep happening?", "core": true}, {"id": "29", "title": "Expectation, variance and sums", "core": true}, {"id": "30", "title": "Probability bounds and independence", "core": true}, {"id": "31", "title": "Laws, densities and distribution functions", "core": true}]},
-    {"num": "05", "title": "Conditional expectation and martingales", "file": "05-conditional-expectation-and-martingales.html", "pdf": "pdf/lecture-05-conditional-expectation-and-martingales.pdf", "description": "Forecasts as projections, fair games and when to stop them.", "lessons": [{"id": "32", "title": "What mean-square convergence buys you", "core": true}, {"id": "33", "title": "Information grows by splitting events", "core": true}, {"id": "34", "title": "Conditional expectation as a projection", "core": true}, {"id": "35", "title": "How to verify a martingale", "core": true}, {"id": "36", "title": "Stopping a fair game", "core": false}, {"id": "37", "title": "Gambler’s ruin and expected duration", "core": false}, {"id": "38", "title": "Martingale limits and maximum excursions", "core": false}, {"id": "39", "title": "How a two-branch tree represents a payoff", "core": false}]},
-    {"num": "06", "title": "Markov chains, stopping and renewal", "file": "06-markov-chains-stopping-and-renewal.html", "pdf": "pdf/lecture-06-markov-chains-stopping-and-renewal.pdf", "description": "Absorption, return, continuous time, queues and detailed balance.", "lessons": [{"id": "40", "title": "Differential equations and recurrences", "core": false}, {"id": "41", "title": "Reading a transition matrix", "core": false}, {"id": "42", "title": "Absorption probabilities and waiting times", "core": false}, {"id": "43", "title": "When a random walk returns", "core": false}, {"id": "44", "title": "Extinction and lattice walks", "core": false}, {"id": "45", "title": "Continuous time and transition rates", "core": false}, {"id": "46", "title": "Birth, death and explosion", "core": false}, {"id": "47", "title": "When should you stop?", "core": false}, {"id": "48", "title": "Renewal times and the inspection paradox", "core": false}, {"id": "49", "title": "Arrival times and a single-server queue", "core": false}, {"id": "50", "title": "Time reversal and detailed balance", "core": false}]},
-    {"num": "07", "title": "Random walks and Brownian motion", "file": "07-random-walks-and-brownian-motion.html", "pdf": "pdf/lecture-07-random-walks-and-brownian-motion.pdf", "description": "From scaled walks to Brownian paths, reflection and the heat equation.", "lessons": [{"id": "51", "title": "Why a walk scales like the square root of time", "core": false}, {"id": "52", "title": "Brownian motion from its covariance", "core": false}, {"id": "53", "title": "Building a continuous Gaussian path", "core": false}, {"id": "54", "title": "How rough is a Brownian path?", "core": false}, {"id": "55", "title": "Reflection and the first time a path hits a level", "core": false}, {"id": "56", "title": "Zero crossings, scaling and time inversion", "core": false}, {"id": "57", "title": "The heat equation as a moving average", "core": false}, {"id": "58", "title": "Returning to a ball in different dimensions", "core": false}, {"id": "59", "title": "Drift by changing weights", "core": false}]},
-    {"num": "08", "title": "Jump processes and harmonic functions", "file": "08-jump-processes-and-harmonic-functions.html", "pdf": "pdf/lecture-08-jump-processes-and-harmonic-functions.pdf", "description": "Jumps, stable laws, boundary values and changes of clock.", "lessons": [{"id": "60", "title": "Independent increments and jumps", "core": false}, {"id": "61", "title": "Compound jumps and changes of rate", "core": false}, {"id": "62", "title": "How infinitely many jumps can add up", "core": false}, {"id": "63", "title": "Stable laws and the scale of a sum", "core": false}, {"id": "64", "title": "Fractional Brownian motion", "core": false}, {"id": "65", "title": "Harmonic functions and boundary values", "core": false}, {"id": "66", "title": "Conditioning and changing the clock", "core": false}]},
-    {"num": "09", "title": "Itô calculus", "file": "09-ito-calculus.html", "pdf": "pdf/lecture-09-ito-calculus.pdf", "description": "Quadratic variation, Itô’s lemma, stochastic integrals and diffusion models.", "lessons": [{"id": "67", "title": "Quadratic variation", "core": false}, {"id": "68", "title": "Itô’s lemma", "core": false}, {"id": "69", "title": "The integral of BdB", "core": false}, {"id": "70", "title": "Itô and Stratonovich", "core": false}, {"id": "71", "title": "Geometric Brownian motion", "core": false}, {"id": "72", "title": "Itô isometry", "core": false}, {"id": "73", "title": "From Itô to diffusion models", "core": false}]},
-    {"num": "10", "title": "Lᵖ and Hilbert spaces for AI", "file": "10-lp-and-hilbert-spaces-for-ai.html", "pdf": "pdf/lecture-10-lp-and-hilbert-spaces-for-ai.pdf", "description": "How norms shape prediction, optimization, kernels and embeddings.", "lessons": [{"id": "74", "title": "What the exponent p cares about", "core": true}, {"id": "75", "title": "Duality turns a norm into an optimizer", "core": true}, {"id": "76", "title": "Kernels: functions you can evaluate", "core": true}, {"id": "77", "title": "Low rank: from L² to embeddings", "core": true}, {"id": "78", "title": "Is latent space a Hilbert space?", "core": true}]},
-    {"num": "11", "title": "Construction and extension of measures", "file": "11-construction-and-extension-of-measures.html", "pdf": "pdf/lecture-11-construction-and-extension-of-measures.pdf", "description": "Uniqueness on generators, extension from an algebra and laws from distribution functions.", "lessons": [{"id": "79", "title": "When do test sets determine a measure?", "core": false}, {"id": "80", "title": "From an algebra to monotone limits", "core": false}, {"id": "81", "title": "Premeasures and countable covers", "core": false}, {"id": "82", "title": "The Carathéodory extension theorem", "core": false}, {"id": "83", "title": "When is an extension unique?", "core": false}, {"id": "84", "title": "Building a law from a distribution function", "core": false}]},
-    {"num": "12", "title": "Product measures and iterated integration", "file": "12-product-measures-and-iterated-integration.html", "pdf": "pdf/lecture-12-product-measures-and-iterated-integration.pdf", "description": "Measurable sections, product measures and proofs of Tonelli and Fubini.", "lessons": [{"id": "85", "title": "Measurable sections", "core": false}, {"id": "86", "title": "Constructing the product measure", "core": false}, {"id": "87", "title": "Tonelli’s theorem", "core": false}, {"id": "88", "title": "Fubini’s theorem", "core": false}, {"id": "89", "title": "When the order changes the answer", "core": false}]},
-    {"num": "13", "title": "Modes of convergence", "file": "13-modes-of-convergence.html", "pdf": "pdf/lecture-13-modes-of-convergence.pdf", "description": "Limits in measure, almost everywhere convergence, regularity and uniform integrability.", "lessons": [{"id": "90", "title": "Convergence in measure", "core": false}, {"id": "91", "title": "Almost everywhere along a subsequence", "core": false}, {"id": "92", "title": "Egorov’s theorem", "core": false}, {"id": "93", "title": "Regularity of Lebesgue measure", "core": false}, {"id": "94", "title": "Lusin’s theorem", "core": false}, {"id": "95", "title": "Uniform integrability and Vitali’s theorem", "core": false}]},
-    {"num": "14", "title": "Signed measures and decomposition", "file": "14-signed-measures-and-decomposition.html", "pdf": "pdf/lecture-14-signed-measures-and-decomposition.pdf", "description": "Hahn and Jordan decompositions, variation and singular continuous distributions.", "lessons": [{"id": "96", "title": "Finite signed measures", "core": false}, {"id": "97", "title": "Hahn decomposition", "core": false}, {"id": "98", "title": "Jordan decomposition and total variation", "core": false}, {"id": "99", "title": "Absolute continuity and mutual singularity", "core": false}, {"id": "100", "title": "Lebesgue decomposition", "core": false}, {"id": "101", "title": "The Cantor distribution", "core": false}]},
-    {"num": "15", "title": "Differentiation and absolute continuity", "file": "15-differentiation-and-absolute-continuity.html", "pdf": "pdf/lecture-15-differentiation-and-absolute-continuity.pdf", "description": "Maximal averages, differentiation, bounded variation and the fundamental theorem of calculus.", "lessons": [{"id": "102", "title": "Selecting disjoint intervals", "core": false}, {"id": "103", "title": "The maximal function", "core": false}, {"id": "104", "title": "Recovering a function from its averages", "core": false}, {"id": "105", "title": "Measuring the variation of a function", "core": false}, {"id": "106", "title": "Differentiating a singular measure", "core": false}, {"id": "107", "title": "Absolute continuity and the fundamental theorem", "core": false}]},
-    {"num": "16", "title": "Advanced Lᵖ spaces and duality", "file": "16-advanced-lp-spaces-and-duality.html", "pdf": "pdf/lecture-16-advanced-lp-spaces-and-duality.pdf", "description": "Completeness, approximation, bounded linear functionals and weak convergence.", "lessons": [{"id": "108", "title": "Why the p-norm obeys the triangle inequality", "core": false}, {"id": "109", "title": "Completeness of Lᵖ", "core": false}, {"id": "110", "title": "Approximating by smooth functions", "core": false}, {"id": "111", "title": "All bounded linear tests on Lᵖ", "core": false}, {"id": "112", "title": "Extending a functional and finding its measure", "core": false}, {"id": "113", "title": "Weak and weak-star convergence", "core": false}]},
+    {"num": "01", "title": "Measure and integration", "file": "01-measure-and-integration.html", "pdf": "pdf/lecture-01-measure-and-integration.pdf", "description": "Length, measurable sets, the Lebesgue integral and when limits pass through it.", "lessons": [{"id": "01", "title": "Length, overlap and covers", "core": true, "covers": "Interval unions, countable covers and Lebesgue outer measure"}, {"id": "02", "title": "Why the rationals have length zero", "core": true, "covers": "Null sets, countable subadditivity and interval length"}, {"id": "03", "title": "Which sets can we measure?", "core": true, "covers": "Closure of σ-algebras under complements and countable unions"}, {"id": "04", "title": "What countable additivity buys us", "core": true, "covers": "Monotonicity, subadditivity and continuity of measures"}, {"id": "05", "title": "From outer measure to Lebesgue measure", "core": true, "covers": "Carathéodory’s criterion, Borel sets and Vitali sets"}, {"id": "06", "title": "Two ways to integrate a function", "core": true, "covers": "Riemann sums, simple functions and the Lebesgue integral"}, {"id": "07", "title": "When a limit can pass through an integral", "core": true, "covers": "Monotone convergence, Fatou’s lemma and dominated convergence"}, {"id": "08", "title": "Weighted sums and iterated integrals", "core": true, "covers": "Stieltjes integrals, the Fubini–Tonelli theorems and layer-cake identity"}]},
+    {"num": "02", "title": "Vector spaces and Hilbert geometry", "file": "02-vector-spaces-and-hilbert-geometry.html", "pdf": "pdf/lecture-02-vector-spaces-and-hilbert-geometry.pdf", "description": "Banach spaces, inner products, completeness and closest points.", "lessons": [{"id": "09", "title": "From symmetries to vector spaces", "core": true, "covers": "Group actions, homomorphisms, spans and bases"}, {"id": "10", "title": "Norms, metrics and Cauchy sequences", "core": true, "covers": "Completeness, Banach spaces and the supremum norm"}, {"id": "11", "title": "How inner products give lengths", "core": true, "covers": "Orthogonality, Cauchy–Schwarz and the triangle inequality"}, {"id": "12", "title": "Using Cauchy–Schwarz", "core": true, "covers": "Angles, equality cases and constrained optimization"}, {"id": "13", "title": "Recovering inner products from norms", "core": true, "covers": "The parallelogram law and polarization identities"}, {"id": "14", "title": "Completeness of the square-integrable space", "core": true, "covers": "Mean-square limits, continuous functions and the Hilbert space L²"}, {"id": "15", "title": "Closest points and orthogonal projection", "core": true, "covers": "Closed convex sets, orthogonal complements and Riesz representation"}, {"id": "16", "title": "Coordinates in a Hilbert space", "core": true, "covers": "Gram–Schmidt, orthonormal bases and Bessel’s inequality"}]},
+    {"num": "03", "title": "Fourier series and transforms", "file": "03-fourier-series-and-transforms.html", "pdf": "pdf/lecture-03-fourier-series-and-transforms.pdf", "description": "Series as projections, transforms, convolution and filters.", "lessons": [{"id": "17", "title": "Fourier series as orthogonal projections", "core": false, "covers": "Fourier coefficients, partial sums and best mean-square approximation"}, {"id": "18", "title": "Two series from Parseval’s identity", "core": false, "covers": "Sawtooth waves and sums of reciprocal squares and fourth powers"}, {"id": "19", "title": "Why a jump gives the midpoint", "core": false, "covers": "The Dirichlet kernel, Gibbs overshoot and Fejér means"}, {"id": "20", "title": "From a series to a continuous spectrum", "core": false, "covers": "Fourier transforms, frequency spacing and Plancherel’s theorem"}, {"id": "21", "title": "Symmetry and the rectangular pulse", "core": false, "covers": "Parity, Fourier cancellation and the sinc function"}, {"id": "22", "title": "A cosine heard for three cycles", "core": false, "covers": "Spectral leakage and frequency resolution in short recordings"}, {"id": "23", "title": "Shifts, scaling and differentiation", "core": false, "covers": "Fourier transform rules for Schwartz functions"}, {"id": "24", "title": "Convolution and time-invariant filters", "core": false, "covers": "Impulse responses, causality and filter stability"}, {"id": "25", "title": "How averaging changes a signal", "core": false, "covers": "Circular convolution, frequency response and mollifiers"}]},
+    {"num": "04", "title": "Probability and distributions", "file": "04-probability-and-distributions.html", "pdf": "pdf/lecture-04-probability-and-distributions.pdf", "description": "Random variables, independence, bounds and laws.", "lessons": [{"id": "26", "title": "From outcomes to random variables", "core": true, "covers": "Probability spaces, Borel sets, indicators and random vectors"}, {"id": "27", "title": "Independence on coins and intervals", "core": true, "covers": "Coin tosses, complementary events and interval partitions"}, {"id": "28", "title": "Which events keep happening?", "core": true, "covers": "The Borel–Cantelli lemmas and mutual independence"}, {"id": "29", "title": "Expectation, variance and sums", "core": true, "covers": "Characteristic functions, second moments and covariance"}, {"id": "30", "title": "Probability bounds and independence", "core": true, "covers": "Markov and Chebyshev inequalities and factorization of expectations"}, {"id": "31", "title": "Laws, densities and distribution functions", "core": true, "covers": "Pushforward measures, absolute continuity and Radon–Nikodym densities"}]},
+    {"num": "05", "title": "Conditional expectation and martingales", "file": "05-conditional-expectation-and-martingales.html", "pdf": "pdf/lecture-05-conditional-expectation-and-martingales.pdf", "description": "Forecasts as projections, fair games and when to stop them.", "lessons": [{"id": "32", "title": "What mean-square convergence buys you", "core": true, "covers": "Convergence in probability and laws of large numbers"}, {"id": "33", "title": "Information grows by splitting events", "core": true, "covers": "Atoms, filtrations and adapted processes"}, {"id": "34", "title": "Conditional expectation as a projection", "core": true, "covers": "Conditional densities, block averages and mean-square prediction"}, {"id": "35", "title": "How to verify a martingale", "core": true, "covers": "Conditional forecasts, fair walks and Pólya’s urn"}, {"id": "36", "title": "Stopping a fair game", "core": false, "covers": "Optional stopping, bounded deadlines and doubling strategies"}, {"id": "37", "title": "Gambler’s ruin and expected duration", "core": false, "covers": "Exit probabilities and waiting times from two martingales"}, {"id": "38", "title": "Martingale limits and maximum excursions", "core": false, "covers": "Upcrossings, uniform integrability and maximal inequalities"}, {"id": "39", "title": "How a two-branch tree represents a payoff", "core": false, "covers": "Predictable bets, payoff replication and risk-neutral pricing"}]},
+    {"num": "06", "title": "Markov chains, stopping and renewal", "file": "06-markov-chains-stopping-and-renewal.html", "pdf": "pdf/lecture-06-markov-chains-stopping-and-renewal.pdf", "description": "Absorption, return, continuous time, queues and detailed balance.", "lessons": [{"id": "40", "title": "Differential equations and recurrences", "core": false, "covers": "Characteristic roots, matrix exponentials and the SIR model"}, {"id": "41", "title": "Reading a transition matrix", "core": false, "covers": "Communicating classes, stationary distributions and periodicity"}, {"id": "42", "title": "Absorption probabilities and waiting times", "core": false, "covers": "The fundamental matrix, expected visits and Leontief’s model"}, {"id": "43", "title": "When a random walk returns", "core": false, "covers": "Recurrence, transience and mean return times"}, {"id": "44", "title": "Extinction and lattice walks", "core": false, "covers": "Galton–Watson branching, fixed points and recurrence by dimension"}, {"id": "45", "title": "Continuous time and transition rates", "core": false, "covers": "Poisson processes, exponential waiting times, generators and uniformization"}, {"id": "46", "title": "Birth, death and explosion", "core": false, "covers": "Equilibrium, hitting probabilities and finite-time explosion"}, {"id": "47", "title": "When should you stop?", "core": false, "covers": "Optimal stopping, continuation values and superharmonic functions"}, {"id": "48", "title": "Renewal times and the inspection paradox", "core": false, "covers": "Renewal rates, residual lifetimes and length-biased sampling"}, {"id": "49", "title": "Arrival times and a single-server queue", "core": false, "covers": "Gamma waiting times and busy periods in M/G/1 queues"}, {"id": "50", "title": "Time reversal and detailed balance", "core": false, "covers": "Stationary flows, convergence rates and Gibbs sampling"}]},
+    {"num": "07", "title": "Random walks and Brownian motion", "file": "07-random-walks-and-brownian-motion.html", "pdf": "pdf/lecture-07-random-walks-and-brownian-motion.pdf", "description": "From scaled walks to Brownian paths, reflection and the heat equation.", "lessons": [{"id": "51", "title": "Why a walk scales like the square root of time", "core": false, "covers": "Characteristic functions, the central limit theorem and Poisson limits"}, {"id": "52", "title": "Brownian motion from its covariance", "core": false, "covers": "Gaussian processes, independent increments and conditional distributions"}, {"id": "53", "title": "Building a continuous Gaussian path", "core": false, "covers": "Dyadic midpoints, Gaussian noise and uniform convergence"}, {"id": "54", "title": "How rough is a Brownian path?", "core": false, "covers": "Total variation, quadratic variation and Lévy’s characterization"}, {"id": "55", "title": "Reflection and the first time a path hits a level", "core": false, "covers": "The reflection principle, running maxima and hitting probabilities"}, {"id": "56", "title": "Zero crossings, scaling and time inversion", "core": false, "covers": "Gaussian angles, Brownian zero sets and long-time behavior"}, {"id": "57", "title": "The heat equation as a moving average", "core": false, "covers": "Gaussian kernels, frequency decay and the Brownian generator"}, {"id": "58", "title": "Returning to a ball in different dimensions", "core": false, "covers": "Harmonic functions, concentric spheres and Brownian recurrence"}, {"id": "59", "title": "Drift by changing weights", "core": false, "covers": "Exponential tilting and Gaussian changes of measure"}]},
+    {"num": "08", "title": "Jump processes and harmonic functions", "file": "08-jump-processes-and-harmonic-functions.html", "pdf": "pdf/lecture-08-jump-processes-and-harmonic-functions.pdf", "description": "Jumps, stable laws, boundary values and changes of clock.", "lessons": [{"id": "60", "title": "Independent increments and jumps", "core": false, "covers": "Lévy processes, infinite divisibility and characteristic exponents"}, {"id": "61", "title": "Compound jumps and changes of rate", "core": false, "covers": "Compound Poisson processes, moments and likelihood ratios"}, {"id": "62", "title": "How infinitely many jumps can add up", "core": false, "covers": "Lévy measures, compensated jumps and the Lévy–Khintchine formula"}, {"id": "63", "title": "Stable laws and the scale of a sum", "core": false, "covers": "Heavy tails, characteristic exponents and the Cauchy distribution"}, {"id": "64", "title": "Fractional Brownian motion", "core": false, "covers": "The Hurst parameter, correlated increments and Gaussian simulation"}, {"id": "65", "title": "Harmonic functions and boundary values", "core": false, "covers": "The mean value property, Dirichlet problem and harmonic measure"}, {"id": "66", "title": "Conditioning and changing the clock", "core": false, "covers": "Doob’s h-transform and conformal time changes"}]},
+    {"num": "09", "title": "Itô calculus", "file": "09-ito-calculus.html", "pdf": "pdf/lecture-09-ito-calculus.pdf", "description": "Quadratic variation, Itô’s lemma, stochastic integrals and diffusion models.", "lessons": [{"id": "67", "title": "Quadratic variation", "core": false, "covers": "Squared Brownian increments and convergence in mean square"}, {"id": "68", "title": "Itô’s lemma", "core": false, "covers": "Taylor expansion and the second derivative correction"}, {"id": "69", "title": "The integral of BdB", "core": false, "covers": "Left-endpoint sums and the correction term −t/2"}, {"id": "70", "title": "Itô and Stratonovich", "core": false, "covers": "Symmetric sums and the quadratic variation correction"}, {"id": "71", "title": "Geometric Brownian motion", "core": false, "covers": "Exponential solutions, drift correction, means and medians"}, {"id": "72", "title": "Itô isometry", "core": false, "covers": "Adapted integrands and second moments of stochastic integrals"}, {"id": "73", "title": "From Itô to diffusion models", "core": false, "covers": "The Fokker–Planck equation, reverse drift and score estimation"}]},
+    {"num": "10", "title": "Lᵖ and Hilbert spaces for AI", "file": "10-lp-and-hilbert-spaces-for-ai.html", "pdf": "pdf/lecture-10-lp-and-hilbert-spaces-for-ai.pdf", "description": "How norms shape prediction, optimization, kernels and embeddings.", "lessons": [{"id": "74", "title": "What the exponent p cares about", "core": true, "covers": "Lᵖ norms, unit balls and optimal constant predictions"}, {"id": "75", "title": "Duality turns a norm into an optimizer", "core": true, "covers": "Hölder’s inequality, spectral norms and steepest descent"}, {"id": "76", "title": "Kernels: functions you can evaluate", "core": true, "covers": "Reproducing kernels, ridge regression and Gaussian processes"}, {"id": "77", "title": "Low rank: from L² to embeddings", "core": true, "covers": "Density ratios, singular vectors and spectral contrastive loss"}, {"id": "78", "title": "Is latent space a Hilbert space?", "core": true, "covers": "Changes of basis and angles in high dimensions"}]},
+    {"num": "11", "title": "Construction and extension of measures", "file": "11-construction-and-extension-of-measures.html", "pdf": "pdf/lecture-11-construction-and-extension-of-measures.pdf", "description": "Uniqueness on generators, extension from an algebra and laws from distribution functions.", "lessons": [{"id": "79", "title": "When do test sets determine a measure?", "core": false, "covers": "The π–λ theorem and uniqueness of probability laws"}, {"id": "80", "title": "From an algebra to monotone limits", "core": false, "covers": "The monotone class theorem for sets"}, {"id": "81", "title": "Premeasures and countable covers", "core": false, "covers": "Outer measure construction and the limits of finite additivity"}, {"id": "82", "title": "The Carathéodory extension theorem", "core": false, "covers": "Measurable cuts and countable additivity of the extension"}, {"id": "83", "title": "When is an extension unique?", "core": false, "covers": "Finite-measure exhaustions and σ-finite premeasures"}, {"id": "84", "title": "Building a law from a distribution function", "core": false, "covers": "Lebesgue–Stieltjes measures, interval endpoints and atoms"}]},
+    {"num": "12", "title": "Product measures and iterated integration", "file": "12-product-measures-and-iterated-integration.html", "pdf": "pdf/lecture-12-product-measures-and-iterated-integration.pdf", "description": "Measurable sections, product measures and proofs of Tonelli and Fubini.", "lessons": [{"id": "85", "title": "Measurable sections", "core": false, "covers": "Product σ-algebras, coordinate slices and a diagonal counterexample"}, {"id": "86", "title": "Constructing the product measure", "core": false, "covers": "Rectangle measures, section sizes and uniqueness under σ-finiteness"}, {"id": "87", "title": "Tonelli’s theorem", "core": false, "covers": "Nonnegative iterated integrals and termwise integration of series"}, {"id": "88", "title": "Fubini’s theorem", "core": false, "covers": "Absolute integrability, exceptional sections and cancellation"}, {"id": "89", "title": "When the order changes the answer", "core": false, "covers": "Double series, rectangular partial sums and non-σ-finite measures"}]},
+    {"num": "13", "title": "Modes of convergence", "file": "13-modes-of-convergence.html", "pdf": "pdf/lecture-13-modes-of-convergence.pdf", "description": "Limits in measure, almost everywhere convergence, regularity and uniform integrability.", "lessons": [{"id": "90", "title": "Convergence in measure", "core": false, "covers": "Error sets, shrinking peaks and moving peaks"}, {"id": "91", "title": "Almost everywhere along a subsequence", "core": false, "covers": "The typewriter sequence and summable error bounds"}, {"id": "92", "title": "Egorov’s theorem", "core": false, "covers": "Almost uniform convergence on finite measure spaces"}, {"id": "93", "title": "Regularity of Lebesgue measure", "core": false, "covers": "Approximation by open sets and compact subsets"}, {"id": "94", "title": "Lusin’s theorem", "core": false, "covers": "Continuous restrictions of measurable functions to large compact sets"}, {"id": "95", "title": "Uniform integrability and Vitali’s theorem", "core": false, "covers": "Uniform tail bounds, truncation and convergence in L¹"}]},
+    {"num": "14", "title": "Signed measures and decomposition", "file": "14-signed-measures-and-decomposition.html", "pdf": "pdf/lecture-14-signed-measures-and-decomposition.pdf", "description": "Hahn and Jordan decompositions, variation and singular continuous distributions.", "lessons": [{"id": "96", "title": "Finite signed measures", "core": false, "covers": "Signed densities, cancellation and a uniform bound on values"}, {"id": "97", "title": "Hahn decomposition", "core": false, "covers": "Positive sets, negative sets and minimum signed mass"}, {"id": "98", "title": "Jordan decomposition and total variation", "core": false, "covers": "Minimal positive and negative parts, variation over partitions"}, {"id": "99", "title": "Absolute continuity and mutual singularity", "core": false, "covers": "Null sets, uniform small-set bounds and density tests"}, {"id": "100", "title": "Lebesgue decomposition", "core": false, "covers": "Absolutely continuous and singular parts of a measure"}, {"id": "101", "title": "The Cantor distribution", "core": false, "covers": "Ternary digits, atomless measures and singular continuity"}]},
+    {"num": "15", "title": "Differentiation and absolute continuity", "file": "15-differentiation-and-absolute-continuity.html", "pdf": "pdf/lecture-15-differentiation-and-absolute-continuity.pdf", "description": "Maximal averages, differentiation, bounded variation and the fundamental theorem of calculus.", "lessons": [{"id": "102", "title": "Selecting disjoint intervals", "core": false, "covers": "The finite Vitali covering lemma and interval tripling"}, {"id": "103", "title": "The maximal function", "core": false, "covers": "Weak and strong bounds for Hardy–Littlewood maximal averages"}, {"id": "104", "title": "Recovering a function from its averages", "core": false, "covers": "Lebesgue points and the differentiation theorem"}, {"id": "105", "title": "Measuring the variation of a function", "core": false, "covers": "Partitions, Jordan decomposition and measures defined by increments"}, {"id": "106", "title": "Differentiating a singular measure", "core": false, "covers": "Local densities and derivatives of distribution functions"}, {"id": "107", "title": "Absolute continuity and the fundamental theorem", "core": false, "covers": "Integrating derivatives and the Cantor function counterexample"}]},
+    {"num": "16", "title": "Advanced Lᵖ spaces and duality", "file": "16-advanced-lp-spaces-and-duality.html", "pdf": "pdf/lecture-16-advanced-lp-spaces-and-duality.pdf", "description": "Completeness, approximation, bounded linear functionals and weak convergence.", "lessons": [{"id": "108", "title": "Why the p-norm obeys the triangle inequality", "core": false, "covers": "Minkowski’s inequality via Hölder’s inequality"}, {"id": "109", "title": "Completeness of Lᵖ", "core": false, "covers": "The Riesz–Fischer theorem, summable increments and essential suprema"}, {"id": "110", "title": "Approximating by smooth functions", "core": false, "covers": "Simple functions and smooth cutoffs in Lᵖ for finite p"}, {"id": "111", "title": "All bounded linear tests on Lᵖ", "core": false, "covers": "Conjugate exponents, integral representation and dual norms"}, {"id": "112", "title": "Extending a functional and finding its measure", "core": false, "covers": "The Hahn–Banach theorem and Riesz–Markov representation"}, {"id": "113", "title": "Weak and weak-star convergence", "core": false, "covers": "Duality tests, moving coordinate vectors and shrinking boundary layers"}]},
   ];
 
   const kind = document.body.dataset.site;
@@ -32,7 +32,6 @@
   const path = () => (kind==='catalog' || kind==='home' ?
     /^#(?:outline-)?foundations(?:-\d+)?$/.test(location.hash) :
     new URLSearchParams(location.search).get('path') === 'foundations') ? 'foundations' : 'all';
-  const route = () => path() === 'foundations' ? core : lessons;
   const indexUrl = () => site + 'index.html#' + path();
   const historyKey = 'math199-recent-v1';
   const local = 'localStorage', session = 'sessionStorage';
@@ -60,8 +59,7 @@
     if (css) a.className = css;
     return a;
   }
-  function setProgress() {
-    const done = read(local,'math199-done') || {};
+  function refreshRecent() {
     const recent = visited();
     const list = $('#recent-list');
     list.replaceChildren();
@@ -70,52 +68,62 @@
       const l = allById.get(item.id);
       const a = makeLink(lessonUrl(l,item.path,true),l.title);
       const tag = document.createElement('small');
-      tag.textContent = (item.path === 'foundations' ? 'AI foundations' : 'Lecture ' + l.chapter.num) + ' / Lesson ' + l.id;
+      tag.textContent = 'Chapter ' + l.chapter.num + ' / Lesson ' + l.id;
       a.prepend(tag);
       list.append(a);
     }
-    const current=library?.currentChapter();
-    const choices=route().filter(l=>!current || current===l.chapter);
-    const first=recent.find(entry=>{
-      if (current && current!==allById.get(entry.id).chapter) return false;
-      return (!current && kind==='home' && path()==='all') || entry.path===path();
-    });
-    const resume = $('#home-resume, .course-catalog #resume');
-    if (resume) {
-      const next = choices.find(l => !done[l.id]);
-      const target = first ? allById.get(first.id) : next || choices[0];
-      resume.href = lessonUrl(target, first?.path || path(), !!first);
-      resume.textContent = (first ? 'Continue' : next ? 'Start' : 'Review') + ' lesson ' + target.id;
-      if (kind === 'home') {
-        $('#last-lesson').hidden = !first || !!current;
-        $('#last-lesson').textContent = (first?.path === 'foundations' ? 'AI foundations' : 'Lecture ' + target.chapter.num) + ' / ' + target.title;
-      }
-    }
-    library?.progress();
-    const count = route().filter(l => done[l.id]).length;
-    if (kind === 'home') {
-      $('#home-count').textContent = count + ' of ' + lessons.length;
-      $('#home-progress').value = count;
-      for (const el of $$('[data-numbers]')) {
-        const ids = el.dataset.numbers.split(',');
-        const n = ids.filter(id => done[id]).length;
-        el.textContent = n === ids.length ? '✓ Complete' : n ? n + ' of ' + ids.length : ids.length + ' lessons';
-      }
-    }
-    if (kind === 'catalog') {
-      for (const a of $$('.lecs a[data-l]')) {
-        const mark = a.querySelector('i');
-        mark.textContent = done[a.dataset.l] ? '✓' : '';
-        mark.setAttribute('aria-label', done[a.dataset.l] ? 'Completed' : '');
-      }
-      $('#book-progress').max = route().length;
-      $('#book-progress').value = count;
-      $('#book-count').textContent = count + ' of ' + route().length + ' complete';
-    }
   }
+
+  // The writing surface is loaded only when someone asks to use it.
+  let boardAssets;
+  function loadBoard() {
+    if (!boardAssets) {
+      const root=kind==='home'?'assets/':'../assets/';
+      const style=document.createElement('link'), js=document.createElement('script');
+      style.rel='stylesheet';
+      style.href=root+'board.css';
+      js.src=root+'board.js';
+      const load=el=>new Promise((resolve,reject)=>{
+        el.onload=resolve;
+        el.onerror=reject;
+        document.head.append(el);
+      });
+      boardAssets=Promise.all([load(style),load(js)]).catch(error=>{
+        boardAssets=null;
+        style.remove();
+        js.remove();
+        throw error;
+      });
+    }
+    return boardAssets;
+  }
+  function boardButton() {
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='open-board';
+    b.title='Whiteboard';
+    b.setAttribute('aria-label','Whiteboard');
+    b.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M14 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8"/><path d="m9 15 1-4 8-8a2.1 2.1 0 0 1 3 3l-8 8Z"/></svg><span>Whiteboard</span>';
+    b.addEventListener('click',async()=>{
+      if(b.hasAttribute('aria-busy')) return;
+      const lesson=kind==='reader' && allById.get(activeSection()?.id.slice(1));
+      const board=lesson ? {id:lesson.id,title:lesson.title} : {id:'blank',title:'Scratch paper'};
+      b.setAttribute('aria-busy','true');
+      try {
+        await loadBoard();
+        window.openMathBoard(board);
+      } catch (error) {
+        console.error(error);
+        alert('The whiteboard could not open. Check your connection and try again.');
+      } finally { b.removeAttribute('aria-busy'); }
+    });
+    return b;
+  }
+  if(kind!=='reader') $('.recent').before(boardButton());
+
   // One set of destinations on all surfaces, including the short route.
   function setPathLinks() {
-    const guide = kind === 'home' && location.hash === '#study-guide';
+    const guide = kind === 'home' && ['#study-guide','#area-demo','#proof-lab','#stochastic-calculus'].includes(location.hash);
     const menu = $('#site-links');
     menu.querySelector('[data-page=catalog]').href = site+'index.html#outline'+(path()==='foundations'?'-foundations':'');
     const short = path() === 'foundations';
@@ -141,7 +149,7 @@
   };
   document.addEventListener('click', e => {
     if (e.target.closest('.recent summary')) {
-      if (!$('.recent').open) { closeMenus(); setProgress(); }
+      if (!$('.recent').open) { closeMenus(); refreshRecent(); }
     } else if (!toggle.contains(e.target)) closeMenus();
     const side = $('nav.side details');
     if (side && !e.target.closest('nav.side') && matchMedia('(max-width:1020px)').matches) side.open=false;
@@ -155,7 +163,7 @@
     if (d?.open && matchMedia('(max-width:1020px)').matches) { d.open=false; d.querySelector('summary').focus(); }
   });
   $('.recent').addEventListener('toggle',() => {
-    if ($('.recent').open) setProgress();
+    if ($('.recent').open) refreshRecent();
   });
   if (kind === 'home') {
     const input = $('#rectangles');
@@ -181,95 +189,67 @@
     rectangles();
   }
 
-  // The catalog has an independent folder/search state for each reading order.
+  // The outline is a direct index. Opening a chapter is optional.
   const fold = s => s.normalize('NFKD').replace(/π/g,'pi').replace(/σ/g,'sigma').replace(/λ/g,'lambda').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\u3400-\u9fff]+/g,' ').trim();
   let catalog = null;
   function createCatalog() {
     const field = $('#filter-lessons');
-    const expand = $('#expand');
-    const groups = $$('.lecs > li').map((row,i) => {
-      const c=chapters[i], d=row.querySelector('details'), heading=row.querySelector('h2 a');
-      const links=[...d.querySelectorAll('a[data-l]')];
-      const caption=document.createElement('p');
-      caption.className='course-caption';
-      caption.textContent=c.description;
-      heading.parentNode.after(caption);
-      const pdf=makeLink(c.pdf,'PDF','file-link');
-      pdf.setAttribute('aria-label','Lecture ' + c.num + ' PDF');
-      d.querySelector('summary').after(pdf);
+    const groups=$$('.lecs > li').map((row,i)=>{
+      const c=chapters[i];
+      const heading=row.querySelector('h2 a');
       heading.querySelector('.no').textContent=c.num;
-      return {row,c,d,heading,caption,links};
+      const entries=[...row.querySelectorAll('a[data-l]')].map(a=>{
+        const l=allById.get(a.dataset.l);
+        const label=a.querySelector('span');
+        label.textContent=l.title;
+        const note=document.createElement('small');
+        note.textContent=l.covers;
+        label.append(note);
+        const corpus=fold([c.title,l.title,l.covers,a.dataset.search].join(' '));
+        return {a,l,corpus};
+      });
+      return {row,c,heading,entries};
     });
-    let open = new Set();
-    const models=$('.space-directory');
-    const state = () => ({
-      query:field.value, open:[...open], example:$('#integral-example').open, models:models?.open
-    });
-    const visible = () => groups.filter(g => !g.row.hidden);
-    const button = () => {
-      expand.disabled=!visible().length || !!field.value.trim();
-      expand.textContent=visible().length && visible().every(g=>g.d.open) ? 'Collapse all' : 'Expand all';
-    };
-    function render() {
-      const plan = path() === 'foundations';
-      const text = fold(field.value);
-      const number = text.match(/^(?:(?:lesson|l|第)\s*)?0*(\d+)\s*课?$/);
-      const lecture = text.match(/^(?:lecture|第)\s*0*(\d+)\s*章?$/);
-      const words = text.split(' ');
-      let results=0;
-      for (const {row,c,d,heading,caption,links} of groups) {
-        const eligible = c.lessons.filter(l => !plan || l.core);
-        const goal = row.querySelector('.goal');
-        if (goal) goal.hidden=!plan;
-        caption.hidden=plan;
-        heading.href=c.file+(plan?'?path=foundations':'');
-        let n=0;
-        for (const a of links) {
-          const lesson=allById.get(a.dataset.l);
-          const corpus=fold([c.title,lesson.title, 'lecture '+Number(c.num), a.dataset.search || '', a.textContent].join(' '));
-          const match=number ? Number(number[1])===Number(lesson.id) :
-            lecture ? Number(lecture[1])===Number(c.num) : words.every(w=>corpus.includes(w));
-          const ok=(!plan || lesson.core) && match;
-          a.closest('li').hidden=!ok;
-          a.href=lessonUrl(lesson,path());
-          if (ok) n++;
+    const example=$('#integral-example'), models=$('.space-directory');
+    const state=()=>({query:field.value,example:example.open,models:models?.open});
+    function render(){
+      const text=fold(field.value), words=text.split(' ');
+      const number=text.match(/^(?:(?:lesson|l|第)\s*)?0*(\d+)\s*课?$/);
+      const part=text.match(/^(?:chapter|lecture|第)\s*0*(\d+)\s*章?$/);
+      let visible=false;
+      for(const {row,c,heading,entries} of groups){
+        heading.href=(path()==='foundations'?'#foundations-':'#folder-')+c.num;
+        let found=false;
+        for(const {a,l,corpus} of entries) {
+          const match=number?+number[1]===+l.id:part?+part[1]===+c.num:words.every(w=>corpus.includes(w));
+          const show=match && (path()!=='foundations'||l.core);
+          a.closest('li').hidden=!show;
+          a.href=lessonUrl(l,path());
+          if(show) found=true;
         }
-        results+=n;
-        row.hidden=!n;
-        const summary=d.querySelector('summary');
-        summary.textContent=text ? n + (n===1?' match':' matches') : eligible.length + ' lessons';
-        summary.setAttribute('aria-label',c.title+', '+summary.textContent);
-        d.open=!!n && (!!text || open.has(c.num));
+        row.hidden=!found;
+        if(found)visible=true;
       }
-      $('#matches').textContent=!text?'':results ? results+(results===1?' matching lesson':' matching lessons') : 'No matches. Try a shorter title or switch reading order.';
-      $('#plan-intro').hidden=!plan;
-      $('#catalog-hint').hidden=plan;
-      for (const a of $$('.course-views a')) {
-        if (a.hash === '#'+path() || a.hash===(plan?'#outline-foundations':'#outline')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
-      }
-      button();
+      $('#matches').textContent=visible?'':'No lessons found. Try another topic or lesson number.';
+      example.hidden=!!text;
+      if(models) models.hidden=!!text;
     }
-    for (const {d,c,row} of groups) d.addEventListener('toggle',() => {
-      if (row.hidden || fold(field.value)) return;
-      if (d.open) open.add(c.num); else open.delete(c.num);
-      button();
-    });
-    expand.onclick=()=>{
-      open=visible().every(g=>g.d.open)?new Set():new Set(visible().map(g=>g.c.num));
-      render();
-    };
     field.addEventListener('input',render);
+    field.addEventListener('keydown',e=>{
+      if(e.key==='Enter'&&!e.isComposing){
+        const matches=$$('.lecs li:not([hidden])>a[data-l]');
+        if(matches.length===1)matches[0].click();
+      }
+    });
     const restore=s=>{
       field.value=typeof s?.query==='string'?s.query:'';
-      const first=visited().find(item=>item.path===path());
-      open=new Set(Array.isArray(s?.open)?s.open:[allById.get(first?.id)?.chapter.num || '01']);
-      $('#integral-example').open=!!s?.example;
-      if (models) models.open=!!s?.models;
+      example.open=!!s?.example;
+      if(models)models.open=!!s?.models;
       render();
     };
     return {state,restore};
   }
-  if (kind==='catalog') catalog=createCatalog();
+  if(kind==='catalog') catalog=createCatalog();
 
 
   // Keep the lecture as one continuous document. Explicit jumps add history
@@ -433,7 +413,7 @@
     return {
       href:overview?'#start':indexUrl(),
       label:overview?'Lecture '+chapter.num:'Directory',
-      title:overview?'Lecture overview':order===core?'AI foundations':'All lessons',
+      title:overview?'Chapter overview':'Chapters',
       illustration:bookIcon
     };
   }
@@ -451,32 +431,17 @@
   }
   function installCards(section) {
     const lesson=allById.get(section.id.slice(1));
-    const order=routeFor(lesson);
     const row=section.querySelector('.path-nav') || document.createElement('nav');
     row.className='path-nav';
     row.setAttribute('aria-label','Lesson '+lesson.id+' navigation');
-    const tools=document.createElement('div');
-    tools.className='lesson-tools';
-    const task=section.querySelector('label.done');
-    const box=task.querySelector('input');
-    // The completion store is authoritative when Back restores form controls.
-    box.autocomplete='off';
-    box.setAttribute('aria-label','Mark lesson '+lesson.id+' as complete');
-    task.replaceChildren(box);
-    task.insertAdjacentHTML('beforeend','<span class="unchecked">Mark complete</span><span class="checked">Completed</span>');
-    const directory=makeLink(order===core?'index.html#foundations':'index.html#all',
-      order===core?'AI foundations':'All lessons','path-step');
-    directory.insertAdjacentHTML('afterbegin',bookIcon);
-    const count=document.createElement('span');
-    count.textContent=(order.indexOf(lesson)+1)+' / '+order.length;
-    directory.append(count);
-    tools.append(task,directory);
     row.replaceChildren(preview(lesson,-1),preview(lesson,1));
-    section.append(tools,row);
+    section.append(row);
   }
   function installSteps() {
     const dock=$('.step-links');
     const track=$('.step-track');
+    dock.before(boardButton());
+    const board=$('.open-board');
     for (const item of chapter.lessons) {
       if (path()==='foundations' && !item.core) continue;
       const a=makeLink('#L'+item.id,'');
@@ -486,8 +451,8 @@
       track.append(a);
     }
     const mount=()=> {
-      if (narrow.matches) $('nav.side').append(dock);
-      else $('.trail .rail').append(dock);
+      if (narrow.matches) $('nav.side').append(board,dock);
+      else $('.trail .rail').append(board,dock);
     };
     mount();
     narrow.addEventListener('change',mount);
@@ -506,6 +471,9 @@
     const label = $('#trail-title');
     label.textContent=lesson?'Lesson '+id+' · '+lesson.title:chapter.title;
     label.title=label.textContent;
+    const board=$('.open-board');
+    board.title=lesson?'Whiteboard for lesson '+id:'Whiteboard';
+    board.setAttribute('aria-label',board.title);
     for (const [a,delta] of [[$('#prev-step'),-1],[$('#next-step'),1]]) {
       const d=destination(lesson,delta);
       a.href=d.href;
@@ -534,7 +502,7 @@
     trail.setAttribute('aria-label','Reading position');
     trail.innerHTML='<div class="rail"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a id="parent-folder"></a><span aria-hidden="true">/</span><a id="chapter-top" href="#start"></a><span aria-hidden="true">/</span><span id="trail-title"></span><div class="step-links"><a id="prev-step">'+arrow+'</a><div class="step-track"></div><a id="next-step">'+arrow+'</a></div></div>';
     $('.wrap').before(trail);
-    $('#parent-folder').textContent=path()==='foundations'?'AI foundations':'All chapters';
+    $('#parent-folder').textContent='Chapters';
     $('#parent-folder').href=indexUrl();
     $('#chapter-top').textContent='Chapter '+chapter.num;
     $('#chapter-top').href=folderUrl;
@@ -571,16 +539,11 @@
   if (kind==='reader' && chapter) initReader();
   const library = (kind==='home'||kind==='catalog') && window.createCourseLibrary ?
     window.createCourseLibrary({chapters,lessons,allById,lessonArt,lessonUrl,makeLink,fold,site,kind,path,read,write}) : null;
-  if (library && catalog) {
-    $('#all-route').href='#outline';
-    $('#core-route').href='#outline-foundations';
-  }
-
   // Persist layout relative to a specific paragraph, so reopening a disclosure
   // or changing viewport size does not move the reader to a different lesson.
   const details = kind==='reader' ? $$('main details') : [];
   const posKey = (p,id) => 'math199-place-v1:'+p+':'+id;
-  const folderKey = () => 'math199-folder-v1:'+path();
+  const folderKey = () => 'math199-outline-v2:'+path();
   const fragment = () => {
     try {return byId(decodeURIComponent(location.hash.slice(1)));} catch {return null;}
   };
@@ -678,7 +641,7 @@
       details.forEach((d,i)=>d.open=expanded.has(i));
     }
     setPathLinks();
-    setProgress();
+    refreshRecent();
     const to=destination;
     if (!state && to) {
       for (let d=to.closest('details'); d; d=d.parentElement.closest('details')) d.open=true;
@@ -726,19 +689,9 @@
   document.addEventListener('visibilitychange',()=>{
     if (document.hidden) saveOnLeave();
   });
-  addEventListener('storage',setProgress);
-  if (kind==='reader') {
-    // Browsers can restore old form values after firing pageshow/popstate.
-    const refreshChecks=()=>requestAnimationFrame(()=>{
-      const done=read(local,'math199-done');
-      if (!done) return;
-      for (const input of $$('.done input[data-l]')) input.checked=!!done[input.dataset.l];
-    });
-    addEventListener('pageshow',refreshChecks);
-    addEventListener('popstate',refreshChecks);
-  }
+  addEventListener('storage',e=>{if(!e.key||e.key===historyKey)refreshRecent();});
   addEventListener('pageshow',e=>{
-    setProgress();
+    refreshRecent();
     if (e.persisted) position(false);
   });
   let address=location.href;

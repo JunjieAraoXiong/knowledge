@@ -18,11 +18,15 @@ It is written for students who want a solid foundation in measure-theoretic prob
 
 ## Finding your place
 
-Open a [chapter folder](https://junjiearaoxiong.github.io/measure-theory/) to see its lessons, or switch to the [full outline](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html#outline). For example, [Chapter 01](https://junjiearaoxiong.github.io/measure-theory/#folder-01) contains eight lessons. Select a lesson to start reading, **Overview** to see the chapter introduction, or **PDF** for a printable copy.
+[Lessons](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html) lists each lesson and the topics it covers. Search for a number, a title or a term such as “outer measure” or “外测度”. Select a lesson to start reading.
 
-Search across the course or inside one chapter by number, title, or a term such as “outer measure” or “外测度”. Use the up arrow to return to the parent folder. Your browser’s Back button restores the previous view, including your search. Select the star beside any folder or lesson to add it to [Starred](https://junjiearaoxiong.github.io/measure-theory/#starred).
+The [home page](https://junjiearaoxiong.github.io/measure-theory/) groups the same lessons into folders. In [Chapter 01](https://junjiearaoxiong.github.io/measure-theory/#folder-01), for example, **Overview** opens the introduction and **PDF** opens the printable chapter. The up arrow returns to the parent folder. Your browser’s Back button restores the previous view and search. Use [Starred](https://junjiearaoxiong.github.io/measure-theory/#starred) to revisit favorite folders and lessons, or **Recent** to return to your last reading position.
 
-On the home page, **Continue** reopens your last reading position. Inside a chapter it resumes that chapter. **Recent** keeps the last six lessons you visited. Both reading routes share completion checkmarks. Stars, layout preferences, reading history and progress stay in this browser. Clearing site data removes them.
+## Whiteboard
+
+Select the pencil to draw or type alongside a lesson. Each lesson has its own board. The home page and lesson index share a separate sheet of scratch paper. Use the download button to save a PNG.
+
+The site saves boards, stars and recent lessons in this browser when local storage is available. They stay on this device. Clearing site data removes them.
 
 ## Lectures
 
@@ -30,7 +34,7 @@ On the home page, **Continue** reopens your last reading position. Inside a chap
 
 There are sixteen lectures with 113 lessons. Each lesson has the text, an interactive figure, exercises and full solutions. The website is the best way to read them, since GitHub shows the HTML files as code.
 
-For a first pass, [AI foundations](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html#foundations) takes you through 31 lessons on integration, Hilbert spaces, probability, conditional expectation and machine learning. Follow the same continuous functions from the [uniform limit proof](https://junjiearaoxiong.github.io/measure-theory/lectures/02-vector-spaces-and-hilbert-geometry.html?path=foundations#banach) to an [interactive comparison of two norms](https://junjiearaoxiong.github.io/measure-theory/lectures/10-lp-and-hilbert-spaces-for-ai.html?path=foundations#ramps). The full course and the shorter route share your progress in this browser.
+Follow the same continuous functions from the [uniform limit proof](https://junjiearaoxiong.github.io/measure-theory/lectures/02-vector-spaces-and-hilbert-geometry.html#banach) to an [interactive comparison of two norms](https://junjiearaoxiong.github.io/measure-theory/lectures/10-lp-and-hilbert-spaces-for-ai.html#ramps).
 
 | | Lecture | Lessons | Interactive | Print |
 | --- | --- | --- | --- | --- |
