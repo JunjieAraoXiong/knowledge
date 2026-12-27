@@ -77,6 +77,21 @@ input[type=range]:active::-webkit-slider-thumb{background:var(--teal-deep)}
 @keyframes nudge{50%{stroke-opacity:1;stroke-width:6}}@media(prefers-reduced-motion:no-preference){.viz.fresh.seen .handle .ring{animation:nudge 1.1s ease-in-out .4s 3}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.viz .handle .ring{animation:none}}
 
+/* a clip: a silent video on the same white plate, with one button for each step. The script is at the end of page.js */
+.clip{margin:var(--space-xl) 0}section.lesson>.clip{max-width:none}.clip>h3{margin-top:0;margin-bottom:var(--space-xs)}.clip .vizsub{margin-bottom:var(--space-md)}.calm{display:none}
+.clipbox{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:var(--space-xl);align-items:center;background:var(--plate);border-radius:4px;padding:var(--space-md) var(--space-lg)}
+.clip video{display:block;width:100%;height:auto;aspect-ratio:1;background:var(--plate)}
+.clipside{font:17px/1.4 var(--sans);min-width:0}.clipside p{margin:var(--space-sm) 0 var(--space-2xs);color:var(--slate);font-size:16px}
+.clipbar{display:grid;grid-template-columns:auto minmax(0,1fr) 2.4em;gap:var(--space-sm);align-items:center}.clipbar .btn{min-width:8.2em}.clipbar input{width:100%;margin:0}.clipbar output{font-variant-numeric:tabular-nums;text-align:right;font-size:16px}
+.clipside ol{list-style:none;margin:0;padding:0}.clipside li{margin:0;border-top:1px solid var(--line)}
+.clipside li button{display:grid;grid-template-columns:1.6em minmax(0,1fr);width:100%;min-height:44px;align-items:center;padding:var(--space-xs);border:0;border-radius:4px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.clipside li b{color:var(--teal);font-weight:400;font-variant-numeric:tabular-nums}.clipside li button:hover{background:var(--tint)}.clipside li button:active{background:var(--pale)}.clipside li button[aria-current]{background:var(--tint);font-weight:600}
+.clip>details{max-width:var(--measure);margin-bottom:0}.clip>details p:last-child{margin:0}
+@media(prefers-reduced-motion:reduce){.calm{display:inline}}
+@media(max-width:820px){.clipbox{grid-template-columns:minmax(0,1fr);gap:var(--space-sm)}.clip video{max-width:560px;margin:0 auto}}
+@media(max-width:560px){.clipbox{padding:0 0 var(--space-sm);margin-inline:calc(-1*var(--gutter));border-radius:0}.clipside{padding:0 var(--gutter)}}
+@media print{.clipside{display:none}}
+
 /* under the figure: what to try, then what to notice, which holds the answers */
 .under{margin:var(--space-lg) 0}
 .notice{max-width:var(--measure);margin-top:var(--space-sm)}.notice p:last-child{margin:0}
@@ -121,6 +136,7 @@ details{margin:var(--space-2xs) 0 var(--space-md)}summary{cursor:pointer;font:60
  .dockhead{align-items:center}.readout{flex-wrap:nowrap;gap:var(--space-lg);overflow-x:auto;scrollbar-width:none}.kv{flex:none;max-width:none;white-space:nowrap}.kv .k{font-size:14px}.kv .v{font-size:1.0625rem}.katex-display>.katex{font-size:1em}.controls{gap:var(--space-xs) var(--space-sm)}
  .dm{padding-left:0}.solb,.note{padding:var(--space-md)}.map th:nth-child(3),.map td:nth-child(3){display:none}.lecs ol{columns:1}.lecs ol a{padding:var(--space-sm) 0;text-wrap:wrap}.lecs>li{gap:var(--space-2xs)}.lecs summary{margin-left:2.2rem;padding:var(--space-sm) 0}.next a{font-size:1.125rem}.next{gap:var(--space-lg)}}
 @media print{nav.side,.controls,.done,.next{display:none}.wrap{display:block}}
+.zh{font-family:'PingFang SC','Hiragino Sans GB','Noto Sans SC','Noto Sans CJK SC','Microsoft YaHei',var(--sans);font-size:.82em;font-weight:400;color:var(--slate)}.pattern .zh,.pattern mark .zh{color:inherit}
 /* Proof lab styles. Loaded after source/web/kit/page.css, which gives colors, type and the rail. */
 :root{--ink:var(--navy);--soft:var(--slate);--rule:var(--line);--wash:var(--tint);--bg:var(--plate);--on:var(--plate)}
 h4{font:600 1.125rem/1.4 var(--sans);margin:var(--space-lg) 0 var(--space-2xs)}p{max-width:var(--measure)}
@@ -131,11 +147,22 @@ button,select{font:600 15.5px/1.2 var(--sans);min-height:40px;padding:var(--spac
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--space-xs) var(--space-xl)}.cols h4{margin-top:var(--space-md)}
 table.stack{border-collapse:collapse;width:100%;font:17px/1.45 var(--serif)}.stack th{text-align:left;font:400 var(--text-sm)/1.3 var(--sans);color:var(--slate)}.stack th,.stack td{border-bottom:1px solid var(--line);padding:var(--space-sm) var(--space-lg) var(--space-sm) 0;vertical-align:top}
 /* study order */
+.order-progress{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;font:600 16px/1.4 var(--sans);margin:0 0 var(--space-md)}
+#studied{font-variant-numeric:tabular-nums}
+#order-intro{max-width:48rem}
+#order .seg{gap:6px}
+#order .legend{display:flex;flex-wrap:wrap;gap:6px 14px}
+#order .legend span{white-space:nowrap}
+#card .reason{display:block;color:var(--slate);margin-bottom:8px}
+@media(max-width:560px){#order .legend{display:grid;grid-template-columns:auto 1fr}}
+#order .seg button{flex:0 1 auto}
+@media(max-width:560px){#order .seg button{flex:1 1 auto;padding-inline:10px}#order .seg button:last-child{flex-basis:100%}}
+@media(max-width:1020px){#steps .chips button{scroll-margin-top:58px}}
 .map2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--space-xl);align-items:start}.view .seg{margin:var(--space-md) 0}.key{font:15px/1.4 var(--sans);color:var(--slate)}.key i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-1px;margin:0 5px 0 12px;border:2px solid}.key i:first-child{margin-left:0}
 #steps{position:relative}#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:var(--space-sm);align-items:center;padding:7px 0;border-top:1px solid var(--line)}.row b{font:600 15px/1.25 var(--sans)}.row small{display:block;color:var(--slate);font-weight:400;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{width:42px;padding:0;position:relative}
-.chips .up,.chips .up:hover{background:var(--teal);border-color:var(--teal);color:var(--plate)}.chips .far{border-color:var(--teal);color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}.chips .down{border-color:var(--rust);color:var(--rust);box-shadow:inset 0 0 0 1px var(--rust)}.chips .sel,.chips .sel:hover{background:var(--rust);border-color:var(--rust);color:var(--plate)}.chips .dim{opacity:.45}.chips .done{display:inline-block;margin:0}.chips .done::after{content:"✓";position:absolute;right:2px;top:1px;font-size:12px}
+.chips .up,.chips .up:hover{background:var(--teal);border-color:var(--teal);color:var(--plate)}.chips .far{border-color:var(--teal);color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}.chips .down{border-color:var(--rust);color:var(--rust);box-shadow:inset 0 0 0 1px var(--rust)}.chips .sel,.chips .sel:hover{background:var(--rust);border-color:var(--rust);color:var(--plate)}.chips .dim{color:var(--slate)}.chips .done{display:inline-block;margin:0}.chips .done::after{content:"✓";position:absolute;right:2px;top:1px;font-size:12px}
 #card{position:sticky;top:var(--space-lg);max-height:calc(100vh - 48px);overflow:auto;background:var(--plate);padding:var(--space-lg);border-radius:4px}#card h3{margin:0 0 var(--space-sm)}#card h4{color:var(--teal)}#card ul,#card ol{padding-left:20px}#card p,#card li{font-size:16.5px;line-height:1.5}.tag{font:400 var(--text-sm)/1.4 var(--sans);color:var(--slate);margin:0 0 var(--space-2xs)}
 /* one proof */
 .proof .plain{font-size:1.25rem;line-height:1.5;margin-bottom:var(--space-lg)}.proof>h2{margin-bottom:var(--space-lg)}.exact{background:var(--plate);border-radius:4px;padding:var(--space-lg);margin:0 0 var(--space-lg)}.exact h4{margin:0 0 var(--space-2xs);color:var(--teal)}.exact p{overflow-x:auto;overflow-y:hidden;padding-block:3px}.exact p:last-child{margin:0}
@@ -151,7 +178,7 @@ table.stack{border-collapse:collapse;width:100%;font:17px/1.45 var(--serif)}.sta
 .nav{display:flex;gap:var(--space-xs);margin:var(--space-md) 0}.nav [data-n="1"]:not(:disabled){background:var(--teal);border-color:var(--teal);color:var(--plate)}.nav [data-n="1"]:hover:not(:disabled){background:var(--teal-deep)}
 .after{margin-top:var(--space-xl);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--space-2xs) var(--space-xl)}.after p{font-size:17px;line-height:1.55}
 .nb{white-space:nowrap}.int{font-family:var(--serif);margin:0 .22em 0 .08em}.paper li{margin:var(--space-xs) 0;max-width:42rem;overflow-x:auto;overflow-y:hidden}.words .katex,.st .katex{font-size:1.04em}
-@media(max-width:900px){.map2,.stage{grid-template-columns:minmax(0,1fr)}#card{position:static;max-height:none;margin:var(--space-xs) 0 var(--space-md)}.row{grid-template-columns:minmax(0,1fr);gap:6px}.plate{position:static;order:2}.numbers .ln{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){#wires{display:none}.map2,.stage{grid-template-columns:minmax(0,1fr)}#card{position:static;max-height:none;margin:var(--space-xs) 0 var(--space-md)}.row{grid-template-columns:minmax(0,1fr);gap:6px}.plate{position:static;order:2}.numbers .ln{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1020px){.pills,.st{scroll-margin-top:72px}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.plate{padding:var(--space-md) var(--gutter);margin-inline:calc(-1*var(--gutter));border-radius:0}.exact,.numbers{padding:var(--space-md)}}
 @media(pointer:coarse){button,select,.pills button{min-height:44px}}
@@ -172,14 +199,24 @@ table.stack{border-collapse:collapse;width:100%;font:17px/1.45 var(--serif)}.sta
 <table class="map"><thead><tr><th></th><th>Proof</th><th>The question it answers</th></tr></thead><tbody id="lab-table"></tbody></table>
 <h3>First time reading proofs</h3><div class="cols"><div><h4>How to read one</h4><ol><li>Read the plain words and the example. Do the arithmetic yourself.</li><li>Make a guess before you open the proof.</li><li>Take one step at a time. For each line, cover the reason and try to say it first.</li><li>Move the figure until it shows what the step says.</li><li>Close the page and write the proof on paper. Then compare it with the last box.</li></ol></div><div><h4>Phrases that come up everywhere</h4><p><strong>Fix ε &gt; 0.</strong> Someone names an error they can accept. You must meet it, however small it is.</p><p><strong>For all large n.</strong> From some index on, without exception.</p><p><strong>Almost everywhere, almost surely.</strong> Everywhere except on a set of size 0, or with probability 1.</p><p><strong>It is enough to show.</strong> The goal is replaced by an easier one. Check that the easier one really gives the old one.</p><p><strong>□</strong> The proof is finished.</p></div></div>
 <p>Not sure where to begin? The <a href="#order">study order</a> shows what each lesson needs, and <a href="#before">Before you start</a> lists the background.</p></section>
-<section class="view" id="order" hidden><h2>Study order</h2><p>The 78 lessons in an order where each one comes after what it depends on. Select a lesson to see what it needs.</p><div class="map2"><div><div class="seg" role="group" aria-label="Which lessons to show"><button type="button" id="all" aria-pressed="true">All 78 lessons</button><button type="button" id="short" aria-pressed="false">Shortest route to Itô: 41</button></div>
-<p class="key ui"><i style="background:var(--rust);border-color:var(--rust)"></i>selected<i style="background:var(--teal);border-color:var(--teal)"></i>needed directly<i style="border-color:var(--teal)"></i>needed earlier<i style="border-color:var(--rust)"></i>uses it</p>
-<div id="steps"></div></div><aside id="card" aria-live="polite"></aside></div><h3>Where this order differs from the lecture numbers</h3><div class="cols">
-<div><h4>Read 65 before 58</h4><p>Lesson 58 turns the averaging property into an equation for the hitting chance. That step is proved only in lesson 65.</p></div>
-<div><h4>Read 69 before 68</h4><p>Itô’s lemma contains an integral dB, which is first defined in the setup of lesson 69. Read that setup and Method 2, then 72, then 68, then return to Method 1.</p></div>
-<div><h4>Fourier waits until just before Brownian motion</h4><p>Probability and martingales do not need Lecture 3. Lessons 23 and 24 supply the normal transform and the convolution used in 51 and 57. You can move this block earlier if you prefer.</p></div>
-<div><h4>Five facts are used but never proved</h4><p>The strong Markov property, independence of uncorrelated jointly normal variables, conditional Jensen, the strong law of large numbers, and that a characteristic function determines its law. Keep a page of statements for these.</p></div>
-<div><h4>Four proofs the notes leave out</h4><p>They are written out on this page: <a href="#lab-monotone">monotone convergence</a> (07), <a href="#lab-fourier">completeness of the Fourier system</a> (17), <a href="#lab-existence">existence of conditional expectation</a> (34) and <a href="#lab-lemma">Itô’s lemma</a> (68). Many later lessons rest on them.</p></div>
+<section class="view" id="order" hidden><h2>Study order</h2>
+<div class="seg" role="group" aria-label="Which lessons to show">
+<button type="button" id="all" aria-pressed="true">All 78 lessons</button>
+<button type="button" id="foundations" aria-pressed="false">AI foundations</button>
+<button type="button" id="short" aria-pressed="false">Shortest route to Itô: 41</button>
+</div>
+<p id="order-intro">Each lesson comes after its prerequisites. Select a lesson to see which ones it needs.</p>
+<div class="order-progress"><span id="studied" role="status"></span><a id="resume"></a><a id="overview" href="index.html#foundations" hidden>AI foundations overview</a></div>
+<div class="map2"><div>
+<p class="key ui legend"><span><i style="background:var(--rust);border-color:var(--rust)"></i>selected</span><span><i style="background:var(--teal);border-color:var(--teal)"></i>needed directly</span><span><i style="border-color:var(--teal)"></i>needed earlier</span><span><i style="border-color:var(--rust)"></i>uses it</span></p>
+<div id="steps"></div></div><aside id="card" aria-live="polite"></aside></div><h3>How to read this order</h3><div class="cols">
+<div data-path="foundations"><h4>One sequence, three norms</h4><p>Begin with the <a data-lesson="10" href="#banach">uniform limit proof in 10</a>. In <a data-lesson="14" href="#L14">14</a> a continuous ramp approaches a jump in mean square. <a data-lesson="74" href="#ramps">Move the ramps in 74</a> to compare the area between them with the largest gap.</p></div>
+<div data-path="foundations"><h4>From a closest point to a prediction</h4><p>Work through <a href="#lab-projection">projection</a> in 15, then <a href="#lab-conditional">the best forecast</a> in 34. After 35, go straight to 74 to see how changing the loss changes the prediction.</p></div>
+<div data-path="all"><h4>Read 65 before 58</h4><p>Lesson 58 turns the averaging property into an equation for the hitting chance. That step is proved only in lesson 65.</p></div>
+<div data-path="all short"><h4>Read 69 before 68</h4><p>Itô’s lemma contains an integral dB, which is first defined in the setup of lesson 69. Read that setup and Method 2, then 72, then 68, then return to Method 1.</p></div>
+<div data-path="all short"><h4>Fourier waits until just before Brownian motion</h4><p>Probability and martingales do not need Lecture 3. Lessons 23 and 24 supply the normal transform and the convolution used in 51 and 57. You can move this block earlier if you prefer.</p></div>
+<div data-path="all"><h4>Five facts are used but never proved</h4><p>The strong Markov property, independence of uncorrelated jointly normal variables, conditional Jensen, the strong law of large numbers, and that a characteristic function determines its law. Keep a page of statements for these.</p></div>
+<div data-path="all short"><h4>Four proofs the notes leave out</h4><p>They are written out on this page: <a href="#lab-monotone">monotone convergence</a> (07), <a href="#lab-fourier">completeness of the Fourier system</a> (17), <a href="#lab-existence">existence of conditional expectation</a> (34) and <a href="#lab-lemma">Itô’s lemma</a> (68). Many later lessons rest on them.</p></div>
 <div><h4>29 and 30 lean on each other</h4><p>Before the covariance part of 29, read the paragraph in 30 on why the expectation of a product factors.</p></div>
 </div></section>
 <section class="view" id="before" hidden><h2>Before you start</h2><p>Start with <a href="../study-guide/sections/00-proofs-and-calculus.pdf" data-local>Proofs, limits and calculus</a>, the 17-page first section of your own study guide. Use the free books below where you need more. Proof writing and real analysis come first. The other topics can wait until the step that uses them.</p>
@@ -195,7 +232,7 @@ table.stack{border-collapse:collapse;width:100%;font:17px/1.45 var(--serif)}.sta
 <h3>Which tool for which job</h3><table class="stack"><thead><tr><th>Tool</th><th>Use it for</th><th>Watch out for</th></tr></thead><tbody id="tools"></tbody></table>
 <h3>Good candidates for the next step-by-step proof</h3><p>These are central lessons on the route to Itô calculus. Select one to see an idea for it.</p><div class="chips" id="next"></div>
 </section>
-<section class="view" id="limits" hidden><h2>Sources and limits</h2><p>Claude wrote the eleven proofs, and a second, separate pass checked every line and recomputed the numbers. No person has checked them yet, so ask your instructor if a step looks wrong. Each proof ends with a list of the facts it uses without proof.</p><div class="cols"><p>The prerequisite links for lessons 01 to 73 come from reading their text, then a second pass that tried to refute them. Lecture 10 was added from one reading of its draft. Some exercises and picture pages were only skimmed. A script confirmed that no lesson comes before one it depends on.</p><p>The order is a judgment. Other courses differ: some put Fourier analysis or Markov chains earlier. Lawler’s notes go from Brownian motion to Itô calculus without either.</p><p>Simulated figures use fixed random seeds, so they repeat. A figure can suggest a limit or show a counterexample. It cannot prove a statement about every case.</p><p>Several linked pages state no license. Link to them, and do not copy their code or figures. Lesson ticks are saved only in this browser, in the same place as the ticks on the lecture pages.</p></div></section>
+<section class="view" id="limits" hidden><h2>Sources and limits</h2><p>Claude wrote the eleven proofs, and a second, separate pass checked every line and recomputed the numbers. No person has checked them yet, so ask your instructor if a step looks wrong. Each proof ends with a list of the facts it uses without proof.</p><div class="cols"><p>The prerequisite map covers the main arguments of the 78 lessons. Some exercises and picture pages were only skimmed. When this page is built, a script checks that all required lessons appear earlier in each study path.</p><p>The order is a judgment. Other courses differ: some put Fourier analysis or Markov chains earlier. Lawler’s notes go from Brownian motion to Itô calculus without either.</p><p>Simulated figures use fixed random seeds, so they repeat. A figure can suggest a limit or show a counterexample. It cannot prove a statement about every case.</p><p>Several linked pages state no license. Link to them, and do not copy their code or figures. Lesson ticks are saved only in this browser, in the same place as the ticks on the lecture pages.</p></div></section>
 </main></div>
 <script>
 /* Study order, prerequisites, proofs and visual ideas for the 78 lessons. */
@@ -246,7 +283,7 @@ window.COURSE = {
     "12",
     "13"
    ],
-   "why": "This prepares projection. In 09 only the last section, on vector spaces, is needed now, so the group theory can wait. Nothing strictly requires 12, but it is short and gives practice for 18 and 59.",
+   "why": "Norms give a distance and a way to test whether limits stay in a space. Inner products add angles and make projections possible. Lesson 09 only needs the section on vector spaces here. Lesson 12 gives practice with Cauchy–Schwarz before the norm bounds in 74.",
    "outside": [
     "linear algebra in R^n",
     "complex conjugates",
@@ -281,7 +318,7 @@ window.COURSE = {
     "30",
     "31"
    ],
-   "why": "This restates steps 1 and 2 with total mass one, and it opens the path to martingales. Before the covariance part of 29, read the paragraph in 3(f) of 30 on why the product expectation factors. Skip the Fourier aside in 29 until step 11.",
+   "why": "Probability is a measure with total mass one. Before the covariance calculation in 29, read the paragraph on factoring the expectation of a product in 30. The Fourier aside in 29 can wait until Lecture 3.",
    "outside": [
     "finite counting probability",
     "1 - x <= e^(-x)",
@@ -508,7 +545,7 @@ window.COURSE = {
     "77",
     "78"
    ],
-   "why": "Lecture 10 applies projection and conditional expectation to losses, optimizers, kernels and embeddings. You can read it any time after step 6. It is not needed for Itô calculus.",
+   "why": "After lesson 35 you can use conditional expectation and projection to compare losses, kernels and embeddings. The fitted values in kernel regression have a second interpretation using Gaussian processes. Return to that example after lesson 52 if needed.",
    "outside": [
     "singular value decomposition",
     "convexity and Jensen’s inequality"
@@ -1043,7 +1080,8 @@ window.COURSE = {
     {
      "claim": "Tonelli and Fubini theorems.",
      "steps": [
-      "Stated for products of two σ-finite spaces, with no construction of the product measure."
+      "The product measure assigns mass μ(A)ν(B) to a measurable rectangle A × B. Its existence and uniqueness on the product σ-algebra are quoted for σ-finite measures.",
+      "Tonelli allows changing the order for nonnegative integrands. Fubini allows it for absolutely integrable ones."
      ],
      "status": "quoted",
      "crux": "Nonnegativity, or finite ∫|f|, rules out cancellation that depends on order."
@@ -1123,6 +1161,18 @@ window.COURSE = {
     }
    ],
    "proofs": [
+    {
+     "claim": "Continuous functions on [0,1] form a Banach space in the supremum norm.",
+     "steps": [
+      "Take a Cauchy sequence f_n in the supremum norm. At each x the values are Cauchy in ℝ, so they have a limit f(x).",
+      "Choose one N so that |f_n(x) − f_m(x)| < ε/3 for every x and all m, n ≥ N.",
+      "Let m tend to infinity. The same bound with ≤ now holds for |f_n(x) − f(x)| at every x.",
+      "Fix n ≥ N. For x near a, continuity of f_n gives |f_n(x) − f_n(a)| < ε/3. The two uniform error terms make |f(x) − f(a)| < ε.",
+      "The limit is continuous and convergence is uniform, proving completeness."
+     ],
+     "status": "proved",
+     "crux": "The index N works simultaneously at every point. A pointwise bound could use a different index at each x."
+    },
     {
      "claim": "Reverse triangle inequality: | ‖x‖ − ‖y‖ | ≤ ‖x − y‖, so the norm is continuous.",
      "steps": [
@@ -1354,7 +1404,7 @@ window.COURSE = {
     {
      "id": "10",
      "hard": true,
-     "why": "Cauchy sequences and completeness"
+     "why": "The supremum norm keeps the limit continuous. What happens with a mean-square bound?"
     },
     {
      "id": "11",
@@ -1382,15 +1432,15 @@ window.COURSE = {
      "crux": "Passing to a fast subsequence, so the total movement Σ|g_k| is finite almost everywhere."
     },
     {
-     "claim": "Continuous functions with the L² norm are not complete.",
+     "claim": "The continuous functions on [0,1] are incomplete in the L² norm.",
      "steps": [
-      "Take ramps f_n of width 1/n rising from 0 to 1 at 1/2.",
-      "‖f_n − jump‖² ≤ 1/n, so the sequence is Cauchy.",
-      "A continuous function equal to the jump almost everywhere would be 0 on the left and 1 on the right.",
-      "Continuity at 1/2 is violated."
+      "Let f_n rise from 0 to 1 in the interval of width 1/n just to the right of 1/2. Let g be the step from 0 to 1 there.",
+      "Exercise 14.1 gives ‖f_n − g‖₂² = 1/(3n). By the triangle inequality the ramps are Cauchy in L².",
+      "Any continuous limit would agree with g almost everywhere. It would have to be 0 everywhere on the left and 1 everywhere on the right.",
+      "The two limits at the midpoint disagree. The jump belongs to L² but has no continuous representative."
      ],
      "status": "proved",
-     "crux": "Continuity forces an almost-everywhere equality to hold at the one point where it cannot."
+     "crux": "The same ramps fail the Cauchy test in the supremum norm of lesson 10. Lesson 74 compares the maximum gap and the area."
     },
     {
      "claim": "Polynomials are dense in C[0,1] and in L²[0,1].",
@@ -1465,12 +1515,15 @@ window.COURSE = {
      "crux": "A nonzero inner product with any w would let you slide along w and get closer."
     },
     {
-     "claim": "Riesz representation: every bounded linear functional on a Hilbert space is ⟨·,u⟩ for a unique u.",
+     "claim": "Riesz representation gives a unique vector u with F(x) = ⟨x,u⟩ for every bounded linear functional F on a real Hilbert space.",
      "steps": [
-      "Stated, with integration on L²[0,1] as the example u = 1."
+      "If F vanishes, take u = 0. Otherwise choose z with F(z) = 1. The kernel M of F is closed because F is continuous.",
+      "Set v = z − P_M z. Then v is orthogonal to M and F(v) = 1.",
+      "For every x, the vector x − F(x)v lies in M. Taking its inner product with v gives ⟨x,v⟩ = F(x)‖v‖², so u = v/‖v‖² works.",
+      "If two vectors represent F, their difference is orthogonal to itself. Its norm is zero."
      ],
-     "status": "quoted",
-     "crux": "Project onto the kernel and use a vector orthogonal to it. This is not given in the notes."
+     "status": "proved",
+     "crux": "Projection leaves a vector perpendicular to the kernel without changing its value under F. Lesson 31 uses this representation to obtain a density."
     }
    ],
    "visual": {
@@ -2538,8 +2591,8 @@ window.COURSE = {
     },
     {
      "id": "15",
-     "hard": false,
-     "why": "projection route to Radon-Nikodym"
+     "hard": true,
+     "why": "Riesz representation gives the first density in the Radon–Nikodym proof."
     }
    ],
    "proofs": [
@@ -2555,14 +2608,16 @@ window.COURSE = {
      "crux": "Both sides agree on indicators by definition, and both are integrals, so agreement spreads."
     },
     {
-     "claim": "Radon-Nikodym: for finite nu and sigma-finite mu, nu << mu exactly when nu has a density with respect to mu.",
+     "claim": "A finite measure ν has a density with respect to a σ-finite measure μ exactly when ν ≪ μ.",
      "steps": [
-      "If nu(E) is the integral of f over E, then mu(E) = 0 gives nu(E) = 0.",
-      "The converse, existence of f, is stated without proof.",
-      "Uniqueness mu-almost everywhere is also stated."
+      "Start with finite μ and ν ≪ μ. Set λ = μ + ν. Cauchy–Schwarz bounds the functional g ↦ ∫g dν on L²(λ) by √ν(Ω) times the norm.",
+      "Use Riesz representation from lesson 15 and test on indicators. The two densities with respect to λ are h for ν and 1 − h for μ. Both are nonnegative almost everywhere.",
+      "The set where h = 1 is μ-null. Absolute continuity makes it ν-null too. Define f = h/(1 − h) for 0 ≤ h < 1 and zero elsewhere.",
+      "Integrating f against μ now gives ν on every measurable set. For σ-finite μ, apply the argument on disjoint pieces of finite measure and join their densities.",
+      "Conversely, a density gives zero mass to every μ-null set. Two densities agree almost everywhere by integrating their difference where one exceeds the other, in each direction."
      ],
-     "status": "quoted",
-     "crux": "Existence of the density. The notes contain no argument for it."
+     "status": "proved",
+     "crux": "Adding the measures makes the functional bounded. Absolute continuity permits division by 1 − h almost everywhere."
     },
     {
      "claim": "A law with an atom has no Lebesgue density.",
@@ -2580,7 +2635,7 @@ window.COURSE = {
     "controls": "Choose the map (sqrt u, u^2, max(u,0) on [-1,1]); number of blocks; drag an interval E on the value axis; toggle between integrating g over outcomes and over values.",
     "moves": "Blocks stretch or squeeze as they land; the preimage of E lights up; the two integrals fill as stacks of layers and stay equal. With max(u,0), half the mass piles on one point and its bar grows without bound as blocks refine.",
     "shows": "The indicator case is just the same blocks counted twice, once at each end. The runaway bar shows a set of length zero carrying mass, which is the obstruction to a density.",
-    "limits": "A finite histogram suggests a density but does not prove it exists. Radon-Nikodym existence, almost-everywhere uniqueness and F' = f almost everywhere stay quoted results."
+    "limits": "A histogram cannot prove the existence or uniqueness of a density. Lesson 31 proves both using Riesz representation. The almost-everywhere derivative of a distribution with a density is quoted."
    },
    "given": "",
    "web": "04-probability-and-distributions.html"
@@ -2758,7 +2813,12 @@ window.COURSE = {
     {
      "id": "31",
      "hard": false,
-     "why": "Radon-Nikodym gives existence for integrable Y"
+     "why": "Densities give the weights for the conditional law. Radon–Nikodym also gives another proof that conditional expectations exist."
+    },
+    {
+     "id": "08",
+     "hard": false,
+     "why": "Length in x times counting measure in y gives the reference measure for the denoising example."
     }
    ],
    "proofs": [
@@ -2773,7 +2833,17 @@ window.COURSE = {
      "crux": "The bad set is itself in G, so the defining identity can be tested on it."
     },
     {
-     "claim": "For G-measurable square-integrable W, E(Y-W)^2 = E(Y-Z)^2 + E(Z-W)^2 with Z = E[Y | G].",
+     "claim": "Gaussian noise gives a conditional law even though each exact observation has probability zero.",
+     "steps": [
+      "For equally likely values y = ±1 and X = Y + σN with independent standard normal N, the joint density at (x,y) is half the noise density at x − y.",
+      "Sum over both y to find the positive marginal density p_X(x). Divide each joint density by it. The resulting weights add to one at every x.",
+      "Multiply a weight by p_X(x) and integrate over any measurable set of observations. This recovers the joint probability for that set and the chosen y."
+     ],
+     "status": "proved",
+     "crux": "Check totals over sets of observations. The quotient of two event probabilities at one point would give 0/0."
+    },
+    {
+     "claim": "For Y in L² and a square-integrable prediction W based on G, E(Y − W)² = E(Y − Z)² + E(Z − W)² with Z = E[Y | G].",
      "steps": [
       "Conditional Jensen puts Z in L2.",
       "Extend E[1_A(Y-Z)] = 0 from indicators to all U in L2(G) by density and Cauchy-Schwarz.",
@@ -2801,7 +2871,7 @@ window.COURSE = {
     "shows": "In each block Z-W is constant while Y-Z sums to zero, so the cross term cancels block by block. Merging blocks averages the averages, which is the tower rule.",
     "limits": "With finitely many blocks existence is just an average. The figure cannot show existence for a general sigma-algebra, the density step, or conditioning on an event of probability zero."
    },
-   "given": "Granted: existence of conditional expectation in general, and conditional Jensen. Neither is proved in the notes.",
+   "given": "The proof lab proves existence for every integrable Y by projection and truncation. The lesson quotes conditional Jensen.",
    "web": "05-conditional-expectation-and-martingales.html"
   },
   "35": {
@@ -5809,7 +5879,7 @@ window.COURSE = {
     {
      "id": "10",
      "hard": true,
-     "why": "What a norm is."
+     "why": "Lesson 10 proves completeness of continuous functions in the supremum norm."
     },
     {
      "id": "12",
@@ -5825,9 +5895,35 @@ window.COURSE = {
      "id": "35",
      "hard": false,
      "why": "Jensen’s inequality orders the norms."
+    },
+    {
+     "id": "14",
+     "hard": true,
+     "why": "The same continuous ramps converge in L² to a jump."
+    },
+    {
+     "id": "15",
+     "hard": false,
+     "why": "Projection explains why the best constant in L² is unique."
+    },
+    {
+     "id": "34",
+     "hard": true,
+     "why": "The conditional mean minimizes squared error when there is an input."
     }
    ],
    "proofs": [
+    {
+     "claim": "The continuous functions on [0,1] are incomplete in the L¹ norm.",
+     "steps": [
+      "Take the ramps f_n from lesson 14 and the step g at 1/2. Their gap has area 1/(2n).",
+      "For any m and n, the triangle inequality gives ‖f_n − f_m‖₁ ≤ 1/(2n) + 1/(2m). This proves the sequence is Cauchy.",
+      "The limit g in L¹ has no continuous representative. Its left and right limits at 1/2 disagree.",
+      "The gap between f_n and f_{2n} has area 1/(4n) and maximum height 1/2. The maximum alone rules out the Cauchy property in the supremum norm."
+     ],
+     "status": "proved",
+     "crux": "A single pair in every tail can disprove the Cauchy property. To prove it you need a bound for every pair in the tail."
+    },
     {
      "claim": "The mean minimizes squared error and a median minimizes absolute error.",
      "steps": [
@@ -5841,7 +5937,7 @@ window.COURSE = {
     }
    ],
    "visual": null,
-   "given": "Lecture 10 is a first draft. source/L10/review1.md lists corrections that are not applied yet.",
+   "given": "The lesson quotes completeness of Lᵖ for 1 ≤ p ≤ ∞. Lesson 14 proves the case p = 2.",
    "web": "10-lp-and-hilbert-spaces-for-ai.html"
   },
   "75": {
@@ -5877,10 +5973,20 @@ window.COURSE = {
      ],
      "status": "proved",
      "crux": "Scaling both norms to 1 before integrating."
+    },
+    {
+     "claim": "A bounded linear operator carries norm-convergent sequences to norm-convergent sequences.",
+     "steps": [
+      "Write Tx − Tz as T(x − z). Its norm is at most the operator norm times ‖x − z‖.",
+      "Integration has norm 1 on L¹[0,1]. The constant function 1 attains that bound.",
+      "For the continuous triangles f_n(x) = max(1 − nx, 0), the L¹ norm tends to zero while f_n(0) stays 1. Thus point evaluation is unbounded on continuous functions in this norm."
+     ],
+     "status": "proved",
+     "crux": "The input norm determines which measurements are continuous."
     }
    ],
    "visual": null,
-   "given": "Lecture 10 is a first draft. source/L10/review1.md lists corrections that are not applied yet.",
+   "given": "The lesson quotes the description of bounded linear functionals on Lᵖ by integration against L^q functions for 1 ≤ p < ∞ on σ-finite spaces.",
    "web": "10-lp-and-hilbert-spaces-for-ai.html"
   },
   "76": {
@@ -5917,14 +6023,14 @@ window.COURSE = {
       "Project f onto the span of the kernels at the data points and call the remainder r.",
       "r(xᵢ) = ⟨r, kernel at xᵢ⟩ = 0, so r changes no fitted value.",
       "r adds λ‖r‖² to the penalty, so r = 0.",
-      "Solve the convex problem that is left in n unknowns."
+      "For λ > 0 the matrix K + λI is invertible. Setting c = (K + λI)⁻¹y makes the gradient of the remaining convex objective zero."
      ],
      "status": "proved",
      "crux": "Evaluation is an inner product, so the orthogonal remainder is invisible to the data."
     }
    ],
    "visual": null,
-   "given": "Lecture 10 is a first draft. source/L10/review1.md lists corrections that are not applied yet.",
+   "given": "The general correspondence between positive semidefinite kernels and reproducing kernel Hilbert spaces is quoted.",
    "web": "10-lp-and-hilbert-spaces-for-ai.html"
   },
   "77": {
@@ -5964,11 +6070,11 @@ window.COURSE = {
       "Each ‖Puᵢ‖² is at most 1 and their sum is at most d, so the bound is smallest when all the weight is on the first d."
      ],
      "status": "proved",
-     "crux": "The weights ‖Puᵢ‖² add up to at most d. The draft states this without a reason; it follows from Bessel’s inequality."
+     "crux": "Expand each projection in an orthonormal basis of M. Bessel’s inequality limits the total weight per basis vector to one, so the total projection weight is at most d."
     }
    ],
    "visual": null,
-   "given": "Lecture 10 is a first draft. source/L10/review1.md lists corrections that are not applied yet.",
+   "given": "The lesson proves the finite case. The extension to square-integrable density ratios on general spaces is quoted.",
    "web": "10-lp-and-hilbert-spaces-for-ai.html"
   },
   "78": {
@@ -6001,6 +6107,11 @@ window.COURSE = {
      "id": "77",
      "hard": false,
      "why": "The same freedom to change coordinates appears there."
+    },
+    {
+     "id": "75",
+     "hard": false,
+     "why": "The weak convergence example tests every fixed bounded linear functional."
     }
    ],
    "proofs": [
@@ -6008,19 +6119,31 @@ window.COURSE = {
      "claim": "Replacing h by Ah and W by WA⁻¹ leaves every output unchanged but can change angles.",
      "steps": [
       "WA⁻¹Ah = Wh, so the outputs agree.",
-      "⟨Ah, Ah′⟩ = hᵀ(AᵀA)h′, which is a different inner product.",
+      "⟨Ah, Ah′⟩ = hᵀ(AᵀA)h′, which can differ from the original inner product.",
       "All lengths survive only if A is orthogonal. All cosines survive only if A is a nonzero multiple of an orthogonal matrix."
      ],
      "status": "proved",
-     "crux": "The outputs determine Wh and nothing about AᵀA. The draft says cosines change unless A is orthogonal, which fails for A = 2I."
+     "crux": "Scaling every vector by 2 changes lengths and preserves all cosines. A scaling that stretches one axis more than another can change angles too."
+    },
+    {
+     "claim": "An orthonormal sequence converges weakly to zero but has constant norm 1.",
+     "steps": [
+      "By Riesz representation, every bounded linear functional on a real Hilbert space pairs vectors with a fixed u.",
+      "Bessel’s inequality bounds the sum of the squared pairings with u by ‖u‖².",
+      "Each pairing must approach zero, whereas ‖e_n‖ = 1 for every n."
+     ],
+     "status": "proved",
+     "crux": "The probe u stays fixed. Using the moving vector e_n as a probe would return 1 every time."
     }
    ],
    "visual": null,
-   "given": "Lecture 10 is a first draft. source/L10/review1.md lists corrections that are not applied yet.",
+   "given": "The concentration bound for the cosine between independent uniform directions is quoted.",
    "web": "10-lp-and-hilbert-spaces-for-ai.html"
   }
  }
 };
+
+window.COURSE.foundations = ["01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","26","27","28","29","30","31","32","33","34","35","74","75","76","77","78"];
 </script>
 <script>
 {
@@ -6669,7 +6792,7 @@ Promise.all(['600 14px "Source Sans 3 Variable"', '13px "Source Sans 3 Variable"
 <script>
 /* The map, the lesson card and the tables. Lesson content is in window.COURSE, above. */
 {
-  const { steps, route, lessons } = window.COURSE, $ = i => document.getElementById(i), local = true;
+  const { steps, route, lessons, foundations } = window.COURSE, $ = i => document.getElementById(i), local = true;
   const LAB = { '07': [['lab-monotone', 'Monotone convergence, step by step'], ['lab-domination', 'Dominated convergence, step by step']], 15: [['lab-projection']], 17: [['lab-fourier']], 34: [['lab-conditional', 'The best forecast, step by step'], ['lab-existence', 'Why it exists, step by step']], 36: [['lab-stopping']], 54: [['lab-variation']], 67: [['lab-variation']], 55: [['lab-reflection']], 68: [['lab-lemma']], 69: [['lab-ito']], 70: [['lab-ito']] };
   const PRE = [
     ['Writing proofs', 'Sets, “for every ε”, induction, images and preimages', 'Before lesson 01', 'Hammack, Book of Proof, ch. 1–2, 4–8, 10, 12–13', 'https://richardhammack.github.io/BookOfProof/'],
@@ -6717,7 +6840,35 @@ Promise.all(['600 14px "Source Sans 3 Variable"', '13px "Source Sans 3 Variable"
   // Same key and format as the lecture pages, { '07': 1 }, so a tick made in either place shows in both.
   const ticks = () => { try { const m = JSON.parse(localStorage.getItem('math199-done')); return m && !Array.isArray(m) ? m : {}; } catch { return {}; } };
   const tick = (id, on) => { const m = ticks(); if (on) m[id] = 1; else delete m[id]; try { localStorage.setItem('math199-done', JSON.stringify(m)); } catch { } };
-  let done = new Set(Object.keys(ticks())), sel = '69', short = false;
+  const paths = { all: steps.flatMap(step => step.lessons), short: route, foundations };
+  const narrow = matchMedia('(max-width: 900px)');
+  const intros = {
+    all: $('order-intro').textContent,
+    short: 'Follow the prerequisites for Itô calculus and diffusion models. Select a lesson to see the proofs it uses.',
+    foundations: 'Start with measures and projections, then study probability and conditional expectation. After lesson 35, go straight to losses, kernels and embeddings in Lecture 10.'
+  };
+  const sections = {
+    '10': ['banach', 'Completeness in the supremum norm'],
+    '31': ['weights', 'Changing the sampling law'],
+    '34': ['conditional-law', 'Conditioning on a point'],
+    '74': ['ramps', 'Compare the two ramps']
+  };
+  const readDone = () => new Set(Object.entries(ticks()).filter(([, on]) => on).map(([id]) => id));
+  let done = readDone(), sel, active;
+  const lessonUrl = (id, anchor = 'L' + id) =>
+    lessons[id].web + (active === 'foundations' ? '?path=foundations' : '') + '#' + anchor;
+  const firstUnfinished = () => paths[active].find(id => !done.has(id));
+  const updateProgress = () => {
+    const ids = paths[active], next = firstUnfinished();
+    $('studied').textContent = ids.filter(id => done.has(id)).length + ' of ' + ids.length + ' studied';
+    $('resume').hidden = !next;
+    if (next) {
+      $('resume').textContent = 'Open lesson ' + next;
+      $('resume').href = lessonUrl(next);
+    }
+  };
+  $('foundations').textContent += ' · ' + foundations.length;
+  document.querySelectorAll('#order [data-lesson]').forEach(a => a.href = lessons[a.dataset.lesson].web + '?path=foundations' + a.hash);
   const direct = id => lessons[id].needs.filter(n => n.hard).map(n => n.id);
   const above = id => { const S = new Set(), go = x => direct(x).forEach(p => { if (!S.has(p)) { S.add(p); go(p); } }); go(id); return S; };
   const users = id => Object.keys(lessons).filter(k => direct(k).includes(id)).sort();
@@ -6729,9 +6880,12 @@ Promise.all(['600 14px "Source Sans 3 Variable"', '13px "Source Sans 3 Variable"
   const status = { proved: 'Proved in the notes', sketched: 'Sketched in the notes', quoted: 'Quoted in the notes, not proved' };
 
   const rows = () => {
-    $('steps').innerHTML = '<svg id="wires" aria-hidden="true"></svg>' + (short
-      ? steps.map((s, i) => [s, i, route.filter(x => s.lessons.includes(x))]).filter(r => r[2].length)
-      : steps.map((s, i) => [s, i, s.lessons])).map(([s, i, L]) => `<div class="row" data-step="${i}"><b>${esc(s.name.replace('L2 and', 'L² and').replace('Ito', 'Itô'))}<small>${s.optional ? 'Optional' : `Step ${i + 1}`}</small></b><div class="chips">${L.map(chip).join('')}</div></div>`).join('');
+    const ids = new Set(paths[active]);
+    const visible = steps.map(s => ({ ...s, lessons: s.lessons.filter(id => ids.has(id)) })).filter(s => s.lessons.length);
+    $('steps').innerHTML = '<svg id="wires" aria-hidden="true"></svg>' + visible.map((s, i) => {
+      const label = s.optional && active === 'all' ? 'Optional' : 'Step ' + (i + 1);
+      return `<div class="row" data-step="${i}"><b>${esc(s.name.replace('L2 and', 'L² and').replace('Ito', 'Itô'))}<small>${label}</small></b><div class="chips">${s.lessons.map(chip).join('')}</div></div>`;
+    }).join('');
   };
   const wires = () => {
     const svg = $('wires'), R = svg.getBoundingClientRect(), box = id => $('steps').querySelector(`.chips [data-id="${id}"]`)?.getBoundingClientRect(), b = box(sel); if (!b) { svg.innerHTML = ''; return; }
@@ -6739,28 +6893,72 @@ Promise.all(['600 14px "Source Sans 3 Variable"', '13px "Source Sans 3 Variable"
     svg.innerHTML = direct(sel).map(id => { const a = box(id); if (!a) return ''; const ax = a.left - R.left + a.width / 2, ay = a.bottom - R.top, same = Math.abs(a.top - b.top) < 4; return `<path d="${same ? `M${ax} ${a.top - R.top}Q${(ax + bx) / 2} ${by - 22} ${bx} ${by}` : `M${ax} ${ay}C${ax} ${(ay + by) / 2} ${bx} ${(ay + by) / 2} ${bx} ${by}`}" fill="none" stroke="var(--teal)" stroke-width="2.5" opacity=".75"/>`; }).join('');
   };
   const paint = () => {
+    updateProgress();
     const A = above(sel), D = new Set(direct(sel)), U = new Set(users(sel));
-    $('steps').querySelectorAll('.chips button').forEach(b => { const i = b.dataset.id; b.className = (i === sel ? 'sel' : D.has(i) ? 'up' : A.has(i) ? 'far' : U.has(i) ? 'down' : 'dim') + (done.has(i) ? ' done' : ''); });
+    $('steps').querySelectorAll('.chips button').forEach(b => { const i = b.dataset.id; b.setAttribute('aria-pressed', i === sel); b.className = (i === sel ? 'sel' : D.has(i) ? 'up' : A.has(i) ? 'far' : U.has(i) ? 'down' : 'dim') + (done.has(i) ? ' done' : ''); });
     const l = lessons[sel], st = steps.find(s => s.lessons.includes(sel)), helpful = l.needs.filter(n => !n.hard), rs = RES.filter(r => r[3].includes(sel)), where = `Lecture ${l.lecture}, page ${l.page}`;
-    $('card').innerHTML = `<p class="tag">Lesson ${sel}</p><h3>${esc(l.title)}</h3><p>${local ? `<a href="pdf/${l.file}#page=${l.page}">${where}</a>` : where} · <a href="${l.web}#L${sel}">Interactive lesson</a>${(LAB[sel] || []).map(([id, t]) => ` · <a href="#${id}">${t || 'Step through the proof'}</a>`).join('')}</p>
+    $('card').innerHTML = `<p class="tag">Lesson ${sel}</p><h3>${esc(l.title)}</h3><p>${local ? `<a href="pdf/${l.file}#page=${l.page}">${where}</a>` : where} · <a href="${lessonUrl(sel)}">Interactive lesson</a>${sections[sel] ? ` · <a href="${lessonUrl(sel, sections[sel][0])}">${sections[sel][1]}</a>` : ''}${(LAB[sel] || []).map(([id, t]) => ` · <a href="#${id}">${t || 'Step through the proof'}</a>`).join('')}</p>
       <button type="button" id="tick" aria-pressed="${done.has(sel)}">${done.has(sel) ? 'Studied' : 'Mark as studied'}</button>
-      <h4>Needs</h4>${D.size ? `<ul>${l.needs.filter(n => n.hard).map(n => `<li>${link(n.id)}. ${esc(n.why)}</li>`).join('')}</ul>` : '<p>No earlier lesson.</p>'}
-      ${helpful.length ? `<details><summary>Helpful but not essential (${helpful.length})</summary><ul>${helpful.map(n => `<li>${link(n.id)}. ${esc(n.why)}</li>`).join('')}</ul></details>` : ''}
+      <h4>Needs</h4>${D.size ? `<ul>${l.needs.filter(n => n.hard).map(n => `<li>${link(n.id)}<span class="reason">${esc(n.why)}</span></li>`).join('')}</ul>` : '<p>No earlier lesson.</p>'}
+      ${helpful.length ? `<details><summary>Helpful but not essential (${helpful.length})</summary><ul>${helpful.map(n => `<li>${link(n.id)}<span class="reason">${esc(n.why)}</span></li>`).join('')}</ul></details>` : ''}
       ${U.size ? `<details><summary>Used by ${U.size} later ${U.size === 1 ? 'lesson' : 'lessons'}</summary><ul>${[...U].map(u => `<li>${link(u)}</li>`).join('')}</ul></details>` : ''}
       <h4>Key proofs</h4>${l.given ? `<p><strong>${esc(l.given)}</strong></p>` : ''}${l.proofs.map(p => `<details><summary>${esc(p.claim)}</summary><p class="key ui">${status[p.status]}</p><ol>${p.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p><strong>Hard step.</strong> ${esc(p.crux)}</p></details>`).join('')}
       ${l.visual ? `<h4>Idea for a proof visual</h4><p>${esc(l.visual.idea)}</p><details><summary>Controls, and what it would show</summary><p><strong>Controls.</strong> ${esc(l.visual.controls)}</p><p><strong>What moves.</strong> ${esc(l.visual.moves)}</p><p><strong>What it shows.</strong> ${esc(l.visual.shows)}</p><p><strong>What it cannot show.</strong> ${esc(l.visual.limits)}</p></details>` : ''}
       ${rs.length ? `<h4>Ready-made</h4><ul>${rs.map(r => `<li><a href="${r[1]}">${r[0]}</a>. ${r[2]}.</li>`).join('')}</ul>` : ''}
       <h4>Why this step comes here</h4><p>${esc(st.why)}</p><p class="key ui">From outside the course: ${esc(st.outside.join('; '))}.</p>`;
     // On a narrow screen the card opens under the row that holds the lesson.
-    const narrow = matchMedia('(max-width: 900px)').matches, card = $('card'), row = $('steps').querySelector(`.row [data-id="${sel}"]`)?.closest('.row');
-    if (narrow && row) row.after(card); else document.querySelector('.map2').append(card);
+    const card = $('card'), row = $('steps').querySelector(`.row [data-id="${sel}"]`)?.closest('.row');
+    if (narrow.matches && row) row.after(card); else document.querySelector('.map2').append(card);
     card.scrollTop = 0; wires();
   };
-  const choose = (id, move) => { sel = id; if (short && !route.includes(id)) mode(false); paint(); if (move) $('steps').querySelector(`.chips [data-id="${id}"]`)?.scrollIntoView({ block: 'center' }); };
-  const mode = v => { short = v; $('all').setAttribute('aria-pressed', !v); $('short').setAttribute('aria-pressed', v); document.querySelector('.map2').append($('card')); rows(); };
-  $('all').onclick = () => { mode(false); paint(); }; $('short').onclick = () => { mode(true); if (!route.includes(sel)) sel = '69'; paint(); };
+  const pathFromAddress = () => {
+    const value = new URL(location.href).searchParams.get('path');
+    return value === 'foundations' ? 'foundations' : value === 'ito' ? 'short' : 'all';
+  };
+  const mode = (name, writeAddress = true) => {
+    active = name;
+    if (writeAddress) {
+      const url = new URL(location.href);
+      if (name === 'all') url.searchParams.delete('path');
+      else url.searchParams.set('path', name === 'short' ? 'ito' : name);
+      // Some browsers disallow changing the query of a page opened from disk.
+      try { history.replaceState(history.state, '', url); } catch { }
+    }
+    if (!paths[name].includes(sel)) sel = name === 'foundations' ? firstUnfinished() || foundations[0] : '69';
+    for (const k of Object.keys(paths)) $(k).setAttribute('aria-pressed', k === name);
+    $('order-intro').textContent = intros[name];
+    $('overview').hidden = name !== 'foundations';
+    const back = document.querySelector('nav.side .crs');
+    back.href = name === 'foundations' ? 'index.html#foundations' : 'index.html';
+    back.textContent = name === 'foundations' ? 'AI foundations' : 'All lectures';
+    document.querySelectorAll('#order [data-path]').forEach(el => el.hidden = !el.dataset.path.split(' ').includes(name));
+    // A mobile card lives among the rows, so move it out before replacing them.
+    document.querySelector('.map2').append($('card'));
+    rows();
+    paint();
+  };
+  for (const name of Object.keys(paths)) $(name).onclick = () => mode(name);
+  const choose = (id, move) => {
+    sel = id;
+    if (!paths[active].includes(id)) mode('all');
+    else paint();
+    const b = $('steps').querySelector(`.chips [data-id="${id}"]`);
+    if (!b) return;
+    b.focus({ preventScroll: true });
+    // On phones the old card may have disappeared from above the tapped row.
+    const top = b.getBoundingClientRect().top;
+    if (move || (narrow.matches && (top < 70 || $('card').getBoundingClientRect().top > innerHeight - 140))) {
+      b.scrollIntoView({ block: narrow.matches ? 'start' : 'center', behavior: 'instant' });
+    }
+  };
   document.addEventListener('click', e => {
-    const b = e.target.closest('[data-id]'); if (b) { const inMap = b.closest('#steps') && b.closest('.chips'); choose(b.dataset.id, !inMap); if (inMap) $('steps').querySelector(`.chips [data-id="${sel}"]`)?.focus({ preventScroll: true }); }
+    const b = e.target.closest('[data-id]');
+    if (b) {
+      if ($('order').hidden) {
+        location.hash = 'order';
+        addEventListener('hashchange', () => choose(b.dataset.id, true), { once: true });
+      } else choose(b.dataset.id, !b.closest('#steps .chips'));
+    }
     if (e.target.id === 'tick') { const on = !done.has(sel); done[on ? 'add' : 'delete'](sel); tick(sel, on); paint(); $('tick').focus(); }
   });
 
@@ -6770,8 +6968,19 @@ Promise.all(['600 14px "Source Sans 3 Variable"', '13px "Source Sans 3 Variable"
   $('res').innerHTML = RES.map(([a, u, b, L]) => `<tr><td><a href="${u}">${a}</a></td><td>${b}</td><td>${L.map(i => `<button type="button" class="link" data-id="${i}" aria-label="Lesson ${i}">${i}</button>`).join(', ')}</td></tr>`).join('');
   $('next').innerHTML = ['05', '14', '35', '52', '57', '65', '72', '73'].map(id => chip(id)).join('');
   if (!local) document.querySelectorAll('[data-local]').forEach(a => a.replaceWith(a.textContent));
-  rows(); paint();
-  const ro = new ResizeObserver(() => { const n = matchMedia('(max-width: 900px)').matches; if (n !== ro.n) { ro.n = n; paint(); } else wires(); }); ro.n = matchMedia('(max-width: 900px)').matches; ro.observe($('steps')); document.fonts?.ready.then(wires);
+  mode(pathFromAddress(), false);
+  const syncProgress = () => {
+    const current = readDone();
+    if (current.size === done.size && [...current].every(id => done.has(id))) return;
+    done = current;
+    paint();
+  };
+  addEventListener('pageshow', e => { if (e.persisted) syncProgress(); });
+  addEventListener('storage', e => { if (e.key === 'math199-done' || e.key === null) syncProgress(); });
+  addEventListener('popstate', () => { const name = pathFromAddress(); if (name !== active) mode(name, false); });
+  narrow.addEventListener('change', paint);
+  new ResizeObserver(wires).observe($('steps'));
+  document.fonts?.ready.then(wires);
 }
 </script>
 </body></html>
