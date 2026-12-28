@@ -161,10 +161,9 @@
     if (css) a.className = css;
     return a;
   }
-  function topicGuide() {
-    const guide=document.createElement('details');
+  function topicGuide(standalone=false) {
+    const guide=document.createElement(standalone?'section':'details');
     guide.className='topic-guide';
-    if(kind==='home')guide.id='topics';
     const mit='https://math.mit.edu/~kehle/files/Introduction_to_functional_analysis_18_102.pdf#page=';
     const lesson=id=>{
       const l=allById.get(id);
@@ -172,7 +171,7 @@
     };
     const pages=(page,end)=>'<a href="'+mit+page+'">MIT 18.102, pp. '+page+'–'+end+'</a>';
     guide.innerHTML=`
-      <summary>Which math should I learn first?</summary>
+      ${standalone?'':'<summary>Which math should I learn first?</summary>'}
       <div>
         <h3>Start with sets, limits and averages</h3>
         <p><strong>Topology.</strong> A topology specifies which sets are open. It includes the empty set and the whole space and is closed under arbitrary unions and finite intersections. On the real line, an open set contains a small interval around each of its points. For now, learn distances, open balls, continuity, compactness and Cauchy sequences. Save abstract topology for later.</p>
@@ -280,7 +279,7 @@
     const suffix=trackSearch(path());
     const link=name=>bar.querySelector('[data-page='+name+']');
     link('home').href=(kind==='home'?'':'../')+'index.html#subjects';
-    link('home').textContent='Subjects';
+    link('home').textContent=document.body.classList.contains('terminal-page')?'~/notes':'Subjects';
     link('catalog').href=site+'index.html'+(kind==='information'?'#outline':outlineHash());
     link('sources').href=site+'sources.html'+suffix;
     link('readings').href=site+'readings.html'+suffix;
@@ -305,7 +304,7 @@
     if(kind==='information')page='home';
     if(kind==='home' || kind==='catalog'){
       if(['#study-guide','#area-demo','#proof-lab','#stochastic-calculus'].includes(location.hash)) page='guide';
-      else if(['#models','#starred'].includes(location.hash))page=location.hash.slice(1);
+      else if(location.hash==='#models')page='models';
       else if(kind==='catalog' && library?.isOutline())page='catalog';
       else if(path()==='foundations' || paths[path()])page='paths';
       else if(/^#(?:all|lectures|(?:folder|lecture)-\d+)$/.test(location.hash))page='chapters';
@@ -827,7 +826,7 @@
   if(kind==='reader' && chapter)initReader();
   if(kind==='lab')initProofToolbar();
   const library = (kind==='home'||kind==='catalog') && window.createCourseLibrary ?
-    window.createCourseLibrary({chapters,lessons,allById,lessonArt,lessonUrl,makeLink,fold,site,kind,path,read,write,eligible,rootHash,folderHash,paths,pathPicker,subjects}) : null;
+    window.createCourseLibrary({chapters,lessons,allById,lessonUrl,makeLink,fold,site,kind,path,eligible,rootHash,folderHash,paths,pathPicker,topicGuide,subjects}) : null;
   // Persist layout relative to a specific paragraph, so reopening a disclosure
   // or changing viewport size does not move the reader to a different lesson.
   const details = kind==='reader' ? $$('main details') : [];
@@ -868,7 +867,7 @@
     if (restoring || document.visibilityState==='prerender') return;
     const state=capture();
     try { history.replaceState({...history.state,math199:state},''); } catch { /* May be disabled for file URLs. */ }
-    if (state.library && (!location.hash || /^#(all|starred|models|foundations|subject|path-|folder-|foundations-|lecture-)/.test(location.hash))) {
+    if (state.library && (!location.hash || /^#(all|models|foundations|subject|path-|folder-|foundations-|lecture-)/.test(location.hash))) {
       write(session,library.key(),state);
     } else if (state.folder) write(session,folderKey(),state);
     if (state.id) {
@@ -904,14 +903,10 @@
     if (state?.hash!==location.hash) state=null;
     const browsing=library && !library.isOutline();
     let destination=browsing && /^#(lecture-\d+|lectures)$/.test(location.hash) ? null : fragment();
-    if (!state && browsing && location.hash && location.hash!=='#topics' && !destination) {
+    if (!state && browsing && location.hash && !destination) {
       state=read(session,library.key());
     }
     if (library) library.restore(state?.library);
-    if(kind==='home' && location.hash==='#topics'){
-      destination=byId('topics');
-      if(!state)destination.open=true;
-    }
     if (!state && catalog && !browsing && !destination) {
       const previous=read(session,folderKey());
       if (isArrival) state=previous;

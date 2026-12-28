@@ -6,7 +6,7 @@ Notes on analysis, probability, information theory and the mathematics of AI by 
 
 ## Where to start
 
-[Subjects](https://junjiearaoxiong.github.io/measure-theory/#subjects) opens nine folders. Choose a folder from the tree on the left or from the icons on the right. On a phone, tap the panel button to open the tree. Each subject starts with a question and a list of lessons.
+[Subjects](https://junjiearaoxiong.github.io/measure-theory/#subjects) opens the directory. Expand `subjects/` or `research-paths/` and select a name to open its reading list. Press `/` to search the notes, use the arrow keys to move between results and press Enter to open a lesson.
 
 1. Study [real analysis](https://junjiearaoxiong.github.io/measure-theory/#subject-real) and [linear algebra](https://junjiearaoxiong.github.io/measure-theory/#subject-linear) together. The first gives us limits and the second gives us vectors.
 2. Use [measure theory](https://junjiearaoxiong.github.io/measure-theory/#subject-measure) to build an integral. [Probability](https://junjiearaoxiong.github.io/measure-theory/#subject-probability) turns it into an expectation. [Information theory](https://junjiearaoxiong.github.io/measure-theory/#subject-information) uses that expectation to measure uncertainty and prediction loss.
@@ -29,15 +29,15 @@ Choose a question to see the relevant lessons in order, a practice problem and a
 
 ## Finding your place
 
-The sidebar lists [Subjects](https://junjiearaoxiong.github.io/measure-theory/#subjects), [Research paths](https://junjiearaoxiong.github.io/measure-theory/#foundations) and [Starred](https://junjiearaoxiong.github.io/measure-theory/#starred). Research paths shows the six questions above, followed by five folders with 31 starting lessons.
+[Research paths](https://junjiearaoxiong.github.io/measure-theory/#foundations) opens the six questions above. Expand `foundations/` for the five chapters they draw on.
 
 Choose **More → [All chapters](https://junjiearaoxiong.github.io/measure-theory/#all)** to browse the original chapter order, including optional stochastic calculus. [Lessons](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html#outline) lets you search by number, title or topic.
 
-**Contents** opens and closes the sidebar. On desktop, the browser remembers the setting. On a phone, tap the panel icon and choose a lesson. **More** holds your starred items, recent lessons, the study order and references.
+**Contents** opens and closes the sidebar. On desktop, the browser remembers the setting. On a phone, tap the panel icon and choose a lesson. **More** holds your recent lessons, the study order and references.
 
 [Proof lab](https://junjiearaoxiong.github.io/measure-theory/lectures/proof-lab.html) starts with five proofs about integration, projection and prediction. Select a proof to work through a numerical example or jump to the interactive steps. [All proofs](https://junjiearaoxiong.github.io/measure-theory/lectures/proof-lab.html?path=all#start) opens all eleven.
 
-When local storage is available, this browser remembers your starred items and recent lessons. Clearing site data removes them.
+When local storage is available, this browser remembers your recent lessons and reading position. Clearing site data removes them.
 
 ## All chapters
 
