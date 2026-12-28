@@ -18,15 +18,30 @@
 
 body {font:18px/1.52 var(--serif)}
 main,footer {margin:auto;overflow-wrap:break-word}
-header {padding-bottom:23px}
+header {padding-bottom:14px}
+#watch-guide {scroll-margin-top:12px}
+#watch-guide h2 {margin:24px 0 8px}
+#watch-guide p {margin-top:8px;max-width:82ch}
+.watch-list {width:100%;border-collapse:collapse;text-align:left;font:450 17px/1.4 var(--sans)}
+.watch-list th,.watch-list td {padding:13px 14px;border-bottom:1px solid var(--line)}
+.watch-list th {font-weight:600}
+.watch-list thead {color:var(--slate);font-size:15px;background:var(--paper)}
+.watch-list th a {display:flex;gap:12px;align-items:baseline;text-decoration:none}
+.watch-list th a:hover {text-decoration:underline}
+.watch-list b {font-variant-numeric:tabular-nums;color:var(--rust);font-weight:600}
+.watch-list .first {background:var(--tint)}
+.watch-list td:last-child {white-space:nowrap}
+.watch-list td a {display:inline-block;padding:3px 0;font-weight:600}
+.watch-list td a+a {margin-left:17px}
+header .attribution {color:var(--slate);font:440 16px/1.48 var(--sans);max-width:98ch}
 header p {max-width:72ch;margin:14px 0}
 h1,h2,h3 {margin:0;text-wrap:balance}
-.return,.jump,.kicker,.links,summary,h3,footer,.experiment {font:600 16px/1.4 var(--sans)}
+.return,.kicker,.links,summary,h3,footer,.experiment {font:600 16px/1.4 var(--sans)}
 .return {display:inline-block;margin-bottom:18px;text-decoration:none}
-.jump,footer {display:flex;flex-wrap:wrap;gap:4px 25px}
-.jump a,.links a {display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;padding:9px 0}
+footer {display:flex;flex-wrap:wrap;gap:4px 25px}
+.links a {display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;padding:9px 0}
 .jump a:hover,.links a:hover,.return:hover {text-decoration:underline}
-.jump b,.kicker {color:var(--rust);font-weight:600;font-variant-numeric:tabular-nums}
+.kicker {color:var(--rust);font-weight:600;font-variant-numeric:tabular-nums}
 section {display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr);border-top:1px solid var(--line);padding:34px 0 42px}
 section>div {min-width:0}
 .kicker {margin:0 0 8px}
@@ -58,13 +73,20 @@ footer {border-top:1px solid var(--line);padding-block:24px 42px;justify-content
 @media(max-width:790px) {
   section {display:block;padding:22px 0 28px}
   .links {margin:4px 0 12px}
-  .jump {display:grid;grid-template-columns:auto auto;gap:0 12px}
-  .jump a {gap:6px}
+  .watch-list,.watch-list tbody,.watch-list tr,.watch-list td,.watch-list th {display:block}
+  .watch-list thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .watch-list tr {border-top:1px solid var(--line);padding:13px 12px 6px}
+  .watch-list td,.watch-list th {border:0;padding:0}
+  .watch-list th {font-size:18px;margin-bottom:4px}
+  .watch-list td:nth-child(3) {display:inline-block;font-weight:600;color:var(--rust);font-size:15px;margin-right:16px}
+  .watch-list td:last-child {display:inline-block}
+  .watch-list td a {padding:9px 0}
+  .watch-list td a+a {margin-left:16px}
   body {font-size:17px}
   .experiment {padding:14px 10px;font-size:15px}
 }
 @media print {
-  .jump,.course-bar,footer,input,.return {display:none}
+  .course-bar,footer,input,.return {display:none}
   .experiment,.check {break-inside:avoid}
   section {display:block;padding:12px 0}
 }
@@ -96,16 +118,47 @@ footer {border-top:1px solid var(--line);padding-block:24px 42px;justify-content
 <header>
   <a class="return" href="../index.html#subject-high-dimensional-probability">← High-dimensional probability folder</a>
   <h1>High-dimensional probability</h1>
-  <p>Train a model to compress each observation into a single number. If you trained it again on fresh data, would it find the same direction?</p>
-  <p><strong>Start with <a href="https://youtu.be/CSVCDt5NJ34">Lecture 22</a>.</strong> Watch it in full, then try the <a href="#H22">four-point autoencoder example</a>. For a shorter route, read the first two pages of <a href="#H23">23</a> and watch <a href="#H24">24</a> to see when you can trust the learned direction. For the geometry behind embeddings, take all five in order.</p>
-  <nav class="jump" aria-label="Selected lectures">
-    <a href="#H15"><b>15</b> Random projections</a>
-    <a href="#H22"><b>22</b> PCA</a>
-    <a href="#H23"><b>23</b> Estimation</a>
-    <a href="#H24"><b>24</b> Stability</a>
-    <a href="#H33"><b>33</b> Effective rank</a>
-  </nav>
-  <p>Selected from <a href="https://webapps.math.uci.edu/~rvershyn/teaching/hdp/hdp.html">Roman Vershynin’s 41 lectures</a>, taught remotely for Kyiv National University in 2022 and 2023 and hosted by UC Irvine. The numbers and handwritten notes are his. The worked examples below connect the lectures to <a href="10-lp-and-hilbert-spaces-for-ai.html#L78">lesson 78 on latent space</a>.</p>
+  <p>If a neural network finds a pattern in high-dimensional data, how can we tell whether that pattern will hold up on a fresh sample?</p>
+  <div id="watch-guide">
+    <h2 id="watch-title">Which lectures should I watch?</h2>
+    <p><strong>Start with <a href="#H22">Lecture 22</a></strong> and work through one gradient step by hand. If time is short, read the opening of <a href="#H23">23</a> and go straight to <a href="#H24">24</a>. For the full sequence, follow the table from top to bottom.</p>
+    <table class="watch-list" aria-labelledby="watch-title">
+      <thead><tr><th scope="col">Lecture</th><th scope="col">Question to follow</th><th scope="col">Priority</th><th scope="col">Video and notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row"><a href="#H15"><b>15</b> Random projections</a></th>
+          <td>Which distances can a random projection preserve?</td>
+          <td>Watch</td>
+          <td><a href="https://youtu.be/jBrwDY5Wu4I" aria-label="Watch Lecture 15">Video</a><a href="https://webapps.math.uci.edu/~rvershyn/teaching/hdp/Lecture15.pdf#page=1" aria-label="Lecture 15 notes, pp. 1–3">PDF pp. 1–3</a></td>
+        </tr>
+        <tr class="first">
+          <th scope="row"><a href="#H22"><b>22</b> Covariance and PCA</a></th>
+          <td>How does a linear autoencoder learn its weights from data?</td>
+          <td>Start here</td>
+          <td><a href="https://youtu.be/CSVCDt5NJ34" aria-label="Watch Lecture 22">Video</a><a href="https://webapps.math.uci.edu/~rvershyn/teaching/hdp/Lecture22.pdf#page=2" aria-label="Lecture 22 notes, pp. 2–4">PDF pp. 2–4</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#H23"><b>23</b> Estimating covariance</a></th>
+          <td>How well can a sample estimate variance in every direction?</td>
+          <td>Read pp. 1–2</td>
+          <td><a href="https://youtu.be/xa8veMSjPxY" aria-label="Watch Lecture 23">Video</a><a href="https://webapps.math.uci.edu/~rvershyn/teaching/hdp/Lecture23.pdf#page=1" aria-label="Lecture 23 notes, pp. 1–4">PDF pp. 1–4</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#H24"><b>24</b> Stability of PCA</a></th>
+          <td>When can a small change in the data rotate a learned axis?</td>
+          <td>Watch</td>
+          <td><a href="https://youtu.be/SXs5iuJpCWc" aria-label="Watch Lecture 24">Video</a><a href="https://webapps.math.uci.edu/~rvershyn/teaching/hdp/Lecture24.pdf#page=2" aria-label="Lecture 24 notes, pp. 2–3">PDF pp. 2–3</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#H33"><b>33</b> Effective rank</a></th>
+          <td>How many coordinates capture half the variation?</td>
+          <td>Watch</td>
+          <td><a href="https://youtu.be/plAzpolRLd8" aria-label="Watch Lecture 33">Video</a><a href="https://webapps.math.uci.edu/~rvershyn/teaching/hdp/Lecture33.pdf#page=2" aria-label="Lecture 33 notes, pp. 2–4">PDF pp. 2–4</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="attribution">Selected from <a href="https://webapps.math.uci.edu/~rvershyn/teaching/hdp/hdp.html">Roman Vershynin’s 41 lectures</a>, taught remotely for Kyiv National University in 2022 and 2023 and hosted by UC Irvine. The numbers and handwritten notes are his. The worked examples below connect the lectures to <a href="10-lp-and-hilbert-spaces-for-ai.html#L78">lesson 78 on latent space</a>.</p>
 </header>
 
 <section id="H15" aria-labelledby="title15">
@@ -248,6 +301,9 @@ footer {border-top:1px solid var(--line);padding-block:24px 42px;justify-content
       <p>Half the total variance is 5. The first two eigenvalues sum to 7, so this lecture gives <i>r</i>₅₀ = 2. Another convention uses tr(Σ)/‖Σ‖<sub>op</sub> = 10/4 = 2.5.</p>
       <p>For nonzero covariance the ratio is at most 2<i>r</i>₅₀ because the first <i>r</i>₅₀ eigenvalues sum to at least half the trace and each is at most λ₁. Check the bounded-length assumption on <a href="https://webapps.math.uci.edu/~rvershyn/teaching/hdp/Lecture33.pdf#page=4">page 4</a> before using the sample bound.</p>
     </details>
+    <h3>Would the pattern hold up on fresh data?</h3>
+    <p>Try fitting the one-dimensional autoencoder from Lecture 22 on two independent samples. Compare the two unit directions using |<i>w</i>₁ᵀ<i>w</i>₂|. A value near 1 means they found nearly the same line, even if their signs differ. Then measure each model’s reconstruction error on the same held-out examples.</p>
+    <p>If the directions disagree but both errors are small, check the <a href="#H24">eigengap</a>. Two directions can explain almost the same amount of variation. The data may support good compression without picking out a unique axis.</p>
     <h3>Where to go next</h3>
     <p>If the spectral decomposition slowed you down, review <a href="https://youtu.be/FEy1kLr2fxs">Lecture 21 on eigenvectors and SVD</a>. For the step from PCA to learned embeddings, return to <a href="10-lp-and-hilbert-spaces-for-ai.html?path=embeddings#L77">lessons 77–78</a>. For prediction on unseen examples, continue with <a href="https://youtu.be/WgpPzE99P9E">Lecture 34 on generalization</a>.</p>
   </div>

@@ -88,7 +88,7 @@
     {
       slug:'high-dimensional-probability',title:'High-Dimensional Probability',art:'78',
       question:'Which features of a learned representation would survive a new sample?',
-      overview:['Watch guide and worked example','lectures/high-dimensional-probability.html'],
+      overview:['Which lectures should I watch? Start with 22 →','lectures/high-dimensional-probability.html#watch-guide'],
       groups:[
         ['Roman Vershynin · Five lectures for embeddings',[
           hdp(15,'Gaussian thin shells and random projections','concentration Johnson Lindenstrauss JL distance dimension reduction'),
