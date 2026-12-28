@@ -36,6 +36,7 @@
   ];
   const probability = [...basics,[26,31,'Treat an expectation as an integral against a distribution.']];
   const prediction = [...probability,[32,35,'Condition on what the model sees. Use projection to find its best prediction.']];
+  const hdpGuide=site+'high-dimensional-probability.html';
   const paths = {
     prediction:{
       title:'Prediction and denoising',
@@ -63,6 +64,7 @@
     },
     embeddings:{
       title:'Embeddings and representation learning',
+      lectures:['High-dimensional probability · Five lectures by Roman Vershynin',hdpGuide],
       question:'Which properties of an embedding survive a change of coordinates?',
       stages:[...prediction,[74,76,'Connect norms, linear tests and kernel similarity.'],[77,78,'Use low-rank approximations to build embeddings and compare their geometry.']],
       exercise:'Rotate all row embeddings by the same orthogonal matrix Q. Do their pairwise inner products change? Try stretching one axis instead.',
@@ -96,7 +98,7 @@
     const key='subject-'+entry.slug;
     const groups=entry.groups.map(([title,source])=>{
       const rows=Array.isArray(source[0])
-        ? source.map(([id,title,url])=>({id,title,url}))
+        ? source.map(([id,title,url,covers])=>({id,title,url,covers}))
         : lessons.filter(l=>+l.id>=source[0] && +l.id<=source[1]);
       return {title,rows};
     });
@@ -122,6 +124,7 @@
       const name=hash.match(/^#path-([a-z]+)(?:-\d+)?$/)?.[1];
       return routes.has(name)?name:'all';
     }
+    if(kind==='supplement')return document.body.dataset.subject;
     const requested=new URLSearchParams(location.search).get('path');
     if(kind==='reader')return readingPath;
     if(kind==='lab' && requested==='ito')return 'all';
@@ -190,6 +193,7 @@
         <label class="pca-angle">Angle <input type="range" min="0" max="90" value="45" step="1" aria-label="PCA direction in degrees"><output></output></label>
         <p>The variance is 1 + 3 cos² θ, so the first coordinate axis captures the most variance, 4. It is an eigenvector direction for the largest eigenvalue.</p>
         <p>${lesson('16')} · ${lesson('77')} · ${pages(58,67)}</p>
+        <p><a href="${hdpGuide}#H22">How do we learn a projection from data?</a> Follow the same calculation through covariance estimation and the stability of PCA.</p>
         <h3>For convergence proofs, add weak topologies</h3>
         <p>The <strong>weak topology</strong> on X is the coarsest topology making every member of X* continuous. A sequence converges weakly to x if every fixed continuous linear test gives values converging to its value at x. For <strong>weak-star</strong> convergence in X*, test the functionals on each fixed vector of X.</p>
         <p>In ℓ² let eₙ be 1 in coordinate n and zero elsewhere. Every continuous linear test is an inner product with a fixed square-summable vector y. For real sequences, ⟨eₙ, y⟩ = yₙ → 0, since otherwise the sum of squares would diverge. Yet ‖eₙ‖ = 1. This is weak convergence to zero without norm convergence.</p>
@@ -251,6 +255,7 @@
     practice.querySelector(':scope > details > p').textContent=topic.answer;
     const source=makeLink(topic.reading[1],topic.reading[0]+' ↗','path-reading');
     box.append(practice,source);
+    if(topic.lectures)box.append(makeLink(topic.lectures[1],topic.lectures[0]+' →','path-reading'));
   }
   if($('#ai-paths')){
     pathPicker($('#ai-paths'));
@@ -301,7 +306,7 @@
       if(kind==='lab')$('nav.side .crs').href=link('catalog').href;
     }
     let page=kind==='reader'?'catalog':kind;
-    if(kind==='information')page='home';
+    if(kind==='information' || kind==='supplement')page='home';
     if(kind==='home' || kind==='catalog'){
       if(['#study-guide','#area-demo','#proof-lab','#stochastic-calculus'].includes(location.hash)) page='guide';
       else if(location.hash==='#models')page='models';
@@ -374,7 +379,7 @@
       });
       return {row,c,heading,entries};
     });
-    // Include guide pages and the information notes in the searchable index.
+    // Include guide pages and supplements in the searchable index.
     // Their own short labels keep original lesson numbers unambiguous.
     for(const topic of subjects){
       const records=topic.groups.flatMap(g=>g.rows).filter(l=>l.url);
@@ -397,9 +402,10 @@
         }
         li.append(a);
         row.querySelector('ol').append(li);
-        return {a,l,corpus:fold([topic.title,l.id,l.title].join(' '))};
+        return {a,l,corpus:fold([topic.title,l.id,l.title,l.covers].join(' '))};
       });
-      const before=groups.find(g=>+g.c.num===(topic.slug==='information'?5:1));
+      const insertAt={information:5,'high-dimensional-probability':11}[topic.slug] || 1;
+      const before=groups.find(g=>+g.c.num===insertAt);
       before.row.before(row);
       groups.push({row,c:topic,heading,entries});
     }
@@ -417,7 +423,9 @@
         heading.href=c.key?'../index.html#'+c.key:folderHash(c);
         let found=false;
         for(const {a,l,corpus} of entries) {
-          const match=number?+number[1]===+l.id:part?+part[1]===+c.num:words.every(w=>corpus.includes(w));
+          const match=number ? +number[1]===+l.id
+            : part ? (l.url ? text.startsWith('lecture') && l.id==='H'+Number(part[1]) : +part[1]===+c.num)
+            : words.every(w=>corpus.includes(w));
           const show=match && (l.url?(path()==='all'||path()===c.key):eligible(l));
           a.closest('li').hidden=!show;
           if(!l.url)a.href=lessonUrl(l,path());

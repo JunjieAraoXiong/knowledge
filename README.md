@@ -12,6 +12,8 @@ Notes on analysis, probability, information theory and the mathematics of AI by 
 2. Use [measure theory](https://junjiearaoxiong.github.io/measure-theory/#subject-measure) to build an integral. [Probability](https://junjiearaoxiong.github.io/measure-theory/#subject-probability) turns it into an expectation. [Information theory](https://junjiearaoxiong.github.io/measure-theory/#subject-information) uses that expectation to measure uncertainty and prediction loss.
 3. Follow a question into [functional analysis](https://junjiearaoxiong.github.io/measure-theory/#subject-functional), [harmonic analysis](https://junjiearaoxiong.github.io/measure-theory/#subject-harmonic) or [stochastic processes](https://junjiearaoxiong.github.io/measure-theory/#subject-stochastic). These branches meet again in the [mathematical foundations of AI](https://junjiearaoxiong.github.io/measure-theory/#subject-ai).
 
+For latent space and PCA, open [High-Dimensional Probability](https://junjiearaoxiong.github.io/measure-theory/#subject-high-dimensional-probability). The [watch guide](https://junjiearaoxiong.github.io/measure-theory/lectures/high-dimensional-probability.html) pairs five of Roman Vershynin’s lectures with his handwritten notes and a worked example. **H** keeps his original lecture numbers.
+
 Numbers refer to the original notes. **G** marks a study guide PDF page and **I** marks the four new information theory lessons. Some folders share lessons, so the same number always opens the same material. [Which math should I learn first?](https://junjiearaoxiong.github.io/measure-theory/#topics) connects the branches to examples.
 
 ## Research paths

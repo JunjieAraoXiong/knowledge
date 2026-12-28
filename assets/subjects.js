@@ -1,6 +1,6 @@
 // The subject order is independent of the original, permanent lesson IDs.
 // Each web range [first, last] reuses the notes and citations.
-// A guide or supplement can instead give its own [label, title, destination].
+// A guide or supplement can instead give its own [label, title, destination, optional search terms].
 (() => {
   const guide=(file,first,titles)=>titles.map((title,i)=>[
     'G'+String(first+i+(file.startsWith('02-')?30:0)).padStart(2,'0'),title,'study-guide/sections/'+file+'.pdf#page='+(first+i+1)
@@ -13,6 +13,8 @@
     'Complex numbers as plane coordinates'
   ]);
   const info=(n,title)=>['I0'+n,title,'lectures/information-theory.html#I0'+n];
+  const hdp=(n,title,terms)=>['H'+n,title,'lectures/high-dimensional-probability.html#H'+n,
+    'Roman Vershynin UCI high-dimensional probability HDP lecture '+n+' '+terms];
   const mit='https://math.mit.edu/~kehle/files/Introduction_to_functional_analysis_18_102.pdf#page=';
   window.studySubjects = [
     {
@@ -82,6 +84,22 @@
       question:'How do models learn functions from data?',
       groups:[['Losses and optimization',[74,75]],['Kernels, approximation and embeddings',[76,78]]],
       reading:['Information theory · From logits to log loss','lectures/information-theory.html#I04']
+    },
+    {
+      slug:'high-dimensional-probability',title:'High-Dimensional Probability',art:'78',
+      question:'Which features of a learned representation would survive a new sample?',
+      overview:['Watch guide and worked example','lectures/high-dimensional-probability.html'],
+      groups:[
+        ['Roman Vershynin · Five lectures for embeddings',[
+          hdp(15,'Gaussian thin shells and random projections','concentration Johnson Lindenstrauss JL distance dimension reduction'),
+          hdp(22,'From covariance to PCA','principal component analysis latent space autoencoder variance eigenvectors'),
+          hdp(23,'Estimating covariance from samples','epsilon nets operator norm sample size rank'),
+          hdp(24,'When does PCA recover the same direction?','stability perturbation eigengap Davis Kahan eigenvectors'),
+          hdp(33,'Effective rank and eigenfaces','dimension spectrum low dimensional data')
+        ]],
+        ['Related lessons on embeddings',[77,78]]
+      ],
+      reading:['Vershynin · All 41 lectures and problem sets','https://webapps.math.uci.edu/~rvershyn/teaching/hdp/hdp.html']
     }
   ];
 })();

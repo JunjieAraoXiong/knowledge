@@ -397,6 +397,7 @@ window.createCourseLibrary = function({
       const l=allById.get(id);
       footer.append(makeLink(lessonUrl(l,'all'),'Review '+l.id+' · '+l.title));
     }
+    if(s.slug==='ai'||s.slug==='probability')footer.append(makeLink(localUrl('lectures/high-dimensional-probability.html'),'High-dimensional probability · Five lectures for embeddings'));
     if(s.slug==='ai')footer.append(makeLink('#foundations','Explore research paths'));
     return footer;
   }
@@ -410,8 +411,8 @@ window.createCourseLibrary = function({
       return words.every(w=>corpus.includes(w));
     };
     function lessonMatches(l,context=''){
-      if(number)return +number[1]===Number(l.id.replace(/^[GI]/,''));
-      if(partNo)return +partNo[1]===Number(l.chapter?.num);
+      if(number)return +number[1]===Number(l.id.replace(/^[GIH]/,''));
+      if(partNo)return +partNo[1]===Number(l.chapter?.num) || (text.startsWith('lecture') && l.id==='H'+Number(partNo[1]));
       return matches(context,l.id,l.chapter?.title,l.title,l.covers,questions[l.id],keywords[l.id]);
     }
     const list=document.createDocumentFragment();
@@ -529,6 +530,7 @@ window.createCourseLibrary = function({
       h.tabIndex=-1;
       title.append(h);
       if(subject)title.append(part('p',null,subject.question));
+      if(subject?.overview)title.append(makeLink(localUrl(subject.overview[1]),subject.overview[0],'overview'));
       if(chapter)title.append(makeLink(site+chapter.file+'?path='+path(),'Chapter overview','overview'));
       else if(topic)pathPicker(picker);
       else if(place==='#topics')picker.append(topicGuide(true));
