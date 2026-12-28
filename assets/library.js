@@ -285,7 +285,7 @@ window.createCourseLibrary = function({
   const mount = document.querySelector('#main-content');
   const shell = document.createElement('section');
   shell.className='library-shell'+(home?' rail':'');
-  shell.setAttribute('aria-label','Chapter library');
+  shell.setAttribute('aria-label','Notes library');
   const $ = sel=>shell.querySelector(sel);
   const $$ = sel=>[...shell.querySelectorAll(sel)];
   const icons={
@@ -359,7 +359,7 @@ window.createCourseLibrary = function({
   const identity = part('div','identity');
   identity.append(part('h1',null,'Our scholarly quest'),part('p',null,'Analysis, probability and information theory for AI'));
   heading.append(identity);
-  const scope = makeLink('#all','All chapters','change-scope');
+  const scope = makeLink('#foundations','Research paths','change-scope');
   heading.append(scope);
   const picker=part('section','path-picker');
   const files = part('div','explorer');
@@ -375,7 +375,8 @@ window.createCourseLibrary = function({
      '<div id="file-items"></div>'+
     '</div>';
   files.querySelector('.file-bar').prepend(heading);
-  shell.append(files,picker);
+  files.querySelector('.file-bar').after(picker);
+  shell.append(files);
   mount.prepend(shell);
   if(home){
     const h=mount.querySelector('.welcome h1');
@@ -475,16 +476,8 @@ window.createCourseLibrary = function({
       branches.push({nodes,open,rootLink});
     }
     const slug=s=>s.toLowerCase().replaceAll(' ','-');
-    // Keep names short enough for one line. The right pane shows full titles.
-    const chapterNames={
-      '01':'measure-integrals','02':'hilbert-geometry','03':'fourier-analysis','04':'distributions',
-      '05':'martingales','06':'markov-chains','07':'brownian-motion','08':'jump-processes',
-      '09':'itô-calculus','10':'lp-hilbert-ai','11':'measure-extension','12':'product-measures',
-      '13':'convergence','14':'signed-measures','15':'differentiation','16':'lp-duality'
-    };
     branch('subjects','#subjects',subjects.map(s=>['#'+s.key,slug(s.slug==='ai'?'Math for AI':s.title),s.num,s.title]));
-    branch('ai-paths','#foundations',Object.entries(paths).map(([k,p])=>[rootHash(k),k==='shift'?'distribution-shift':k,null,p.title]));
-    branch('chapters','#all',chapters.map(c=>['#folder-'+c.num,chapterNames[c.num]||slug(c.title),c.num,c.title]));
+    branch('research-paths','#foundations',Object.entries(paths).map(([k,p])=>[rootHash(k),k==='shift'?'distribution-shift':k,null,p.title]));
     const saved=makeLink('#starred','starred/','tree-saved');
     saved.insertAdjacentHTML('afterbegin',icon('star'));
     tree.append(saved);
@@ -535,7 +528,7 @@ window.createCourseLibrary = function({
     layout();
     let selected='';
     return ()=>{
-      const here=subject?'#'+subject.key:chapter && path()==='all'?'#folder-'+chapter.num:place;
+      const here=subject?'#'+subject.key:place;
       tree.querySelectorAll('[aria-current]').forEach(a=>a.removeAttribute('aria-current'));
       const current=[...tree.querySelectorAll('a')].find(a=>a!==homeLink && a.hash===here);
       current?.setAttribute('aria-current','page');
@@ -558,10 +551,13 @@ window.createCourseLibrary = function({
     $('.file-modes').hidden=!!subject;
     const saved=place==='#starred', modelsPage=place==='#models';
     const top=!chapter && !subject && !saved && !modelsPage;
-    document.title=(subject?.title || (onShelf()?'Subjects':null) || chapter?.title || (saved?'Starred':modelsPage?'3D models':paths[path()]?.title || 'Measure theory'))+' · Our scholarly quest';
+    const section=onShelf()?'Subjects':saved?'Starred':modelsPage?'3D models':
+      path()==='all'?'All chapters':paths[path()]?.title || 'Research paths';
+    document.title=(subject?.title || chapter?.title || section)+' · Our scholarly quest';
+    identity.querySelector('h1').textContent=top && place==='#all'?section:'Our scholarly quest';
     heading.hidden=!top;
-    scope.href=path()==='all'?'#foundations':'#all';
-    scope.textContent=path()==='all'?'AI paths':'All chapters';
+    scope.href=onShelf()?'#foundations':'#subjects';
+    scope.textContent=onShelf()?'Research paths':'Subjects';
     const prefix=makeLink(chapter?root():'#subjects',chapter?'Chapters':'Subjects');
     crumbs.replaceChildren(prefix);
     if(!top){
@@ -573,11 +569,7 @@ window.createCourseLibrary = function({
     $('.file-path').hidden=top;
     up.href=prefix.href;
     up.setAttribute('aria-label',chapter?'Up to chapters':'Up to subjects');
-    if(top && path()!=='all'){
-      pathPicker(picker);
-      if(paths[path()])$('.file-bar').after(picker);
-      else shell.append(picker);
-    }
+    if(top && path()!=='all')pathPicker(picker);
     const title=$('#chapter-heading');
     title.replaceChildren();
     if(subject){
@@ -674,7 +666,7 @@ window.createCourseLibrary = function({
         const l=allById.get(id);
         footer.append(makeLink(lessonUrl(l,'all'),'Review '+l.id+' · '+l.title));
       }
-      if(subject.slug==='ai')footer.append(makeLink('#foundations','Explore six AI study paths'));
+      if(subject.slug==='ai')footer.append(makeLink('#foundations','Explore research paths'));
       list.append(footer);
     }
     return count;
@@ -742,7 +734,7 @@ window.createCourseLibrary = function({
       const empty=part('div','empty-folder');
       empty.innerHTML=icon(saved&&!text?'star':'magnify');
       empty.append(part('strong',null,saved&&!text?'No stars yet':'No matching files'));
-      empty.append(part('p',null,saved&&!text?'Use the star beside a chapter or lesson to keep it here.':'Try a different topic or lesson number.'));
+      empty.append(part('p',null,saved&&!text?'Star a subject, chapter or lesson to keep it here.':'Try a different topic or lesson number.'));
       if(text){
         const clear=part('button','reset-files','Clear search');
         clear.type='button';

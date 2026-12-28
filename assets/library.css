@@ -248,10 +248,10 @@
   display:grid;grid-template-columns:clamp(262px,22vw,286px) minmax(0,1fr);
   column-gap:clamp(24px,3vw,46px);align-items:start;
 }
-.with-tree>.explorer,.with-tree>.path-picker {grid-column:2;min-width:0}
+.with-tree>.explorer {grid-column:2;min-width:0}
 .folder-tree {
   --tree-guide:#425459;
-  margin-top:23px;position:sticky;top:16px;grid-area:1/1/3/2;
+  margin-top:23px;position:sticky;top:16px;grid-area:1/1;
   overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
   scrollbar-color:#526667 transparent;scroll-padding-top:68px;max-height:calc(100dvh - 32px);
   color:#e5eeee;background:#19292e;border-radius:12px;padding:0 11px 15px;
@@ -320,11 +320,11 @@ html:has(.tree-drawer[open]) {overflow:hidden}
   .library-shell .tree-show {position:absolute;left:0;top:14px;z-index:1}
   .file-bar .identity h1 {padding-left:45px;min-height:33px;display:flex;align-items:center}
   .file-bar .file-path {margin-left:45px}
-  .file-bar .library-heading h1 {padding-right:72px}
+  .file-bar .library-heading h1 {padding-right:108px}
   .file-bar .file-path .crumbs {font-size:15px}
   .file-bar .library-heading .change-scope {padding:7px 0}
 }
-@media(max-width:380px) {
+@media(max-width:480px), (min-width:741px) and (max-width:960px) {
   .file-bar .library-heading .change-scope {display:none}
   .file-bar .library-heading h1 {padding-right:0}
 }

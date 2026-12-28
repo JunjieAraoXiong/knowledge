@@ -14,7 +14,7 @@ Notes on analysis, probability, information theory and the mathematics of AI by 
 
 Numbers refer to the original notes. **G** marks a study guide PDF page and **I** marks the four new information theory lessons. Some folders share lessons, so the same number always opens the same material. [Which math should I learn first?](https://junjiearaoxiong.github.io/measure-theory/#topics) connects the branches to examples.
 
-## AI study paths
+## Research paths
 
 Choose a question to see the relevant lessons in order, a practice problem and a reading. Previous and Next follow the selected path.
 
@@ -29,7 +29,9 @@ Choose a question to see the relevant lessons in order, a practice problem and a
 
 ## Finding your place
 
-[AI paths](https://junjiearaoxiong.github.io/measure-theory/#foundations) opens five folders with 31 starting lessons and the six paths above. [All chapters](https://junjiearaoxiong.github.io/measure-theory/#all) retains the original chapter order, including optional stochastic calculus. [Lessons](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html#outline) lets you search by number, title or topic.
+The sidebar lists [Subjects](https://junjiearaoxiong.github.io/measure-theory/#subjects), [Research paths](https://junjiearaoxiong.github.io/measure-theory/#foundations) and [Starred](https://junjiearaoxiong.github.io/measure-theory/#starred). Research paths shows the six questions above, followed by five folders with 31 starting lessons.
+
+Choose **More → [All chapters](https://junjiearaoxiong.github.io/measure-theory/#all)** to browse the original chapter order, including optional stochastic calculus. [Lessons](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html#outline) lets you search by number, title or topic.
 
 **Contents** opens and closes the sidebar. On desktop, the browser remembers the setting. On a phone, tap the panel icon and choose a lesson. **More** holds your starred items, recent lessons, the study order and references.
 

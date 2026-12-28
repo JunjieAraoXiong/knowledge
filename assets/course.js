@@ -213,13 +213,13 @@
     const home=kind==='home'?'':'../index.html';
     const topic=kind!=='lab' && paths[path()];
     const heading=document.createElement(kind==='lab'?'h3':'h2');
-    heading.textContent=topic ? topic.title : 'AI study paths';
+    heading.textContent=topic ? topic.title : 'Research paths';
     const top=document.createElement('div');
     top.className='picker-heading';
     top.append(heading);
     if(topic)top.append(makeLink(home+'#foundations','Change path'));
     const prompt=document.createElement('p');
-    prompt.textContent=topic?topic.question:'Start with measure and integration, then choose a question to follow.';
+    prompt.textContent=topic?topic.question:'Choose a question to see the lessons, exercise and reading for that path.';
     box.replaceChildren(top,prompt);
     const list=document.createElement('ol');
     box.append(list);
@@ -306,7 +306,10 @@
     if(kind==='home' || kind==='catalog'){
       if(['#study-guide','#area-demo','#proof-lab','#stochastic-calculus'].includes(location.hash)) page='guide';
       else if(['#models','#starred'].includes(location.hash))page=location.hash.slice(1);
-      else page=kind==='catalog' && library?.isOutline()?'catalog':'home';
+      else if(kind==='catalog' && library?.isOutline())page='catalog';
+      else if(path()==='foundations' || paths[path()])page='paths';
+      else if(/^#(?:all|lectures|(?:folder|lecture)-\d+)$/.test(location.hash))page='chapters';
+      else page='home';
     }
     bar.querySelectorAll('a[aria-current]').forEach(a=>a.removeAttribute('aria-current'));
     link(page)?.setAttribute('aria-current','page');
