@@ -2,7 +2,7 @@
 // Shared single-click chapter browser. The ordinary HTML directory and all
 // lecture links remain available without scripts, including from local files.
 window.createCourseLibrary = function({
-  chapters, lessons, allById, lessonArt, lessonUrl, makeLink, fold, site, kind, path, read, write, eligible, rootHash, folderHash, paths, pathPicker
+  chapters, lessons, allById, lessonArt, lessonUrl, makeLink, fold, site, kind, path, read, write, eligible, rootHash, folderHash, paths, pathPicker, subjects
 }) {
   const questions = {
   "01": "How little can a cover of a set cost?",
@@ -278,6 +278,10 @@ window.createCourseLibrary = function({
 ];
   const home = kind==='home';
   const base = site;
+  const localUrl=url=>/^(https?:|#)/.test(url)?url:(home?'':'../')+url;
+  const onShelf=()=>location.hash==='#subjects' || home && !location.hash;
+  let subject;
+
   const mount = document.querySelector('#main-content');
   const shell = document.createElement('section');
   shell.className='library-shell'+(home?' rail':'');
@@ -315,7 +319,13 @@ window.createCourseLibrary = function({
       ['#8bd8d9','#2ea2b3','#136475'], ['#ffc1ad','#dc7d66','#ab4d41'],
       ['#accfa2','#5fa581','#36745d'], ['#c4b5f4','#8f79cf','#64449d']
     ][(+c.num-1)%8];
-    const motif = lessonArt(allById.get(c.lessons[0].id)).replace('<svg ',
+    const symbol={
+      real:'<path d="M10 78H132M18 92V10M22 70C60 18 67 14 127 14"/><path stroke-dasharray="5 6" d="M18 14H127"/>',
+      information:'<path d="M12 82H128M18 81V23H38V81M54 81V45H74V81M90 81V64H110V81"/>',
+      functional:'<path d="M10 82H126M20 82L91 12M80 14L91 12L89 24M80 82V71H91"/><path stroke-dasharray="6 5" d="M91 12V82"/>'
+    }[c.slug];
+    const art=symbol?'<svg viewBox="0 0 140 100" fill="none" stroke="white" stroke-width="4" stroke-linecap="round">'+symbol+'</svg>':lessonArt(allById.get(c.art || c.lessons[0].id));
+    const motif = art.replace('<svg ',
       '<svg x="74" y="45" width="70" height="50" style="width:70px;height:50px;stroke-width:3.35;transform:none;--diagram:#fff;--highlight:#fff" ');
     const lip = 'M14 35H146Q156 35 155 45L151 99Q150 108 141 108H19Q10 108 9 99L5 45Q4 35 14 35Z';
     return `<svg aria-hidden="true" viewBox="0 0 160 116" fill="none">
@@ -348,7 +358,7 @@ window.createCourseLibrary = function({
 
   const heading = part('header','library-heading');
   const identity = part('div','identity');
-  identity.append(part('h1',null,'Our scholarly quest'),part('p',null,'Measure theory, probability and functional analysis for AI'));
+  identity.append(part('h1',null,'Our scholarly quest'),part('p',null,'Analysis, probability and information theory for AI'));
   heading.append(identity);
   const scope = makeLink('#all','All chapters','change-scope');
   heading.append(scope);
@@ -386,10 +396,10 @@ window.createCourseLibrary = function({
   const savedKey='math199-library-stars';
   const favoriteIds=()=>{
     const data=read(local,savedKey);
-    return new Set(Array.isArray(data)?data.filter(id=>/^[cl]\d{2,3}$/.test(id)):[]);
+    return new Set(Array.isArray(data)?data.filter(id=>/^[cls]\d{2,3}$/.test(id)):[]);
   };
   let starred=favoriteIds(), place='', chapter=null;
-  const viewModes={folders:'grid',files:'list'};
+  const viewModes={folders:'grid',files:'list',subjects:matchMedia('(max-width:480px)').matches?'list':'grid'};
   function refreshModes(){
     for(const key of Object.keys(viewModes)){
       const value=read(local,'math199-view-'+key);
@@ -398,35 +408,39 @@ window.createCourseLibrary = function({
   }
   refreshModes();
   const isOutline=()=>!home && (!location.hash||location.hash.startsWith('#outline')||location.hash==='#integral-example');
-  const root=()=>rootHash();
+  const root=()=>onShelf()?'#subjects':rootHash();
   const folderURL=folderHash;
   const directory=()=>location.hash.match(/^#(?:folder|foundations|lecture|path-[a-z]+)-(\d{1,2})$/)?.[1]?.padStart(2,'0');
   const state=()=>({query:field.value, place,
     practice:[...picker.querySelectorAll('details')].map(d=>d.open)});
   function key(){
+    const topic=subjects.find(s=>location.hash==='#'+s.key);
+    if(topic)return 'math199-library-v1:'+topic.key;
     const id=directory();
     return 'math199-library-v1:'+(id?path()+'-'+id:['#models','#starred'].includes(location.hash)?location.hash:root());
   }
   function renderPath(){
     const crumbs=$('.crumbs');
-    shell.classList.toggle('inside-chapter',!!chapter);
+    shell.classList.toggle('inside-chapter',!!chapter||!!subject);
+    shell.classList.toggle('inside-subject',!!subject);
+    $('.file-modes').hidden=!!subject;
     const saved=place==='#starred', modelsPage=place==='#models';
-    const top=!chapter && !saved && !modelsPage;
-    document.title=(chapter?.title || (saved?'Starred':modelsPage?'3D models':paths[path()]?.title || 'Measure theory'))+' · Our scholarly quest';
+    const top=!chapter && !subject && !saved && !modelsPage;
+    document.title=(subject?.title || (onShelf()?'Subjects':null) || chapter?.title || (saved?'Starred':modelsPage?'3D models':paths[path()]?.title || 'Measure theory'))+' · Our scholarly quest';
     heading.hidden=!top;
     scope.href=path()==='all'?'#foundations':'#all';
     scope.textContent=path()==='all'?'AI paths':'All chapters';
-    const prefix=makeLink(chapter?root():'#foundations','Chapters');
+    const prefix=makeLink(chapter?root():'#subjects',chapter?'Chapters':'Subjects');
     crumbs.replaceChildren(prefix);
     if(!top){
-      const label=chapter?'Chapter '+chapter.num:saved?'Starred':'3D models';
+      const label=subject?'Subject '+subject.num:chapter?'Chapter '+chapter.num:saved?'Starred':'3D models';
       crumbs.insertAdjacentHTML('beforeend',icon('chevron'));
       crumbs.append(part('span','current-folder',label));
     }
     up.hidden=top;
     $('.file-path').hidden=top;
     up.href=prefix.href;
-    up.setAttribute('aria-label','Up to chapters');
+    up.setAttribute('aria-label',chapter?'Up to chapters':'Up to subjects');
     if(top && path()!=='all'){
       pathPicker(picker);
       if(paths[path()])$('.file-bar').after(picker);
@@ -434,7 +448,13 @@ window.createCourseLibrary = function({
     }
     const title=$('#chapter-heading');
     title.replaceChildren();
-    if(chapter){
+    if(subject){
+      const stamp=part('div','folder-stamp');
+      stamp.innerHTML=folderArt(subject);
+      const copy=part('div','chapter-copy');
+      copy.append(part('h1',null,subject.title),part('p',null,subject.question));
+      title.append(stamp,copy);
+    } else if(chapter){
       const copy=part('div','chapter-copy');
       copy.append(part('h1',null,chapter.title));
       const actions=part('div','folder-actions');
@@ -448,7 +468,7 @@ window.createCourseLibrary = function({
       stamp.innerHTML=folderArt(chapter);
       title.append(stamp,copy,actions);
     }
-    field.placeholder=chapter?'Search this chapter':place==='#models'?'Search models':place==='#starred'?'Search starred':'Search lessons';
+    field.placeholder=subject?'Search this subject':onShelf()?'Search subjects and lessons':chapter?'Search this chapter':place==='#models'?'Search models':place==='#starred'?'Search starred':'Search lessons';
   }
   function star(key,title) {
     const b=part('button','file-star');
@@ -462,15 +482,18 @@ window.createCourseLibrary = function({
   }
   function folder(c) {
     const row=part('div','folder-item');
-    const a=makeLink(folderURL(c),'','folder-link');
-    a.dataset.folder=c.num;
+    const a=makeLink(c.key?'#'+c.key:folderURL(c),'','folder-link');
+    if(c.key)a.dataset.subject=c.slug;
+    else a.dataset.folder=c.num;
     const graphic=part('span','folder-art');
     graphic.innerHTML=folderArt(c);
     const text=part('span','file-copy');
     text.append(part('strong',null,c.title));
     a.append(graphic,text);
-    a.setAttribute('aria-label','Open chapter '+c.num+', '+c.title);
-    row.append(a,star('c'+c.num,'chapter '+c.num));
+    const tag=c.key?'subject ':'chapter ';
+    if(c.key)text.append(part('span','subject-question',c.question));
+    a.setAttribute('aria-label','Open '+tag+c.num+', '+c.title);
+    row.append(a,star((c.key?'s':'c')+c.num,tag+c.num));
     return row;
   }
   function file(l,model=null){
@@ -490,22 +513,81 @@ window.createCourseLibrary = function({
     if(!model)row.append(star('l'+l.id,'lesson '+l.id));
     return row;
   }
+  // Use original chapter offsets, even when a subject starts midway through a PDF.
+  function printLink(l){
+    const i=l.chapter.lessons.findIndex(entry=>entry.id===l.id);
+    const page=l.chapter.num==='09'?[2,4,6,10,12,15,17][i]:2+2*i;
+    return base+l.chapter.pdf+'#page='+page;
+  }
+  function subjectRow(l){
+    const li=part('li','subject-row');
+    const href=l.url?localUrl(l.url):lessonUrl(l,subject.key);
+    const link=makeLink(href,'','lesson-name');
+    link.dataset.l=l.id;
+    link.append(part('span','subject-number',l.id),part('span',null,l.title));
+    li.append(link);
+    if(l.chapter || l.url.includes('.pdf')){
+      const pdf=makeLink(l.chapter?printLink(l):href,'PDF','row-pdf');
+      pdf.setAttribute('aria-label',l.title+' PDF');
+      li.append(pdf);
+    }
+    if(l.chapter)li.append(star('l'+l.id,'lesson '+l.id));
+    return li;
+  }
+  function renderSubject(list,match,text){
+    let count=0;
+    for(const group of subject.groups){
+      const rows=group.rows.filter(l=>match(l,group.title));
+      if(!rows.length)continue;
+      const section=part('section','subject-group');
+      const ol=part('ol');
+      for(const l of rows)ol.append(subjectRow(l));
+      section.append(part('h2',null,group.title),ol);
+      list.append(section);
+      count+=rows.length;
+    }
+    if(!text){
+      const footer=part('section','subject-reading');
+      const [label,url]=subject.reading;
+      footer.append(part('h2',null,'Further reading'),makeLink(localUrl(url),label+' ↗'));
+      for(const id of subject.review || []){
+        const l=allById.get(id);
+        footer.append(makeLink(lessonUrl(l,'all'),'Review '+l.id+' · '+l.title));
+      }
+      if(subject.slug==='ai')footer.append(makeLink('#foundations','Explore six AI study paths'));
+      list.append(footer);
+    }
+    return count;
+  }
   function render(){
     const raw=field.value.trim(), text=fold(raw);
     const words=text.split(' ');
     const number=text.match(/^(?:(?:lesson|l|第)\s*)?0*(\d+)\s*课?$/);
     const partNo=text.match(/^(?:lecture|chapter|第)\s*0*(\d+)\s*章?$/);
     const saved=place==='#starred', modelsPage=place==='#models';
-    const folders=!chapter && !modelsPage && !text;
-    const viewKey=folders?'folders':'files';
+    const folders=!chapter && !subject && !modelsPage && !text;
+    const viewKey=folders?(onShelf()?'subjects':'folders'):'files';
     picker.hidden=!folders||saved||path()==='all';
+    shell.classList.toggle('subject-shelf',onShelf() && !text);
     shell.classList.toggle('focus-folders',!picker.hidden);
-    const compact=viewModes[viewKey]==='list';
+    const compact=!!subject || viewModes[viewKey]==='list';
     for(const b of $$('[data-view]')) b.setAttribute('aria-pressed',String(b.dataset.view===(compact?'list':'grid')));
     files.classList.toggle('compact',compact);
     const list=document.createDocumentFragment();
     let nf=0,nl=0;
-    if(!chapter && !modelsPage && !number)for(const c of chapters) {
+    const match=(l,group='')=>{
+      const corpus=fold([group,l.id,l.chapter?.title,l.title,l.covers,questions[l.id],keywords[l.id]].join(' '));
+      return number?Number(number[1])===Number(l.id.replace(/^[GI]/,'')):
+        partNo?+partNo[1]===Number(l.chapter?.num):words.every(w=>corpus.includes(w));
+    };
+    if(subject)nl=renderSubject(list,match,text);
+    if((onShelf()||saved) && !number)for(const item of subjects){
+      if(saved && !starred.has('s'+item.num))continue;
+      const label=fold([item.title,item.question,'subject '+item.num].join(' '));
+      if(!words.every(w=>label.includes(w)))continue;
+      list.append(folder(item));nf++;
+    }
+    if(!subject && (!onShelf()||partNo) && !chapter && !modelsPage && !number)for(const c of chapters) {
       if(!c.lessons.some(l=>eligible(l)) || (saved&&!starred.has('c'+c.num)))continue;
       if(partNo ? +partNo[1]!==+c.num : !words.every(w=>fold('chapter '+c.num+' '+c.title).includes(w)))continue;
       list.append(folder(c));nf++;
@@ -515,11 +597,22 @@ window.createCourseLibrary = function({
         if(!words.every(w=>fold(m.id+' '+m.title).includes(w)))continue;
         list.append(file(allById.get(m.id),m));nl++;
       }
-    }else if(!folders||saved) {
+    }else if(!subject && (!folders||saved)) {
+      if(onShelf() && text)for(const item of subjects)for(const group of item.groups){
+        for(const l of group.rows){
+          if(!l.url || !match(l,item.title+' '+group.title))continue;
+          const entry=part('div','file-item');
+          const a=makeLink(localUrl(l.url),'','lesson-file');
+          const copy=part('span','file-copy');
+          copy.append(part('small','file-no',item.title+' · '+l.id),part('strong',null,l.title));
+          a.append(copy);
+          entry.append(a);
+          list.append(entry);nl++;
+        }
+      }
       for(const l of lessons){
         if(!eligible(l)||chapter && l.chapter!==chapter || saved && !starred.has('l'+l.id))continue;
-        const corpus=fold([l.chapter.title,l.title,l.covers,questions[l.id],keywords[l.id]].join(' '));
-        if(number?+number[1]!==+l.id:partNo?+partNo[1]!==+l.chapter.num:!words.every(w=>corpus.includes(w)))continue;
+        if(!match(l))continue;
         list.append(file(l));nl++;
       }
     }
@@ -540,9 +633,10 @@ window.createCourseLibrary = function({
     const plural=(n,label)=>n+' '+label+(n===1?'':'s');
     $('#file-count').textContent=text?plural(nf+nl,'result'):'';
     $('#clear-files').hidden=!raw;
-    items.dataset.mode=viewKey;
+    items.dataset.mode=subject?'subject':viewKey;
   }
   function restore(info){
+    subject=subjects.find(s=>location.hash==='#'+s.key);
     const outline=isOutline();
     const guide=home && ['#study-guide','#stochastic-calculus','#area-demo','#proof-lab'].includes(location.hash);
     shell.hidden=outline||guide;
@@ -597,7 +691,8 @@ window.createCourseLibrary = function({
   field.addEventListener('input',refreshResults);
   field.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&field.value){e.preventDefault();field.value='';refreshResults();}
-    if(e.key==='Enter'&&!e.isComposing && items.querySelectorAll('a').length===1) items.querySelector('a').click();
+    const results=items.querySelectorAll('a:not(.row-pdf)');
+    if(e.key==='Enter'&&!e.isComposing && results.length===1) results[0].click();
   });
   addEventListener('storage',e=>{
     if(!e.key || e.key===savedKey || e.key.startsWith('math199-view-')){
@@ -610,9 +705,9 @@ window.createCourseLibrary = function({
   items.addEventListener('keydown',e=>{
     const active=e.target.closest('a');
     if(!active || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey)return;
-    const nodes=Array.from(items.querySelectorAll('a'));
+    const nodes=Array.from(items.querySelectorAll(subject?'a.lesson-name':'a'));
     const at=nodes.indexOf(active);
-    const columns=getComputedStyle(items).gridTemplateColumns.split(' ').length;
+    const columns=subject?1:getComputedStyle(items).gridTemplateColumns.split(' ').length;
     const offsets={ArrowUp:-columns,ArrowDown:columns,ArrowLeft:-1,ArrowRight:1,Home:-at,End:nodes.length-at-1};
     if(e.key==='Backspace'&&!up.hidden){e.preventDefault();up.click();return;}
     if(!Object.hasOwn(offsets,e.key))return;
@@ -625,7 +720,7 @@ window.createCourseLibrary = function({
   });
   const focusPath=()=>{
     if(shell.hidden)return;
-    const nav=$('.file-path').hidden ? heading.querySelector('h1') : $('.file-path');
+    const nav=subject ? $('#chapter-heading h1') : $('.file-path').hidden ? heading.querySelector('h1') : $('.file-path');
     nav.tabIndex=-1;
     nav.focus({preventScroll:true});
   };

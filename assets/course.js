@@ -90,6 +90,21 @@
   for(const [key,p] of Object.entries(paths)) {
     routes.set(key,p.stages.flatMap(([from,to])=>lessons.filter(l=>+l.id>=from && +l.id<=to)));
   }
+  // Subject folders can use the same lesson in different reading orders.
+  // Retain a single copy of its actual text, citations, exercises and board.
+  const subjects=(window.studySubjects || []).map((entry,i)=>{
+    const key='subject-'+entry.slug;
+    const groups=entry.groups.map(([title,source])=>{
+      const rows=Array.isArray(source[0])
+        ? source.map(([id,title,url])=>({id,title,url}))
+        : lessons.filter(l=>+l.id>=source[0] && +l.id<=source[1]);
+      return {title,rows};
+    });
+    const web=groups.flatMap(g=>g.rows).filter(l=>l.chapter);
+    if(web.length)routes.set(key,web);
+    return {...entry,key,groups,num:String(i+1).padStart(2,'0')};
+  });
+  const subjectFor=key=>subjects.find(s=>s.key===key);
   const chapter = chapters.find(c=>location.pathname.endsWith('/'+c.file));
   const defaultReader = chapter?.lessons.every(l=>l.core) ? 'foundations' : 'all';
   function readerPath(){
@@ -101,7 +116,9 @@
   const path = () => {
     if(kind==='catalog' || kind==='home') {
       const hash=location.hash.replace(/^#outline-/,'#');
-      if(!hash || hash==='#topics' || /^#foundations(?:-\d+)?$/.test(hash))return 'foundations';
+      if(!hash)return 'all';
+      if(routes.has(hash.slice(1)))return hash.slice(1);
+      if(hash==='#topics' || /^#foundations(?:-\d+)?$/.test(hash))return 'foundations';
       const name=hash.match(/^#path-([a-z]+)(?:-\d+)?$/)?.[1];
       return routes.has(name)?name:'all';
     }
@@ -114,7 +131,7 @@
   const readingPath=kind==='reader'?readerPath():null;
   const rootHash=(track=path())=>'#'+(paths[track]?'path-':'')+track;
   const outlineHash=()=>path()==='all'?'#outline':'#outline-'+rootHash().slice(1);
-  const folderHash=c=>(path()==='all'?'#folder':rootHash())+'-'+c.num;
+  const folderHash=c=>subjectFor(path())?rootHash():(path()==='all'?'#folder':rootHash())+'-'+c.num;
   const indexUrl = () => (kind==='home'?'':'../')+'index.html'+rootHash();
   const trackSearch=track=>'?path='+track;
 
@@ -289,7 +306,11 @@
     b.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M14 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8"/><path d="m9 15 1-4 8-8a2.1 2.1 0 0 1 3 3l-8 8Z"/></svg><span>Whiteboard</span>';
     b.addEventListener('click',async()=>{
       if(b.hasAttribute('aria-busy')) return;
-      const lesson=kind==='reader' && allById.get(activeSection()?.id.slice(1));
+      let lesson=kind==='reader' && allById.get(activeSection()?.id.slice(1));
+      if(kind==='information'){
+        const section=byId(b.dataset.prompt) || $$('section[id^="I0"]').findLast(el=>el.getBoundingClientRect().top<innerHeight/3);
+        if(section)lesson={id:section.id,title:section.querySelector('h2').textContent};
+      }
       const board=lesson ? {id:lesson.id,title:lesson.title} : {id:'blank',title:'Scratch paper'};
       b.setAttribute('aria-busy','true');
       try {
@@ -309,18 +330,20 @@
     const bar=$('.course-bar');
     const suffix=trackSearch(path());
     const link=name=>bar.querySelector('[data-page='+name+']');
-    link('home').href=indexUrl();
-    link('catalog').href=site+'index.html'+outlineHash();
+    link('home').href=(kind==='home'?'':'../')+'index.html#subjects';
+    link('home').textContent='Subjects';
+    link('catalog').href=site+'index.html'+(kind==='information'?'#outline':outlineHash());
     link('sources').href=site+'sources.html'+suffix;
     link('readings').href=site+'readings.html'+suffix;
-    link('order').href=site+'proof-lab.html'+suffix+'#order';
-    link('lab').href=site+'proof-lab.html'+suffix;
+    const labPath=subjectFor(path())?'?path=all':suffix;
+    link('order').href=site+'proof-lab.html'+labPath+'#order';
+    link('lab').href=site+'proof-lab.html'+(subjectFor(path())?'?path=foundations':suffix);
     for(const tab of $$('.reference-tabs a'))tab.search=suffix;
     if(kind==='lab' || kind==='sources' || kind==='readings'){
       const targets=kind==='lab'?'[data-match],#order a[data-lesson],#card a[href]':'main a[href]';
       for(const a of $$(targets)){
         if(a.origin!==location.origin || a.pathname===location.pathname)continue;
-        const id=a.dataset.match || a.dataset.lesson || a.hash.match(/^#L(\d+)$/)?.[1];
+        const id=a.dataset.match || a.dataset.lesson || a.hash.match(/^#(?:L|sources-)(\d+)$/)?.[1];
         const l=allById.get(id);
         const c=chapters.find(c=>a.pathname.endsWith('/'+c.file));
         if(!c)continue;
@@ -330,6 +353,7 @@
       if(kind==='lab')$('nav.side .crs').href=link('catalog').href;
     }
     let page=kind==='reader'?'catalog':kind;
+    if(kind==='information')page='home';
     if(kind==='home' || kind==='catalog'){
       if(['#study-guide','#area-demo','#proof-lab','#stochastic-calculus'].includes(location.hash)) page='guide';
       else if(['#models','#starred'].includes(location.hash))page=location.hash.slice(1);
@@ -399,6 +423,31 @@
       });
       return {row,c,heading,entries};
     });
+    // Include guide pages and the information notes in the searchable index.
+    // Their own short labels keep original lesson numbers unambiguous.
+    for(const topic of subjects){
+      const records=topic.groups.flatMap(g=>g.rows).filter(l=>l.url);
+      if(!records.length)continue;
+      const row=document.createElement('li');
+      row.innerHTML='<div><h2><a><span class="no"></span><span></span></a></h2></div><ol></ol>';
+      const heading=row.querySelector('h2 a');
+      heading.querySelector('.no').textContent=records[0].id[0];
+      heading.lastChild.textContent=topic.title;
+      const entries=records.map(l=>{
+        const li=document.createElement('li');
+        const a=makeLink('../'+l.url,'');
+        a.dataset.l=l.id;
+        a.innerHTML='<b></b><span></span>';
+        a.firstChild.textContent=l.id;
+        a.lastChild.textContent=l.title+(l.url.includes('.pdf')?' · PDF':'');
+        li.append(a);
+        row.querySelector('ol').append(li);
+        return {a,l,corpus:fold([topic.title,l.id,l.title].join(' '))};
+      });
+      const before=groups.find(g=>+g.c.num===(topic.slug==='information'?5:1));
+      before.row.before(row);
+      groups.push({row,c:topic,heading,entries});
+    }
     const example=$('#integral-example'), models=$('.space-directory');
     const state=()=>({query:field.value,example:example.open,models:models?.open});
     function render(){
@@ -408,15 +457,15 @@
       let visible=false;
       filter.href=path()==='all'?'#outline-foundations':'#outline';
       filter.textContent=path()==='all'?'AI lessons':'All lessons';
-      $('#outline-content h1').textContent=paths[path()]?.title || 'Lessons';
+      $('#outline-content h1').textContent=subjectFor(path())?.title || paths[path()]?.title || 'Lessons';
       for(const {row,c,heading,entries} of groups){
-        heading.href=folderHash(c);
+        heading.href=c.key?'../index.html#'+c.key:folderHash(c);
         let found=false;
         for(const {a,l,corpus} of entries) {
           const match=number?+number[1]===+l.id:part?+part[1]===+c.num:words.every(w=>corpus.includes(w));
-          const show=match && eligible(l);
+          const show=match && (l.url?(path()==='all'||path()===c.key):eligible(l));
           a.closest('li').hidden=!show;
-          a.href=lessonUrl(l,path());
+          if(!l.url)a.href=lessonUrl(l,path());
           if(show) found=true;
         }
         row.hidden=!found;
@@ -429,7 +478,7 @@
     field.addEventListener('input',render);
     field.addEventListener('keydown',e=>{
       if(e.key==='Enter'&&!e.isComposing){
-        const matches=$$('.lecs li:not([hidden])>a[data-l]');
+        const matches=$$('.lecs>li:not([hidden]) li:not([hidden])>a[data-l]');
         if(matches.length===1)matches[0].click();
       }
     });
@@ -446,7 +495,7 @@
 
   // Keep the lecture as one continuous document. Explicit jumps add history
   // entries. Reading by scrolling changes the trail and the saved location only.
-  const sections = $$('section.lesson').filter(s=>eligible(allById.get(s.id.slice(1))));
+  const sections = kind==='reader' ? $$('section.lesson').filter(s=>eligible(allById.get(s.id.slice(1)))) : [];
   const linkTo = (l,track) => l.chapter === chapter && track===path() ? '#L'+l.id : lessonUrl(l,track);
   const activeSection = () => sections.findLast(el => el.getBoundingClientRect().top <= Math.max(110,innerHeight*.33));
   const narrow = matchMedia('(max-width:1020px)');
@@ -603,7 +652,7 @@
     return {
       href:overview?'#start':indexUrl(),
       label:overview?'Lecture '+chapter.num:'Directory',
-      title:overview?'Chapter overview':paths[path()]?.title || 'Chapters',
+      title:overview?'Chapter overview':subjectFor(path())?.title || paths[path()]?.title || 'Chapters',
       illustration:bookIcon
     };
   }
@@ -787,7 +836,7 @@
           if(byId(a.hash.slice(1))?.closest('section.lesson[hidden]'))a.search='?path=all';
           continue;
         }
-        const target=allById.get(a.hash.match(/^#L(\d+)$/)?.[1]);
+        const target=allById.get(a.hash.match(/^#(?:L|sources-)(\d+)$/)?.[1]);
         if(target && eligible(target) && a.pathname.endsWith('/'+target.chapter.file))a.search=trackSearch(path());
         if(/\/(proof-lab|sources|readings)\.html$/.test(a.pathname))a.search=trackSearch(path());
       }
@@ -800,12 +849,14 @@
     trail.setAttribute('aria-label','Reading position');
     trail.innerHTML='<div class="rail"><a id="chapter-top"></a><span aria-hidden="true">/</span><span id="trail-title"></span><span id="short-title"></span><div class="step-links"><a id="prev-step">'+arrow+'</a><a id="next-step">'+arrow+'</a></div></div>';
     $('.wrap').before(trail);
-    $('#chapter-top').textContent='Chapter '+chapter.num;
+    const subject=subjectFor(path());
+    $('#chapter-top').textContent=subject?'Subject '+subject.num:'Chapter '+chapter.num;
     $('#chapter-top').href=folderUrl;
-    $('#chapter-top').title='Open chapter folder';
+    $('#chapter-top').title=subject?'Return to '+subject.title:'Open chapter folder';
     $('nav.side .crs').remove();
     $('nav.side .pn').replaceChildren(makeLink(chapter.pdf,'Chapter PDF'));
     const extra=$('nav.side .pn');
+    if(subject)extra.prepend(makeLink(indexUrl(),subject.title));
     if(paths[path()])extra.prepend(makeLink(indexUrl(),paths[path()].title));
     if(chapter.lessons.length!==sections.length)extra.append(makeLink(chapter.file+'?path=all','Full chapter'));
     $('.step-links').before(boardButton());
@@ -841,7 +892,7 @@
   if(kind==='reader' && chapter)initReader();
   if(kind==='lab')initProofToolbar();
   const library = (kind==='home'||kind==='catalog') && window.createCourseLibrary ?
-    window.createCourseLibrary({chapters,lessons,allById,lessonArt,lessonUrl,makeLink,fold,site,kind,path,read,write,eligible,rootHash,folderHash,paths,pathPicker}) : null;
+    window.createCourseLibrary({chapters,lessons,allById,lessonArt,lessonUrl,makeLink,fold,site,kind,path,read,write,eligible,rootHash,folderHash,paths,pathPicker,subjects}) : null;
   // Persist layout relative to a specific paragraph, so reopening a disclosure
   // or changing viewport size does not move the reader to a different lesson.
   const details = kind==='reader' ? $$('main details') : [];
@@ -857,6 +908,7 @@
     if (kind==='sources') state.sources={lecture:$('#lecture').value, query:$('#q').value};
     if (kind==='reader') {
       const section = activeSection();
+      state.sourcesAtEnd=true;
       state.open=details.flatMap((item,i)=>item.open?[i]:[]);
       if (section && scrollY>=section.offsetTop-140) {
         state.id=section.id.slice(1);
@@ -881,7 +933,7 @@
     if (restoring || document.visibilityState==='prerender') return;
     const state=capture();
     try { history.replaceState({...history.state,math199:state},''); } catch { /* May be disabled for file URLs. */ }
-    if (state.library && (!location.hash || /^#(all|starred|models|foundations|path-|folder-|foundations-|lecture-)/.test(location.hash))) {
+    if (state.library && (!location.hash || /^#(all|starred|models|foundations|subject|path-|folder-|foundations-|lecture-)/.test(location.hash))) {
       write(session,library.key(),state);
     } else if (state.folder) write(session,folderKey(),state);
     if (state.id) {
@@ -943,6 +995,25 @@
     }
     if (catalog && !browsing) catalog.restore(state?.folder);
     if (browsing && !isArrival && document.activeElement===document.body) library.focusPath();
+    // Old bookmarks recorded each reference disclosure as the second block.
+    // Translate those indices once so a saved proof still opens at the same line.
+    if(kind==='reader' && state && !state.sourcesAtEnd && Array.isArray(state.open)){
+      const wasOpen=new Set(state.open);
+      const original=[...details];
+      for(const section of $$('section.lesson')){
+        const refs=section.querySelector('.proof-sources');
+        const first=original.findIndex(d=>section.contains(d));
+        if(!refs || first<0)continue;
+        original.splice(original.indexOf(refs),1);
+        original.splice(first,0,refs);
+        if('L'+state.id===section.id && state.block>0){
+          const end=[...section.children].indexOf(refs);
+          if(state.block<=end)state.block=state.block===1?end:state.block-1;
+        }
+      }
+      state.open=details.flatMap((d,i)=>wasOpen.has(original.indexOf(d))?[i]:[]);
+      state.sourcesAtEnd=true;
+    }
     if (Array.isArray(state?.open)) {
       const expanded=new Set(state.open);
       details.forEach((d,i)=>d.open=expanded.has(i));

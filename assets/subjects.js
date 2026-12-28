@@ -1,0 +1,87 @@
+// The subject order is independent of the original, permanent lesson IDs.
+// Each web range [first, last] reuses the notes, whiteboards and citations.
+// A guide or supplement can instead give its own [label, title, destination].
+(() => {
+  const guide=(file,first,titles)=>titles.map((title,i)=>[
+    'G'+String(first+i+(file.startsWith('02-')?30:0)).padStart(2,'0'),title,'study-guide/sections/'+file+'.pdf#page='+(first+i+1)
+  ]);
+  const real=(first,...titles)=>guide('00-proofs-and-calculus',first,titles);
+  const linear=guide('02-linear-algebra-and-hilbert-spaces',1,[
+    'Vectors and simultaneous equations','Span, independence and bases',
+    'Linear maps and their matrices','Undoing and repeating a matrix',
+    'Eigenvectors and repeated updates','Perpendicular directions and least squares',
+    'Complex numbers as plane coordinates'
+  ]);
+  const info=(n,title)=>['I0'+n,title,'lectures/information-theory.html#I0'+n];
+  const mit='https://math.mit.edu/~kehle/files/Introduction_to_functional_analysis_18_102.pdf#page=';
+  window.studySubjects = [
+    {
+      slug:'real',title:'Real Analysis',art:'10',
+      question:'What does it mean to approach a limit?',
+      groups:[
+        ['Proofs and sets',real(1,'Reading a mathematical claim','Sets and intervals','Three ways to prove a claim','Functions and inverse images','Which sets can we list?')],
+        ['Limits and convergence',real(6,'Supremum, infimum and compactness','Limits and Cauchy sequences','How to combine limits','When an infinite sum has a value')],
+        ['Continuity, derivatives and integration',real(10,'Exponentials, logarithms and angles','Continuity and derivatives','What a derivative tells us','From rectangles to antiderivatives','Integrals and infinite intervals','How small is the error?')]
+      ],
+      reading:['MIT 18.102 · Topological and metric spaces',mit+'4']
+    },
+    {
+      slug:'linear',title:'Linear Algebra',art:'09',
+      question:'How do vectors and transformations describe structure?',
+      groups:[
+        ['Matrices and transformations',linear],
+        ['Vector spaces and inner products',[9,13]]
+      ],
+      reading:['Study guide · Linear algebra and Hilbert spaces','study-guide/sections/02-linear-algebra-and-hilbert-spaces.pdf']
+    },
+    {
+      slug:'measure',review:['31', '32'],title:'Measure Theory',art:'01',
+      question:'How do we assign size to complicated sets?',
+      groups:[
+        ['Measure and integration',[1,8]],['Construction and extension',[79,84]],
+        ['Product measures and iterated integrals',[85,89]],['Modes of convergence',[90,95]],
+        ['Signed measures and decomposition',[96,101]],['Differentiation and absolute continuity',[102,107]]
+      ],
+      reading:['MIT 18.102 · Measure theory and integration',mit+'24']
+    },
+    {
+      slug:'probability',review:['07', '14', '15'],title:'Probability Theory',art:'26',
+      question:'How do we describe uncertainty mathematically?',
+      groups:[['Random variables and distributions',[26,31]],['Convergence and conditional expectation',[32,34]]],
+      reading:['Stat 110 · Multinomial and Cauchy','https://junjiearaoxiong.github.io/stat110/html/lecture20']
+    },
+    {
+      slug:'information',title:'Information Theory',art:'29',
+      question:'How much uncertainty does a prediction remove?',
+      groups:[
+        ['Measuring uncertainty',[info(1,'Self-information and entropy'),info(2,'Conditional entropy and mutual information')]],
+        ['Learning a distribution',[info(3,'KL divergence and cross-entropy'),info(4,'From logits to log loss')]]
+      ],
+      reading:['Probability · Expectation, variance and sums','lectures/04-probability-and-distributions.html?path=subject-probability#L29']
+    },
+    {
+      slug:'functional',review:['07', '34', '98'],title:'Functional Analysis',art:'15',
+      question:'What happens when functions become vectors?',
+      groups:[['Hilbert spaces and projection',[14,16]],['Norms and optimization',[74,75]],['Banach spaces, duality and weak convergence',[108,113]]],
+      reading:['MIT 18.102 · Duality, Hilbert spaces and operators',mit+'42']
+    },
+    {
+      slug:'harmonic',review:['15', '16'],title:'Harmonic Analysis',art:'17',
+      question:'How can we decompose a function into simpler parts?',
+      groups:[['Fourier series',[17,19]],['Transforms, convolution and filters',[20,25]]],
+      reading:['Study guide · Fourier series and transforms','study-guide/sections/03-fourier-analysis.pdf']
+    },
+    {
+      slug:'stochastic',review:['23', '34'],title:'Stochastic Processes',art:'51',
+      question:'How does randomness evolve over time?',
+      groups:[['Martingales and stopping',[35,39]],['Markov chains and renewal',[40,50]],['Random walks and Brownian motion',[51,59]],['Jumps and harmonic functions',[60,66]],['Optional · Stochastic calculus',[67,73]]],
+      reading:['Study guide · Conditional expectation and martingales','study-guide/sections/05-conditional-expectation-and-martingales.pdf']
+    },
+    {
+      slug:'ai',review:['15', '31', '34'],title:'Mathematical Foundations of AI',art:'77',
+      question:'How do models learn functions from data?',
+      groups:[['Losses and optimization',[74,75]],['Kernels, approximation and embeddings',[76,78]]],
+      reading:['Information theory · From logits to log loss','lectures/information-theory.html#I04']
+    }
+  ];
+})();

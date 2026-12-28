@@ -214,7 +214,7 @@ nav.side .pn a:hover {text-decoration:underline}
 :is(.course-readings,.course-sources) h2 a:hover {color:var(--teal);text-decoration:underline}
 :is(.course-readings,.course-sources) section {gap:6%}
 :is(.course-readings,.course-sources) .kicker {font-weight:580}
-.reference-tabs {display:flex;gap:24px;padding-top:15px;border-bottom:1px solid var(--line);font:600 16px/1.35 var(--sans)}
+.reference-tabs {display:flex;align-items:center;gap:24px;padding-top:15px;border-bottom:1px solid var(--line);font:600 16px/1.35 var(--sans)}
 .reference-tabs a {padding-block:14px;color:var(--slate);text-decoration:none;border-bottom:3px solid transparent}
 .reference-tabs a[aria-current],.reference-tabs a:hover {color:var(--teal);border-color:var(--teal)}
 .course-sources header,.course-readings header {padding-top:28px}
@@ -499,3 +499,10 @@ html.with-trail .course-lab .plate {top:calc(var(--trail) + 16px)}
 @media(max-width:740px) {
   .path-picker .topic-guide {padding-inline:0;scroll-margin-top:185px}
 }
+
+/* Citations stay with the lesson and its exercises in reading and print order. */
+.course-reader section.lesson>details.proof-sources {border-top:1px solid var(--line);margin-top:34px;scroll-margin-top:66px}
+.course-reader .proof-sources>summary {font:530 24px/1.25 var(--serif);color:var(--navy);padding:14px 0;cursor:pointer}
+.course-reader .proof-sources>summary span {font:440 15px/1.3 var(--sans)}
+.course-reader .proof-sources>summary::marker {font-size:15px;color:var(--teal)}
+.course-reader .proof-sources .source-link {overflow-wrap:anywhere}

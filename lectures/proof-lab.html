@@ -246,15 +246,18 @@ table.stack{border-collapse:collapse;width:100%;font:17px/1.45 var(--serif)}.sta
 }
 @media print {#lab-list [data-jump],#start #lab-table tr::after {display:none}}
 </style>
+<script defer src="../assets/subjects.js"></script>
 <script defer src="../assets/course.js"></script></head><body class="course-lab" data-site="lab">
 <a class="skip-main" href="#main-content">Skip to content</a>
 <div class="course-bar"><div class="rail">
  <nav aria-label="Site" id="site-links">
-  <a data-page="home" href="../index.html#all">Chapters</a><a data-page="catalog" href="index.html#outline">Lessons</a><a data-page="lab" aria-current="page" href="proof-lab.html">Proof lab</a>
+  <a data-page="home" href="../index.html#subjects">Subjects</a><a data-page="catalog" href="index.html#outline">Lessons</a><a data-page="lab" aria-current="page" href="proof-lab.html">Proof lab</a>
  </nav>
  <details class="recent"><summary>More</summary>
   <div class="history-panel">
    <nav class="locations" aria-label="More links">
+    <a data-page="archive" href="../index.html#all">All chapters</a>
+    <a data-page="paths" href="../index.html#foundations">AI study paths</a>
     <a data-page="starred" href="../index.html#starred">Starred</a>
     <a data-page="models" href="../index.html#models">3D models</a>
     <a data-page="order" href="proof-lab.html#order">Study order</a>
@@ -8209,6 +8212,9 @@ for (const tx of TEXT) {
     <h3>Used here without proof</h3><dl class="words">${tx.given.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
     <h3>Check yourself</h3>${tx.checks.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
     <details class="paper"><summary>The whole proof in one piece</summary><p class="hint">Write your own version on paper first. Then compare.</p><ol>${tx.paper.map(p => `<li>${p}</li>`).join('')}</ol></details>
+    <section class="lab-sources"><h3>Related lesson sources</h3>
+      <p>${lessonIds.map(id => `<a data-match="${id}" href="${window.COURSE.lessons[id].web}#sources-${id}">Lesson ${id}</a>`).join(' · ')}</p>
+    </section>
     <div class="next"></div>`;
   host.append(el);
   const $ = q => el.querySelector(q), cv = $('canvas'), c = cv.getContext('2d'), dl = $('.read'); let whole = false;

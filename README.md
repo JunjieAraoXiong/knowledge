@@ -1,12 +1,20 @@
 # Our scholarly quest
 
-Notes on measure theory, probability and functional analysis for AI by **Junjie Xiong**.
+Notes on analysis, probability, information theory and the mathematics of AI by **Junjie Xiong**.
 
 **[Open the notes and whiteboard](https://junjiearaoxiong.github.io/measure-theory/)**
 
 ## Where to start
 
-Start with [measure and integration](https://junjiearaoxiong.github.io/measure-theory/#foundations-01). The same integral that gives the length of an interval gives the expected loss of a model. [Which math should I learn first?](https://junjiearaoxiong.github.io/measure-theory/#topics) connects open sets, Hilbert spaces, duality and spectral theory to questions in machine learning.
+[Subjects](https://junjiearaoxiong.github.io/measure-theory/#subjects) opens nine folders. Each folder starts with a question. Open a title to read the notes, or select PDF to jump to the corresponding page of a printed chapter.
+
+1. Study [real analysis](https://junjiearaoxiong.github.io/measure-theory/#subject-real) and [linear algebra](https://junjiearaoxiong.github.io/measure-theory/#subject-linear) together. The first gives us limits and the second gives us vectors.
+2. Use [measure theory](https://junjiearaoxiong.github.io/measure-theory/#subject-measure) to build an integral. [Probability](https://junjiearaoxiong.github.io/measure-theory/#subject-probability) turns it into an expectation. [Information theory](https://junjiearaoxiong.github.io/measure-theory/#subject-information) uses that expectation to measure uncertainty and prediction loss.
+3. Follow a question into [functional analysis](https://junjiearaoxiong.github.io/measure-theory/#subject-functional), [harmonic analysis](https://junjiearaoxiong.github.io/measure-theory/#subject-harmonic) or [stochastic processes](https://junjiearaoxiong.github.io/measure-theory/#subject-stochastic). These branches meet again in the [mathematical foundations of AI](https://junjiearaoxiong.github.io/measure-theory/#subject-ai).
+
+Numbers refer to the original notes. **G** marks a study guide PDF page and **I** marks the four new information theory lessons. Some folders share lessons, so the same number always opens the same material. [Which math should I learn first?](https://junjiearaoxiong.github.io/measure-theory/#topics) connects the branches to examples.
+
+## AI study paths
 
 Choose a question to see the relevant lessons in order, a whiteboard exercise and a reading. Previous and Next follow the selected path. You can switch paths without losing a lesson’s whiteboard.
 
@@ -21,7 +29,7 @@ Choose a question to see the relevant lessons in order, a whiteboard exercise an
 
 ## Finding your place
 
-[Chapters](https://junjiearaoxiong.github.io/measure-theory/) opens five folders with 31 starting lessons. [All chapters](https://junjiearaoxiong.github.io/measure-theory/#all) includes advanced measure theory and the optional stochastic calculus material. [Lessons](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html) lets you search by lesson number or topic, including terms such as “outer measure” and “外测度”.
+[AI paths](https://junjiearaoxiong.github.io/measure-theory/#foundations) opens five folders with 31 starting lessons and the six paths above. [All chapters](https://junjiearaoxiong.github.io/measure-theory/#all) retains the original chapter order, including optional stochastic calculus. [Lessons](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html#outline) lets you search by number, title or topic.
 
 **Contents** opens and closes the sidebar. On desktop, the browser remembers the setting. On a phone, tap the panel icon and choose a lesson. **More** holds your starred items, recent lessons, the study order and references.
 
@@ -78,6 +86,14 @@ The [reading list for Lectures 11 to 16](https://junjiearaoxiong.github.io/measu
 | [Study guide](study-guide/Math-199-Study-Guide.pdf) | A separate set of notes that starts from ordinary algebra, with its own lesson numbers ([sections](study-guide/#sections)) |
 | [Notes on stochastic calculus](full_lecture_stochastic_calculus.pdf) | Detailed derivations, from random walks to Itô's lemma |
 | [Python notebook](demo.ipynb) | Simulations of quadratic variation, random-walk scaling and geometric Brownian motion |
+
+## Editing lessons together
+
+Use the lesson ID to divide editing work. Folder numbers describe the reading order and can change. The subject list in [assets/subjects.js](assets/subjects.js) points to the original material, so an edit to a shared lesson appears in every subject that uses it.
+
+Keep **References** after the exercises and before navigation. In [lesson 07](https://junjiearaoxiong.github.io/measure-theory/lectures/01-measure-and-integration.html#sources-07), for example, `#step-07-1` links to `#ref-07-2` inside `#sources-07`. The return link goes back to that proof step. Preserve those IDs when revising the prose. Give the source, theorem or section and physical PDF page. Mark adaptations as **Course application**. Update the [source index](lectures/sources.html) when a PDF or locator changes.
+
+Run `python3 tools/check_references.py` from the repository root after merging edits. The offline check compares the numbered chapters with the source index and checks both directions of the citation links. It cannot check a remote PDF or decide whether a source proves a claim. Review the cited page itself for that. The four [information theory notes](lectures/information-theory.html#references) share a separate bibliography with lesson labels.
 
 ## Running the notebook
 
