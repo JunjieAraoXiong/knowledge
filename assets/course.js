@@ -28,7 +28,7 @@
   const byId = id => document.getElementById(id);
   const lessons = chapters.flatMap(c => c.lessons.map(l => ({...l, chapter:c})));
   const allById = new Map(lessons.map(l => [l.id,l]));
-  // Paths reuse the same chapters, anchors and whiteboards. A stage is a
+  // Paths reuse the same chapters and anchors. A stage is a
   // consecutive range within a chapter, with its own reason for studying it.
   const basics = [
     [1,8,'Build the integral from sets and learn when limits pass through it.'],
@@ -91,7 +91,7 @@
     routes.set(key,p.stages.flatMap(([from,to])=>lessons.filter(l=>+l.id>=from && +l.id<=to)));
   }
   // Subject folders can use the same lesson in different reading orders.
-  // Retain a single copy of its actual text, citations, exercises and board.
+  // Retain a single copy of its text, citations and exercises.
   const subjects=(window.studySubjects || []).map((entry,i)=>{
     const key='subject-'+entry.slug;
     const groups=entry.groups.map(([title,source])=>{
@@ -247,7 +247,7 @@
     }
     const practice=document.createElement('details');
     practice.className='path-practice';
-    practice.innerHTML='<summary>Try it on the whiteboard</summary><p></p><details><summary>Show solution</summary><p></p></details>';
+    practice.innerHTML='<summary>Try it yourself</summary><p></p><details><summary>Show solution</summary><p></p></details>';
     practice.querySelector('p').textContent=topic.exercise;
     practice.querySelector(':scope > details > p').textContent=topic.answer;
     const source=makeLink(topic.reading[1],topic.reading[0]+' ↗','path-reading');
@@ -273,57 +273,6 @@
       list.append(a);
     }
   }
-
-  // The writing surface is loaded only when someone asks to use it.
-  let boardAssets, dockBoard;
-  function loadBoard() {
-    if (!boardAssets) {
-      const root=kind==='home'?'assets/':'../assets/';
-      const style=document.createElement('link'), js=document.createElement('script');
-      style.rel='stylesheet';
-      style.href=root+'board.css';
-      js.src=root+'board.js';
-      const load=el=>new Promise((resolve,reject)=>{
-        el.onload=resolve;
-        el.onerror=reject;
-        document.head.append(el);
-      });
-      boardAssets=Promise.all([load(style),load(js)]).catch(error=>{
-        boardAssets=null;
-        style.remove();
-        js.remove();
-        throw error;
-      });
-    }
-    return boardAssets;
-  }
-  function boardButton() {
-    const b=document.createElement('button');
-    b.type='button';
-    b.className='open-board';
-    b.title='Whiteboard';
-    b.setAttribute('aria-label','Whiteboard');
-    b.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M14 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8"/><path d="m9 15 1-4 8-8a2.1 2.1 0 0 1 3 3l-8 8Z"/></svg><span>Whiteboard</span>';
-    b.addEventListener('click',async()=>{
-      if(b.hasAttribute('aria-busy')) return;
-      let lesson=kind==='reader' && allById.get(activeSection()?.id.slice(1));
-      if(kind==='information'){
-        const section=byId(b.dataset.prompt) || $$('section[id^="I0"]').findLast(el=>el.getBoundingClientRect().top<innerHeight/3);
-        if(section)lesson={id:section.id,title:section.querySelector('h2').textContent};
-      }
-      const board=lesson ? {id:lesson.id,title:lesson.title} : {id:'blank',title:'Scratch paper'};
-      b.setAttribute('aria-busy','true');
-      try {
-        await loadBoard();
-        window.openMathBoard({...board,layout:dockBoard});
-      } catch (error) {
-        console.error(error);
-        alert('The whiteboard could not open. Check your connection and try again.');
-      } finally { b.removeAttribute('aria-busy'); }
-    });
-    return b;
-  }
-  if(kind!=='reader') $('.recent').before(boardButton());
 
   // One small, shared menu. Keep legacy route URLs working without route tabs.
   function setPathLinks() {
@@ -717,7 +666,7 @@
       const landing=lab && !$('#start').hidden;
       trail.hidden=landing;
       document.documentElement.classList.toggle('with-trail',!landing);
-      display(!landing&&!narrow.matches&&preferred&&!side.parentElement.dataset.board);
+      display(!landing&&!narrow.matches&&preferred);
       if(lab){
         const title=$('.view:not([hidden]) h2')?.textContent;
         $('#trail-title').textContent=title||'';
@@ -744,18 +693,8 @@
       if(!lab)updateTrail();
       queueSave();
     }
-    dockBoard=position=>{
-      const wrap=side.parentElement;
-      keepPlace(()=>{
-        if(position)wrap.dataset.board=position;
-        else delete wrap.dataset.board;
-        sync();
-      });
-    };
     button.addEventListener('click',()=>{
       const open=side.hidden;
-      const closeBoard=$('#math-board [data-tool="close"]');
-      if(closeBoard)closeBoard.click();
       if(narrow.matches){display(open);return;}
       keepPlace(()=>display(open));
       preferred=open;
@@ -788,14 +727,6 @@
     trail.innerHTML='<div class="rail"><a id="proof-index" href="#start">Proof lab</a><span aria-hidden="true">/</span><span id="trail-title"></span></div>';
     $('.wrap').before(trail);
     setupContents(trail);
-    const relocate=()=>{
-      const board=$('.open-board');
-      if(trail.hidden)more.before(board);
-      else trail.querySelector('.rail').append(board);
-    };
-    relocate();
-    addEventListener('popstate',relocate);
-    addEventListener('hashchange',relocate);
   }
   function updateTrail() {
     const el=activeSection();
@@ -806,9 +737,6 @@
     const label = $('#trail-title');
     label.textContent=lesson?'Lesson '+id+' · '+lesson.title:chapter.title;
     label.title=label.textContent;
-    const board=$('.open-board');
-    board.title=lesson?'Whiteboard for lesson '+id:'Whiteboard';
-    board.setAttribute('aria-label',board.title);
     for (const [a,delta] of [[$('#prev-step'),-1],[$('#next-step'),1]]) {
       const d=destination(lesson,delta);
       a.href=d.href;
@@ -864,7 +792,6 @@
     if(paths[path()])extra.prepend(makeLink(indexUrl(),paths[path()].title));
     if(chapter.lessons.length!==sections.length)extra.append(makeLink(chapter.file+'?path=all','Full chapter'));
     if(!extra.childElementCount)extra.remove();
-    $('.step-links').before(boardButton());
     setupContents(trail);
     const actions=document.createElement('div');
     actions.className='actions';

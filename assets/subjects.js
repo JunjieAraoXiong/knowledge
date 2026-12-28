@@ -1,5 +1,5 @@
 // The subject order is independent of the original, permanent lesson IDs.
-// Each web range [first, last] reuses the notes, whiteboards and citations.
+// Each web range [first, last] reuses the notes and citations.
 // A guide or supplement can instead give its own [label, title, destination].
 (() => {
   const guide=(file,first,titles)=>titles.map((title,i)=>[

@@ -294,7 +294,7 @@ nav.side .pn a:hover {text-decoration:underline}
   ::view-transition-group(*),::view-transition-new(*),::view-transition-old(*) {animation:none!important}
 }
 @media print {
-  .open-board,.step-links,.chapter-art {display:none}
+  .step-links,.chapter-art {display:none}
 }
 /* Proof lab */
 html.proof-turn {overflow-anchor:none}
@@ -356,21 +356,12 @@ html.proof-turn {overflow-anchor:none}
   #outline-content .finder {flex-basis:auto}
 }
 
-/* Whiteboard stays optional and out of the reading column. */
-.open-board {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:40px;min-height:40px;padding:6px;background:transparent;border:0;border-radius:9px;color:var(--teal);font:560 16px/1.2 var(--sans);cursor:pointer}
-.open-board:hover {background:var(--tint)}
-.open-board[aria-busy] {cursor:progress}
-.course-bar .open-board {margin-left:auto}
-.course-bar .open-board+.recent {margin-left:0}
 @media print {
-  .open-board {display:none}
   #outline-content .lecs>li>div {position:static}
 }
 
 /* Shared lesson and proof contents. The toggle is outside the collapsing column. */
 .trail[hidden],.has-contents nav.side[hidden],.has-contents .side summary {display:none!important}
-.trail .open-board {flex:none;margin-left:auto}
-.trail .step-links {margin-left:0}
 .trail .rail {min-height:52px;gap:12px}
 :root {--trail:53px}
 #contents-toggle {
@@ -401,9 +392,6 @@ html.with-trail .course-lab .plate {top:calc(var(--trail) + 16px)}
   .course-lab .wrap.contents-closed main {max-width:1120px}
   html:not(.with-trail) .course-lab .wrap main {max-width:1000px}
 }
-@media(max-width:1120px){
-  .open-board span {display:none}
-}
 @media(max-width:1020px){
   .has-contents .wrap {display:block}
   .has-contents .wrap nav.side {
@@ -430,14 +418,10 @@ html.with-trail .course-lab .plate {top:calc(var(--trail) + 16px)}
   .trail .rail {gap:8px}
   .course-reader #trail-title {display:none}
   #short-title {display:block}
-  .trail .open-board {min-width:36px}
-  .course-bar .rail:has(.open-board) {gap:12px}
   .course-bar a {white-space:nowrap}
 }
 @media(max-width:420px) {
-  .course-bar .rail:has(.open-board) {gap:6px}
   .trail .rail {gap:6px;font-size:14px}
-  .course-bar .open-board {min-width:35px;padding:4px}
   .step-links>a {width:36px}
   .history-panel {max-height:calc(100dvh - 80px)}
 }
@@ -448,7 +432,6 @@ html.with-trail .course-lab .plate {top:calc(var(--trail) + 16px)}
   .recent summary {gap:5px}
   .trail .rail {font-size:13px;gap:4px}
   .step-links>a {width:31px}
-  .trail .open-board {min-width:32px}
 }
 @media print {
   .has-contents .wrap {display:block}

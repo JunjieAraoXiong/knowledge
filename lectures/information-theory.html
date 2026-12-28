@@ -30,8 +30,6 @@ h3 {color:var(--teal-deep);font-size:18px;margin:20px 0 4px}
 .exercise p {font:400 17px/1.5 var(--serif);margin:0}
 .exercise summary {display:list-item;cursor:pointer;color:var(--teal);width:fit-content;padding:10px 0}
 .exercise summary:hover {text-decoration:underline}
-.exercise button {border:none;background:none;color:var(--teal);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:10px 0}
-.exercise button:hover {color:var(--rust)}
 .exercise details {margin-top:3px}
 figure {margin:24px 0 0;max-width:360px}
 figcaption {font-weight:440;color:var(--slate);margin-top:8px}
@@ -66,7 +64,7 @@ footer {border-top:1px solid var(--line);justify-content:space-between;padding:2
   .jump a {font-size:15px;gap:6px}
   .formula {font-size:1em;padding-left:10px}
 }
-@media print {section {display:block}h2,h3 {break-after:avoid}.exercise,figure,.control {break-inside:avoid}.jump,.exercise button {display:none}}
+@media print {section {display:block}h2,h3 {break-after:avoid}.exercise,figure,.control {break-inside:avoid}.jump {display:none}}
 </style><link rel="stylesheet" href="../assets/course.css">
 <script defer src="../assets/subjects.js"></script>
 <script defer src="../assets/course.js"></script></head><body class="course-readings course-information" data-site="information">
@@ -126,7 +124,7 @@ footer {border-top:1px solid var(--line);justify-content:space-between;padding:2
 ≈ ¾ × 0.415 + ¼ × 2 ≈ <strong>0.811 bits</strong>.</p>
 <p>Throughout these notes the set of outcomes is finite. A zero-probability outcome contributes zero to the average, using the limit of <i>p</i> log₂ <i>p</i> as <i>p</i> decreases to zero.</p>
 <div class="exercise">
-<h3>On the whiteboard</h3>
+<h3>Try it yourself</h3>
 <p>Replace the four endings with four different words, all equally likely. Find the entropy. What if all four endings are identical?</p>
 <details><summary>Show solution</summary><p>Each distinct word has probability ¼ and surprise 2, so the average is 2 bits. With a single possible word the probability is 1 and −log₂ 1 = 0. There is no uncertainty left.</p></details>
 </div>
@@ -155,7 +153,7 @@ footer {border-top:1px solid var(--line);justify-content:space-between;padding:2
 <p class="formula"><i>I</i>(<i>X</i> ; <i>Y</i>) = <i>H</i>(<i>Y</i>) − <i>H</i>(<i>Y</i> | <i>X</i>) ≈ <strong>0.189 bits</strong>.</p>
 <p>Why is it mutual? The joint probability is <i>p</i>(<i>x</i>, <i>y</i>) = <i>p</i>(<i>x</i>) <i>p</i>(<i>y</i> | <i>x</i>) for positive-probability rows. Take negative logs and average. The joint entropy becomes <i>H</i>(<i>X</i>, <i>Y</i>) = <i>H</i>(<i>X</i>) + <i>H</i>(<i>Y</i> | <i>X</i>). Substitution gives <i>H</i>(<i>X</i>) + <i>H</i>(<i>Y</i>) − <i>H</i>(<i>X</i>, <i>Y</i>), unchanged when we swap the two words.</p>
 <div class="exercise">
-<h3>On the whiteboard</h3>
+<h3>Try it yourself</h3>
 <p>Keep the first words equally likely. What is the mutual information if both rows contain two teas and two coffees? What if every hot drink is tea and every iced drink is coffee?</p>
 <details><summary>Show solution</summary><p>Both tables keep the ending balanced, so its entropy stays at 1 bit. In the first table each row still has entropy 1, giving 1 − 1 = 0 bits. In the second, each row has a certain ending, giving 1 − 0 = 1 bit.</p></details>
 </div>
@@ -199,7 +197,7 @@ footer {border-top:1px solid var(--line);justify-content:space-between;padding:2
 <p class="formula">(ln 2) <i>D</i><sub>KL</sub>(<i>p</i> ‖ <i>q</i>) ≥ 1 − ∑<sub>y ∶ p(y)&gt;0</sub> <i>q</i>(<i>y</i>) ≥ 0.</p>
 <p>The factor ln 2 appears because log₂ <i>t</i> = ln <i>t</i> / ln 2. Equality requires <i>q</i> = <i>p</i>. Matching the true probabilities minimizes the average score.</p>
 <div class="exercise">
-<h3>On the whiteboard</h3>
+<h3>Try it yourself</h3>
 <p>For the 50–50 model, calculate the excess loss over the best model. Why does the answer match I02?</p>
 <details><summary>Show solution</summary><p>The excess is 1 − 0.811 ≈ 0.189 bits. The 50–50 model ignores the first word and uses the overall frequencies. The two conditional rows are mirror images, so this row has exactly the same gain as their average.</p></details>
 </div>
@@ -230,7 +228,7 @@ footer {border-top:1px solid var(--line);justify-content:space-between;padding:2
 <p class="formula">∂ℓ / ∂<i>z</i><sub>j</sub> = <i>q</i><sub>j</sub> − 1{<i>j</i> = <i>y</i>}.</p>
 <p>For a coffee observation the two derivatives are (¾, −¾). A gradient descent step on these logits lowers the tea score and raises the coffee score.</p>
 <div class="exercise">
-<h3>On the whiteboard</h3>
+<h3>Try it yourself</h3>
 <p>Work out the derivatives when the word is tea. Now average the two gradient vectors in the true 3-to-1 proportions. Why can individual training examples still have nonzero gradients?</p>
 <details><summary>Show solution</summary><p>Tea gives (−¼, ¼). The average is ¾(−¼, ¼) + ¼(¾, −¾) = (0, 0). Each word pushes toward itself. The pushes cancel on average because the model already matches the distribution.</p></details>
 </div>
@@ -271,21 +269,6 @@ footer {border-top:1px solid var(--line);justify-content:space-between;padding:2
   window.addEventListener('pageshow',update);
   update();
   slider.closest('.control').hidden=false;
-  document.addEventListener('DOMContentLoaded',()=>{
-    const board = document.querySelector('.course-bar .open-board');
-    if (!board) return;
-    for (const task of document.querySelectorAll('.exercise')) {
-      const button=document.createElement('button');
-      button.type='button';
-      button.textContent='Open whiteboard';
-      button.addEventListener('click',()=>{
-        board.dataset.prompt=task.closest('section').id;
-        board.click();
-        delete board.dataset.prompt;
-      });
-      task.append(button);
-    }
-  });
 })();
 </script>
 </body></html>

@@ -2,7 +2,7 @@
 
 Notes on analysis, probability, information theory and the mathematics of AI by **Junjie Xiong**.
 
-**[Open the notes and whiteboard](https://junjiearaoxiong.github.io/measure-theory/)**
+**[Open the notes](https://junjiearaoxiong.github.io/measure-theory/)**
 
 ## Where to start
 
@@ -16,7 +16,7 @@ Numbers refer to the original notes. **G** marks a study guide PDF page and **I*
 
 ## AI study paths
 
-Choose a question to see the relevant lessons in order, a whiteboard exercise and a reading. Previous and Next follow the selected path. You can switch paths without losing a lesson’s whiteboard.
+Choose a question to see the relevant lessons in order, a practice problem and a reading. Previous and Next follow the selected path.
 
 | Question | Study path |
 | --- | --- |
@@ -35,11 +35,7 @@ Choose a question to see the relevant lessons in order, a whiteboard exercise an
 
 [Proof lab](https://junjiearaoxiong.github.io/measure-theory/lectures/proof-lab.html) starts with five proofs about integration, projection and prediction. Select a proof to work through a numerical example or jump to the interactive steps. [All proofs](https://junjiearaoxiong.github.io/measure-theory/lectures/proof-lab.html?path=all#start) opens all eleven.
 
-## Whiteboard
-
-Select the pencil to draw or type alongside a lesson. Each lesson has its own board. The home page and lesson index share a separate sheet of scratch paper. Use the download button to save a PNG.
-
-The site saves boards, stars and recent lessons in this browser when local storage is available. They stay on this device. Clearing site data removes them.
+When local storage is available, this browser remembers your starred items and recent lessons. Clearing site data removes them.
 
 ## All chapters
 
