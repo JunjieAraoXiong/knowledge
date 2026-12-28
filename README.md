@@ -6,7 +6,7 @@ Notes on analysis, probability, information theory and the mathematics of AI by 
 
 ## Where to start
 
-[Subjects](https://junjiearaoxiong.github.io/measure-theory/#subjects) opens nine folders. Each folder starts with a question. Open a title to read the notes, or select PDF to jump to the corresponding page of a printed chapter.
+[Subjects](https://junjiearaoxiong.github.io/measure-theory/#subjects) opens nine folders. Choose a folder from the tree on the left or from the icons on the right. On a phone, tap the panel button to open the tree. Each subject starts with a question and a list of lessons.
 
 1. Study [real analysis](https://junjiearaoxiong.github.io/measure-theory/#subject-real) and [linear algebra](https://junjiearaoxiong.github.io/measure-theory/#subject-linear) together. The first gives us limits and the second gives us vectors.
 2. Use [measure theory](https://junjiearaoxiong.github.io/measure-theory/#subject-measure) to build an integral. [Probability](https://junjiearaoxiong.github.io/measure-theory/#subject-probability) turns it into an expectation. [Information theory](https://junjiearaoxiong.github.io/measure-theory/#subject-information) uses that expectation to measure uncertainty and prediction loss.
@@ -49,30 +49,26 @@ There are sixteen lectures with 113 lessons. Each lesson has the text, an intera
 
 Follow the same continuous functions from the [uniform limit proof](https://junjiearaoxiong.github.io/measure-theory/lectures/02-vector-spaces-and-hilbert-geometry.html#banach) to an [interactive comparison of two norms](https://junjiearaoxiong.github.io/measure-theory/lectures/10-lp-and-hilbert-spaces-for-ai.html#ramps).
 
-| | Lecture | Lessons | Interactive | Print |
-| --- | --- | --- | --- | --- |
-| 1 | Measure and integration | 01 to 08 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/01-measure-and-integration.html) | [PDF](lectures/pdf/lecture-01-measure-and-integration.pdf) |
-| 2 | Vector spaces and Hilbert geometry | 09 to 16 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/02-vector-spaces-and-hilbert-geometry.html) | [PDF](lectures/pdf/lecture-02-vector-spaces-and-hilbert-geometry.pdf) |
-| 3 | Fourier series and transforms | 17 to 25 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/03-fourier-series-and-transforms.html) | [PDF](lectures/pdf/lecture-03-fourier-series-and-transforms.pdf) |
-| 4 | Probability and distributions | 26 to 31 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/04-probability-and-distributions.html) | [PDF](lectures/pdf/lecture-04-probability-and-distributions.pdf) |
-| 5 | Conditional expectation and martingales | 32 to 39 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/05-conditional-expectation-and-martingales.html) | [PDF](lectures/pdf/lecture-05-conditional-expectation-and-martingales.pdf) |
-| 6 | Markov chains, stopping and renewal | 40 to 50 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/06-markov-chains-stopping-and-renewal.html) | [PDF](lectures/pdf/lecture-06-markov-chains-stopping-and-renewal.pdf) |
-| 7 | Random walks and Brownian motion | 51 to 59 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/07-random-walks-and-brownian-motion.html) | [PDF](lectures/pdf/lecture-07-random-walks-and-brownian-motion.pdf) |
-| 8 | Jump processes and harmonic functions | 60 to 66 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/08-jump-processes-and-harmonic-functions.html) | [PDF](lectures/pdf/lecture-08-jump-processes-and-harmonic-functions.pdf) |
-| 9 | Itô calculus | 67 to 73 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/09-ito-calculus.html) | [PDF](lectures/pdf/lecture-09-ito-calculus.pdf) |
-| 10 | Lᵖ and Hilbert spaces for AI | 74 to 78 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/10-lp-and-hilbert-spaces-for-ai.html) | [PDF](lectures/pdf/lecture-10-lp-and-hilbert-spaces-for-ai.pdf) |
-| 11 | Construction and extension of measures | 79 to 84 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/11-construction-and-extension-of-measures.html) | [PDF](lectures/pdf/lecture-11-construction-and-extension-of-measures.pdf) |
-| 12 | Product measures and iterated integration | 85 to 89 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/12-product-measures-and-iterated-integration.html) | [PDF](lectures/pdf/lecture-12-product-measures-and-iterated-integration.pdf) |
-| 13 | Modes of convergence | 90 to 95 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/13-modes-of-convergence.html) | [PDF](lectures/pdf/lecture-13-modes-of-convergence.pdf) |
-| 14 | Signed measures and decomposition | 96 to 101 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/14-signed-measures-and-decomposition.html) | [PDF](lectures/pdf/lecture-14-signed-measures-and-decomposition.pdf) |
-| 15 | Differentiation and absolute continuity | 102 to 107 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/15-differentiation-and-absolute-continuity.html) | [PDF](lectures/pdf/lecture-15-differentiation-and-absolute-continuity.pdf) |
-| 16 | Advanced Lᵖ spaces and duality | 108 to 113 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/16-advanced-lp-spaces-and-duality.html) | [PDF](lectures/pdf/lecture-16-advanced-lp-spaces-and-duality.pdf) |
-
-The web pages and the PDFs have the same exercises and solutions. The web pages explain the material in more detail.
+| | Lecture | Lessons | Interactive |
+| --- | --- | --- | --- |
+| 1 | Measure and integration | 01 to 08 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/01-measure-and-integration.html) |
+| 2 | Vector spaces and Hilbert geometry | 09 to 16 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/02-vector-spaces-and-hilbert-geometry.html) |
+| 3 | Fourier series and transforms | 17 to 25 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/03-fourier-series-and-transforms.html) |
+| 4 | Probability and distributions | 26 to 31 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/04-probability-and-distributions.html) |
+| 5 | Conditional expectation and martingales | 32 to 39 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/05-conditional-expectation-and-martingales.html) |
+| 6 | Markov chains, stopping and renewal | 40 to 50 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/06-markov-chains-stopping-and-renewal.html) |
+| 7 | Random walks and Brownian motion | 51 to 59 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/07-random-walks-and-brownian-motion.html) |
+| 8 | Jump processes and harmonic functions | 60 to 66 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/08-jump-processes-and-harmonic-functions.html) |
+| 9 | Itô calculus | 67 to 73 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/09-ito-calculus.html) |
+| 10 | Lᵖ and Hilbert spaces for AI | 74 to 78 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/10-lp-and-hilbert-spaces-for-ai.html) |
+| 11 | Construction and extension of measures | 79 to 84 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/11-construction-and-extension-of-measures.html) |
+| 12 | Product measures and iterated integration | 85 to 89 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/12-product-measures-and-iterated-integration.html) |
+| 13 | Modes of convergence | 90 to 95 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/13-modes-of-convergence.html) |
+| 14 | Signed measures and decomposition | 96 to 101 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/14-signed-measures-and-decomposition.html) |
+| 15 | Differentiation and absolute continuity | 102 to 107 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/15-differentiation-and-absolute-continuity.html) |
+| 16 | Advanced Lᵖ spaces and duality | 108 to 113 | [Open](https://junjiearaoxiong.github.io/measure-theory/lectures/16-advanced-lp-spaces-and-duality.html) |
 
 ### From extension to duality
-
-[Download Lectures 11 to 16 in one PDF](lectures/pdf/measure-theory-11-16.pdf) with a clickable contents page and bookmarks for every lesson.
 
 For a proof of why a distribution function determines a law, go from lesson 31 to lessons 79 and 84. For the change of order in lesson 08, work through lessons 85 to 89. The Cantor distribution in lesson 101 connects the decomposition in lesson 100 to the differentiation argument in lesson 106. Lessons 108 to 113 supply proofs for the norm and duality results in lessons 74 and 75.
 

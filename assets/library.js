@@ -301,7 +301,6 @@ window.createCourseLibrary = function({
     book:'M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1ZM12 6v14',
     proof:'M9 3h6M10 3v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M7 14h10',
     cube:'M12 2l9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10',
-    download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
     close:'M6 6l12 12M6 18 18 6'
   };
   const icon = name=>'<svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[name]+'"/></svg>';
@@ -368,7 +367,7 @@ window.createCourseLibrary = function({
     '<div class="browser-pane">'+
      '<div class="file-bar">'+
       '<nav aria-label="Folder path" class="file-path"><a href="#all" id="folder-up" aria-label="Up to all chapters" title="Up one level">'+icon('up')+'</a><span class="crumbs"></span></nav>'+
-      '<div class="file-search">'+icon('magnify')+'<input type="search" aria-label="Search lessons and chapters" id="file-search" autocomplete="off"><button type="button" id="clear-files" aria-label="Clear search">'+icon('close')+'</button></div>'+
+      '<div class="file-search">'+icon('magnify')+'<input type="search" aria-label="Search subjects, chapters and lessons" id="file-search" autocomplete="off"><button type="button" id="clear-files" aria-label="Clear search">'+icon('close')+'</button></div>'+
       '<div class="file-modes" role="group" aria-label="Layout"><button type="button" data-view="grid" title="Grid view" aria-label="Grid view">'+icon('grid')+'</button><button type="button" data-view="list" title="List view" aria-label="List view">'+icon('list')+'</button></div>'+
      '</div>'+
      '<div id="chapter-heading"></div>'+
@@ -419,6 +418,139 @@ window.createCourseLibrary = function({
     const id=directory();
     return 'math199-library-v1:'+(id?path()+'-'+id:['#models','#starred'].includes(location.hash)?location.hash:root());
   }
+  // Both views use the same hashes, so Back, deep links and either pane
+  // always select the same directory. The drawer reuses the desktop tree.
+  function createTree(){
+    const narrow=matchMedia('(max-width:960px)');
+    const key='math199-folder-tree';
+    let expanded=read(local,key)!==false;
+    const tree=part('nav','folder-tree');
+    tree.id='folder-tree';
+    tree.setAttribute('aria-label','Folder tree');
+    const drawer=part('dialog','tree-drawer');
+    drawer.setAttribute('aria-label','Folders');
+    const header=part('div','tree-top');
+    const homeLink=makeLink('#subjects','~/notes');
+    homeLink.title='All subjects';
+    const button=(label,svg)=>{
+      const b=part('button');
+      b.type='button';
+      b.setAttribute('aria-label',label);
+      b.title=label;
+      b.innerHTML=svg;
+      return b;
+    };
+    const panel='<svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" fill="none" stroke-width="1.65" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16M5 8h1.6M5 11h1.6"/></svg>';
+    const show=button('Show folders',panel), hide=button('Hide folders',panel);
+    show.className='tree-show';
+    show.setAttribute('aria-controls',tree.id);
+    header.append(homeLink,hide);
+    tree.append(header);
+    const branches=[];
+    function branch(name,url,entries){
+      const row=part('div','tree-branch');
+      const rootLink=makeLink(url,name+'/');
+      const nodes=part('div','tree-children');
+      nodes.id='folders-'+name;
+      const toggle=button('Expand '+name,icon('chevron'));
+      toggle.setAttribute('aria-controls',nodes.id);
+      const open=visible=>{
+        nodes.hidden=!visible;
+        toggle.setAttribute('aria-expanded',String(visible));
+        toggle.setAttribute('aria-label',(visible?'Collapse ':'Expand ')+name);
+        toggle.title=toggle.getAttribute('aria-label');
+      };
+      open(name==='subjects');
+      toggle.onclick=()=>open(nodes.hidden);
+      row.append(toggle,rootLink);
+      for(const [href,label,num,title] of entries){
+        const a=makeLink(href,'');
+        if(num)a.append(part('span','tree-no',num));
+        a.append(part('span','tree-name',label));
+        a.title=title;
+        a.setAttribute('aria-label',num?num+' '+title:title);
+        nodes.append(a);
+      }
+      tree.append(row,nodes);
+      branches.push({nodes,open,rootLink});
+    }
+    const slug=s=>s.toLowerCase().replaceAll(' ','-');
+    // Keep names short enough for one line. The right pane shows full titles.
+    const chapterNames={
+      '01':'measure-integrals','02':'hilbert-geometry','03':'fourier-analysis','04':'distributions',
+      '05':'martingales','06':'markov-chains','07':'brownian-motion','08':'jump-processes',
+      '09':'itô-calculus','10':'lp-hilbert-ai','11':'measure-extension','12':'product-measures',
+      '13':'convergence','14':'signed-measures','15':'differentiation','16':'lp-duality'
+    };
+    branch('subjects','#subjects',subjects.map(s=>['#'+s.key,slug(s.slug==='ai'?'Math for AI':s.title),s.num,s.title]));
+    branch('ai-paths','#foundations',Object.entries(paths).map(([k,p])=>[rootHash(k),k==='shift'?'distribution-shift':k,null,p.title]));
+    branch('chapters','#all',chapters.map(c=>['#folder-'+c.num,chapterNames[c.num]||slug(c.title),c.num,c.title]));
+    const saved=makeLink('#starred','starred/','tree-saved');
+    saved.insertAdjacentHTML('afterbegin',icon('star'));
+    tree.append(saved);
+    shell.prepend(drawer);
+    files.querySelector('.file-bar').prepend(show);
+
+    function revealSelection(){
+      if(tree.hidden || (narrow.matches && !drawer.open))return;
+      const current=tree.querySelector('[aria-current]');
+      if(!current || !current.offsetHeight)return;
+      const offset=current.getBoundingClientRect().top-tree.getBoundingClientRect().top;
+      if(offset<header.offsetHeight || offset+current.offsetHeight>tree.clientHeight)
+        tree.scrollTop+=offset-tree.clientHeight/2;
+    }
+    function layout(){
+      if(drawer.open)drawer.close();
+      const visible=!narrow.matches && expanded;
+      if(narrow.matches)drawer.append(tree);
+      else shell.prepend(tree);
+      tree.hidden=!narrow.matches && !visible;
+      shell.classList.toggle('with-tree',visible);
+      show.hidden=visible;
+      show.setAttribute('aria-expanded',String(visible));
+      revealSelection();
+    }
+    show.onclick=()=>{
+      if(narrow.matches){
+        drawer.showModal();
+        revealSelection();
+        show.setAttribute('aria-expanded','true');
+      }else{
+        expanded=true;
+        write(local,key,true);
+        layout();
+        hide.focus({preventScroll:true});
+      }
+    };
+    hide.onclick=()=>{
+      if(drawer.open){drawer.close();return;}
+      expanded=false;
+      write(local,key,false);
+      layout();
+      show.focus({preventScroll:true});
+    };
+    drawer.addEventListener('close',()=>{if(narrow.matches)show.setAttribute('aria-expanded','false');});
+    drawer.addEventListener('click',e=>{if(e.target===drawer || e.target.closest('a'))drawer.close();});
+    narrow.addEventListener('change',layout);
+    layout();
+    let selected='';
+    return ()=>{
+      const here=subject?'#'+subject.key:chapter && path()==='all'?'#folder-'+chapter.num:place;
+      tree.querySelectorAll('[aria-current]').forEach(a=>a.removeAttribute('aria-current'));
+      const current=[...tree.querySelectorAll('a')].find(a=>a!==homeLink && a.hash===here);
+      current?.setAttribute('aria-current','page');
+      for(const group of branches){
+        const active=group.nodes.contains(current) || group.rootLink===current;
+        group.rootLink.classList.toggle('in-path',active);
+        if(active && selected!==here)group.open(true);
+      }
+      selected=here;
+      revealSelection();
+    };
+  }
+  const syncTree=createTree();
+
+
   function renderPath(){
     const crumbs=$('.crumbs');
     shell.classList.toggle('inside-chapter',!!chapter||!!subject);
@@ -449,26 +581,21 @@ window.createCourseLibrary = function({
     const title=$('#chapter-heading');
     title.replaceChildren();
     if(subject){
-      const stamp=part('div','folder-stamp');
-      stamp.innerHTML=folderArt(subject);
       const copy=part('div','chapter-copy');
       copy.append(part('h1',null,subject.title),part('p',null,subject.question));
-      title.append(stamp,copy);
+      title.append(copy);
     } else if(chapter){
       const copy=part('div','chapter-copy');
       copy.append(part('h1',null,chapter.title));
       const actions=part('div','folder-actions');
       const link=makeLink(base+chapter.file+'?path='+path(),'Overview');
       link.insertAdjacentHTML('afterbegin',icon('book'));
-      const pdf=makeLink(base+chapter.pdf,'PDF');
-      pdf.insertAdjacentHTML('afterbegin',icon('download'));
-      pdf.setAttribute('aria-label','Download Lecture '+chapter.num+' PDF');
-      actions.append(link,pdf);
+      actions.append(link);
       const stamp=part('div','folder-stamp');
       stamp.innerHTML=folderArt(chapter);
       title.append(stamp,copy,actions);
     }
-    field.placeholder=subject?'Search this subject':onShelf()?'Search subjects and lessons':chapter?'Search this chapter':place==='#models'?'Search models':place==='#starred'?'Search starred':'Search lessons';
+    field.placeholder=subject?'Search this subject':onShelf()?'Search notes':chapter?'Search this chapter':place==='#models'?'Search models':place==='#starred'?'Search starred':'Search lessons';
   }
   function star(key,title) {
     const b=part('button','file-star');
@@ -513,12 +640,6 @@ window.createCourseLibrary = function({
     if(!model)row.append(star('l'+l.id,'lesson '+l.id));
     return row;
   }
-  // Use original chapter offsets, even when a subject starts midway through a PDF.
-  function printLink(l){
-    const i=l.chapter.lessons.findIndex(entry=>entry.id===l.id);
-    const page=l.chapter.num==='09'?[2,4,6,10,12,15,17][i]:2+2*i;
-    return base+l.chapter.pdf+'#page='+page;
-  }
   function subjectRow(l){
     const li=part('li','subject-row');
     const href=l.url?localUrl(l.url):lessonUrl(l,subject.key);
@@ -526,10 +647,9 @@ window.createCourseLibrary = function({
     link.dataset.l=l.id;
     link.append(part('span','subject-number',l.id),part('span',null,l.title));
     li.append(link);
-    if(l.chapter || l.url.includes('.pdf')){
-      const pdf=makeLink(l.chapter?printLink(l):href,'PDF','row-pdf');
-      pdf.setAttribute('aria-label',l.title+' PDF');
-      li.append(pdf);
+    if(l.url?.includes('.pdf')){
+      link.title='Open the study guide at this lesson (PDF)';
+      link.setAttribute('aria-label',l.id+' '+l.title+' (PDF)');
     }
     if(l.chapter)li.append(star('l'+l.id,'lesson '+l.id));
     return li;
@@ -636,6 +756,8 @@ window.createCourseLibrary = function({
     items.dataset.mode=subject?'subject':viewKey;
   }
   function restore(info){
+    // Back can leave the browser for the outline while the drawer is open.
+    shell.querySelector('.tree-drawer[open]')?.close();
     subject=subjects.find(s=>location.hash==='#'+s.key);
     const outline=isOutline();
     const guide=home && ['#study-guide','#stochastic-calculus','#area-demo','#proof-lab'].includes(location.hash);
@@ -661,6 +783,7 @@ window.createCourseLibrary = function({
     chapter=chapters.find(c=>c.num===directory() && c.lessons.some(l=>eligible(l))) || null;
     field.value=info?.query || '';
     renderPath();
+    syncTree();
     picker.querySelectorAll('details').forEach((d,i)=>d.open=info?.practice?.[i]===true);
     render();
   }
@@ -691,7 +814,7 @@ window.createCourseLibrary = function({
   field.addEventListener('input',refreshResults);
   field.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&field.value){e.preventDefault();field.value='';refreshResults();}
-    const results=items.querySelectorAll('a:not(.row-pdf)');
+    const results=items.querySelectorAll('a');
     if(e.key==='Enter'&&!e.isComposing && results.length===1) results[0].click();
   });
   addEventListener('storage',e=>{

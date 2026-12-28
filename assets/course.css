@@ -47,8 +47,6 @@ a:hover {color:var(--rust)}
 .primary-action:hover {background:var(--teal-deep);color:var(--white)}
 .second-action span {font-weight:400;color:var(--slate);font-size:15px}
 .actions .second-action {border-bottom:1px solid transparent}
-.file-link {font:600 14px/1 var(--sans);padding:8px 11px;border:1px solid var(--line);border-radius:5px;text-decoration:none}
-.file-link:hover {background:var(--paper);border-color:var(--teal);color:var(--teal-deep)}
 /* Home */
 .course-home {font:18px/1.52 var(--serif)}
 .course-home h1,.course-home h2 {margin:0;font:450 clamp(30px,2.5vw,36px)/1.1 var(--serif);letter-spacing:-.025em}
@@ -178,7 +176,6 @@ nav.side .pn a:hover {text-decoration:underline}
   .chapter strong {font-size:19px}
   .chapter b {font-size:17px}
   .chapter small {font-size:15px}
-  .file-link {padding:12px 8px}
   #study-guide,#stochastic-calculus {padding-block:32px}
   #study-guide .sg {columns:1}
   #stochastic-calculus dl {display:block}

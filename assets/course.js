@@ -439,7 +439,11 @@
         a.dataset.l=l.id;
         a.innerHTML='<b></b><span></span>';
         a.firstChild.textContent=l.id;
-        a.lastChild.textContent=l.title+(l.url.includes('.pdf')?' · PDF':'');
+        a.lastChild.textContent=l.title;
+        if(l.url.includes('.pdf')){
+          a.title=l.title+' (PDF)';
+          a.setAttribute('aria-label',l.id+' '+a.title);
+        }
         li.append(a);
         row.querySelector('ol').append(li);
         return {a,l,corpus:fold([topic.title,l.id,l.title].join(' '))};
@@ -854,17 +858,18 @@
     $('#chapter-top').href=folderUrl;
     $('#chapter-top').title=subject?'Return to '+subject.title:'Open chapter folder';
     $('nav.side .crs').remove();
-    $('nav.side .pn').replaceChildren(makeLink(chapter.pdf,'Chapter PDF'));
     const extra=$('nav.side .pn');
+    extra.replaceChildren();
     if(subject)extra.prepend(makeLink(indexUrl(),subject.title));
     if(paths[path()])extra.prepend(makeLink(indexUrl(),paths[path()].title));
     if(chapter.lessons.length!==sections.length)extra.append(makeLink(chapter.file+'?path=all','Full chapter'));
+    if(!extra.childElementCount)extra.remove();
     $('.step-links').before(boardButton());
     setupContents(trail);
     const actions=document.createElement('div');
     actions.className='actions';
     const jump=makeLink('#L'+first.id,'Start lesson '+first.id,'primary-action');
-    actions.append(jump,makeLink('#prerequisites','Prerequisites'),makeLink(chapter.pdf,'Lecture PDF'));
+    actions.append(jump,makeLink('#prerequisites','Prerequisites'));
     intro.append(actions);
     const ai = $$('.opening h2').find(h=>h.textContent.trim()==='Where AI uses this');
     const pre = $$('.opening h2').find(h=>h.textContent.trim()==='Before you start');

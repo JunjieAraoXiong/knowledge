@@ -209,14 +209,13 @@
   .subject-shelf .explorer:not(.compact) #file-items {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}
   .subject-shelf .explorer:not(.compact) .file-copy {max-width:345px}
 }
-.inside-subject #file-items {display:block;max-width:850px;margin:0 auto;padding:0}
+.inside-subject #file-items {display:block;max-width:42.5rem;margin:0 auto;padding:0}
 .subject-group,.subject-reading {margin-top:32px}
-.subject-group h2,.subject-reading h2 {font:530 24px/1.27 var(--serif);letter-spacing:-.016em;margin:0 0 10px}
+.subject-group h2,.subject-reading h2 {font:630 20px/1.3 var(--serif);letter-spacing:-.01em;margin:0 0 9px}
 .subject-group ol {margin:0;padding:0;list-style:none;border-top:1px solid var(--edge-line)}
 .subject-row {position:relative;display:flex;gap:8px;align-items:stretch;border-bottom:1px solid var(--edge-line);scroll-margin-top:122px}
-.subject-row .lesson-name {flex:1;min-width:0;display:grid;grid-template-columns:3em minmax(0,1fr);align-items:baseline;padding:12px 0;font:520 18px/1.32 var(--sans);color:var(--navy)}
-.subject-number {font-size:16px;color:var(--quiet);font-weight:450;font-variant-numeric:tabular-nums}
-.subject-row .row-pdf {display:flex;align-items:center;justify-content:center;min-width:42px;font-weight:600}
+.subject-row .lesson-name {flex:1;min-width:0;display:grid;grid-template-columns:2.6em minmax(0,1fr);align-items:baseline;padding:9px 0;font:400 19px/1.34 var(--serif);color:var(--navy)}
+.subject-number {font-size:17px;color:var(--quiet);font-weight:400;font-variant-numeric:tabular-nums}
 .subject-row .file-star {position:static;transform:none;align-self:center;flex:none}
 .subject-row a:hover,.subject-reading a:hover {text-decoration:underline;text-underline-offset:3px;color:var(--teal-deep)}
 .subject-reading a {display:block;width:fit-content;padding:7px 0;font-size:17px}
@@ -227,12 +226,12 @@
   .subject-shelf .explorer:not(.compact) .folder-art {width:min(68%,77px)}
   .subject-shelf .explorer:not(.compact) .folder-link {padding-inline:0}
   .inside-subject .file-bar .file-search {grid-column:1/-1}
-  .inside-subject .chapter-copy {grid-column:2}
+  .inside-subject .chapter-copy {grid-column:1/-1}
   .subject-group,.subject-reading {margin-top:25px}
-  .subject-group h2,.subject-reading h2 {font-size:22px}
+  .subject-group h2,.subject-reading h2 {font-size:19px}
   .subject-row {gap:3px;scroll-margin-top:154px}
   .subject-row .lesson-name {grid-template-columns:2.35em minmax(0,1fr);font-size:17px}
-  .subject-row .subject-number,.subject-row .row-pdf {font-size:14px}
+  .subject-row .subject-number {font-size:16px}
   .subject-row .file-star {width:34px;margin-right:-4px}
 }
 @media(max-width:480px) {
@@ -242,4 +241,110 @@
   .subject-shelf .explorer:not(.compact) .folder-link {padding:14px 3px}
   .subject-shelf .explorer:not(.compact) .subject-question {font-size:13px}
   .subject-shelf .explorer:not(.compact) .file-star {right:-6px}
+}
+
+/* One folder tree, docked on wide displays and in a drawer on phones. */
+.library-shell.with-tree {
+  display:grid;grid-template-columns:clamp(262px,22vw,286px) minmax(0,1fr);
+  column-gap:clamp(24px,3vw,46px);align-items:start;
+}
+.with-tree>.explorer,.with-tree>.path-picker {grid-column:2;min-width:0}
+.folder-tree {
+  --tree-guide:#425459;
+  margin-top:23px;position:sticky;top:16px;grid-area:1/1/3/2;
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  scrollbar-color:#526667 transparent;scroll-padding-top:68px;max-height:calc(100dvh - 32px);
+  color:#e5eeee;background:#19292e;border-radius:12px;padding:0 11px 15px;
+  font:400 13px/1.4 ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+}
+.library-shell :is(h1,.file-path)[tabindex="-1"]:focus {outline:none}
+.folder-tree :focus-visible {outline-color:#b0e6de;outline-offset:-2px}
+.folder-tree a {color:inherit}
+.folder-tree .tree-top,.tree-branch,.tree-saved,.tree-children a {display:flex;align-items:center}
+.folder-tree .tree-top {
+  position:sticky;top:0;background:inherit;z-index:1;justify-content:space-between;
+  border-bottom:1px solid var(--tree-guide);margin-bottom:9px;padding:11px 1px 11px 9px;
+}
+.tree-top a {font-size:15px;font-weight:600;letter-spacing:-.025em}
+.tree-top a::before {content:'❯';margin-right:9px;color:#83dec8}
+.library-shell .folder-tree button,.library-shell .tree-show {
+  display:grid;place-items:center;width:34px;height:34px;border-radius:6px;flex:none;
+}
+.library-shell .folder-tree button {color:#a2baba}
+.folder-tree .lib-icon {height:16px;width:16px}
+.tree-branch button[aria-expanded=true] svg {transform:rotate(90deg)}
+.tree-branch a,.tree-saved,.tree-children a {min-height:36px;border-radius:5px}
+.tree-branch a {flex:1;display:flex;align-items:center;padding-left:4px;font-weight:550}
+.tree-saved {gap:12px;padding:0 9px}
+.tree-children {padding:1px 0 4px}
+.tree-children a {gap:8px;padding-left:37px;padding-right:6px;position:relative}
+.tree-children a::before,.tree-children a::after {content:'';position:absolute;left:16px}
+.tree-children a::before {top:0;bottom:0;border-left:1px solid var(--tree-guide)}
+.tree-children a:last-child::before {bottom:50%}
+.tree-children a::after {top:50%;width:12px;border-top:1px solid var(--tree-guide)}
+.tree-no {font-size:12px;color:#93aaa9}
+.tree-name {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folder-tree button:hover,.folder-tree a:hover {background:#263c40;color:white}
+.folder-tree a.in-path,.folder-tree a[aria-current] .tree-no {color:#8bdeca}
+.folder-tree a[aria-current] {color:#adf1df;background:#254641}
+.library-shell .tree-show {width:37px;height:37px;color:var(--teal);background:var(--faint)}
+.library-shell .tree-show:hover {background:var(--tint)}
+.tree-drawer {position:fixed;inset:0 auto 0 0;margin:0;border:0;padding:0;max-height:none;max-width:none;width:min(315px,90vw);height:100dvh;background:#19292e}
+html:has(.tree-drawer[open]) {overflow:hidden}
+.tree-drawer::backdrop {background:#10233655}
+.tree-drawer .folder-tree {border-radius:0;margin:0;height:100%;max-height:none;top:0;padding-top:env(safe-area-inset-top);padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.tree-drawer .tree-children a,.tree-drawer .tree-branch a,.tree-drawer .tree-saved {min-height:43px}
+.tree-drawer .tree-branch button {height:43px}
+.tree-drawer .tree-top button {width:43px;height:43px}
+@media(min-width:961px) {
+  .with-tree .file-bar {gap:12px}
+  .with-tree .file-bar .file-search {max-width:260px}
+  .with-tree .file-search input {font-size:15px}
+  .with-tree .library-heading {gap:5px;min-width:0}
+  .with-tree .library-heading .change-scope {display:none}
+  .with-tree .library-heading h1 {font-size:clamp(29px,2.5vw,36px);letter-spacing:-.03em}
+  .with-tree .identity p {font-size:15px}
+  .with-tree .file-copy strong {font-size:17px}
+  .with-tree .subject-question {font-size:15px}
+  .with-tree .explorer:not(.compact) .folder-item .file-star {top:0;right:0}
+  .with-tree .explorer:not(.compact) .folder-link {padding-inline:5px}
+  .with-tree .explorer:not(.compact) #file-items[data-mode=folders] {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:961px) and (max-width:1140px) {
+  .with-tree .file-bar .file-search {max-width:220px}
+  .with-tree .explorer:not(.compact) #file-items[data-mode=folders] {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .with-tree .file-bar .library-heading {display:flex}
+  .with-tree .subject-question {font-size:14px}
+}
+@media(max-width:740px) {
+  .library-shell .tree-show {position:absolute;left:0;top:14px;z-index:1}
+  .file-bar .identity h1 {padding-left:45px;min-height:33px;display:flex;align-items:center}
+  .file-bar .file-path {margin-left:45px}
+  .file-bar .library-heading h1 {padding-right:72px}
+  .file-bar .file-path .crumbs {font-size:15px}
+  .file-bar .library-heading .change-scope {padding:7px 0}
+}
+@media(max-width:380px) {
+  .file-bar .library-heading .change-scope {display:none}
+  .file-bar .library-heading h1 {padding-right:0}
+}
+@media (hover:hover) {
+  .subject-row .file-star[aria-pressed=false]:not(:focus-visible) {opacity:0}
+  .subject-row:hover .file-star[aria-pressed=false] {opacity:1}
+}
+
+/* The reading list uses the same scale and spacing as a printed syllabus. */
+.inside-subject #chapter-heading {padding:29px 0 0;text-align:center;border-bottom:none}
+.inside-subject .chapter-copy h1 {font:410 32px/1.25 var(--serif);letter-spacing:-.02em}
+.inside-subject .chapter-copy p {font:410 18px/1.5 var(--serif);margin-top:10px}
+.inside-subject .subject-reading a {font:400 18px/1.4 var(--serif)}
+.inside-subject .file-bar,.inside-chapter .file-bar {min-height:66px}
+@media(max-width:740px) {
+  .inside-subject #chapter-heading {padding-top:21px}
+  .inside-subject .chapter-copy h1 {font-size:26px}
+  .inside-subject .chapter-copy p,.inside-subject .subject-reading a {font-size:17px}
+}
+@media print {
+  .library-shell.with-tree {display:block}
+  .folder-tree,.library-shell .tree-show {display:none}
 }
