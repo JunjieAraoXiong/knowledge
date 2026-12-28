@@ -18,10 +18,8 @@ a:hover {color:var(--rust)}
 .skip-main {position:fixed;top:8px;left:10px;z-index:90;padding:8px;background:var(--white);transform:translateY(-155%)}
 .skip-main:focus {transform:none}
 .course-bar {background:var(--plate);position:relative;z-index:20;border-bottom:1px solid var(--line);font:550 16px/1.25 var(--sans)}
-.course-bar .rail,.wordmark,#site-links,.course-bar summary {display:flex;align-items:center}
-.course-bar .rail {min-height:68px;gap:clamp(32px,5vw,78px)}
-.wordmark {gap:11px;white-space:nowrap;font:600 23px/1 var(--serif);letter-spacing:-.035em;color:var(--navy)}
-.wordmark svg {color:var(--teal)}
+.course-bar .rail,#site-links,.course-bar summary {display:flex;align-items:center}
+.course-bar .rail {min-height:58px;gap:clamp(16px,2.5vw,38px)}
 .course-bar a {text-decoration:none}
 #site-links {align-self:stretch;gap:clamp(18px,2.6vw,38px)}
 #site-links a {display:flex;align-items:center;align-self:stretch;color:var(--slate);position:relative}
@@ -34,11 +32,13 @@ a:hover {color:var(--rust)}
 .recent summary::after {content:'';display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:-3px 2px 0 3px}
 .recent[open] summary::after {transform:rotate(225deg);margin-top:4px}
 .history-panel {position:absolute;inset:calc(100% + 7px) 0 auto auto;z-index:30;background:var(--white);border:1px solid var(--line);box-shadow:0 14px 28px #122e4514;border-radius:10px;padding:18px 20px;width:min(345px,100vw - 2 * var(--edge));max-height:70vh;overflow:auto}
-.history-panel strong {display:block;margin-bottom:10px;font-size:18px}
+.history-panel strong {display:block;border-top:1px solid var(--line);padding-top:14px;margin:10px 0 8px;color:var(--slate);font-size:15px}
+.history-panel .locations {display:grid;gap:1px}
+.history-panel .locations a {display:block;line-height:1.2;color:var(--navy);padding:10px 8px;margin:0 -8px;border-radius:6px}
+.history-panel a:hover,.history-panel a[aria-current] {background:var(--tint);color:var(--teal-deep)}
 #recent-list {font:400 16px/1.35 var(--sans);color:var(--slate)}
 #recent-list a {display:block;padding:10px 0;border-top:1px solid var(--line);font-weight:620}
 #recent-list small {display:block;font-size:14px;color:var(--slate);font-weight:400}
-#menu-toggle {display:none;border:none;padding:10px;background:transparent;color:var(--navy);cursor:pointer}
 .actions {display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;font:600 16px/1.25 var(--sans)}
 .actions a {display:inline-flex;align-items:center;min-height:44px;gap:10px;text-decoration:none}
 .actions a:hover:not(.primary-action),.section-heading a:hover {text-decoration:underline}
@@ -105,7 +105,7 @@ a:hover {color:var(--rust)}
 
 
 /* Reading position and course outline */
-html:has(.course-reader) {scroll-padding-top:calc(var(--trail) + 12px)}
+html.with-trail {scroll-padding-top:calc(var(--trail) + 12px)}
 .trail {position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line);font:520 15px/1.3 var(--sans);color:var(--slate)}
 .trail .rail {display:flex;align-items:center;gap:12px;min-height:var(--trail)}
 .trail a {white-space:nowrap;text-decoration:none}
@@ -149,17 +149,9 @@ nav.side .pn a:hover {text-decoration:underline}
   .shelves {grid-template-columns:minmax(0,2fr) minmax(210px,1fr);gap:5%}
   .chapter-count {display:none}
   .directory li,.chapter {gap:12px}
-  .trail {display:none}
-  html:has(.wrap) {scroll-padding-top:68px}
+  html.with-trail {scroll-padding-top:68px}
   .wrap {width:100%}
   .wrap main {max-width:860px;padding:28px var(--edge) 72px}
-  .wrap nav.side {background:var(--paper);height:auto;top:0;min-height:52px;border-right:none;padding:0 var(--edge)}
-  .wrap nav.side .crs {display:flex;align-items:center;order:0;min-height:48px;padding:6px 0;justify-self:start;font-size:15px}
-  .wrap nav.side:has(details[open]) .crs {display:none}
-  .wrap nav.side>details {order:1}
-  .wrap nav.side summary {text-align:right;font:600 15px/1.3 var(--sans);color:var(--teal)}
-  .wrap nav.side details[open] summary {text-align:left}
-  .wrap nav.side li a {padding-block:10px}
   .wrap header .actions {gap:10px 18px}
   .wrap .opening h2.sub {margin-top:24px}
   .wrap .readout {flex-wrap:wrap;gap:10px 20px}
@@ -167,14 +159,8 @@ nav.side .pn a:hover {text-decoration:underline}
 }
 @media(max-width:740px) {
   .course-bar .rail {min-height:57px;gap:10px}
-  .wordmark {font-size:21px;gap:8px}
-  .wordmark svg {width:29px}
-  #site-links {display:none;position:absolute;top:100%;left:0;right:0;background:var(--plate);border-bottom:1px solid var(--line);padding:10px var(--edge);box-shadow:0 12px 16px #172e450a}
-  #site-links.shown {display:block}
-  #site-links a {padding:13px 0}
-  #site-links a[aria-current]::after {display:none}
-  #menu-toggle {display:flex;align-items:center;margin-right:-8px}
-  .history-panel {right:-46px}
+  .course-bar .rail {gap:12px;font-size:15px;min-height:52px}
+  #site-links {gap:clamp(12px,4vw,24px)}
   .welcome .rail {display:block;padding-block:32px}
   .welcome .byline {font-size:16px}
   .welcome h1 {font-size:clamp(38px,11.9vw,56px)}
@@ -228,10 +214,6 @@ nav.side .pn a:hover {text-decoration:underline}
 :is(.course-readings,.course-sources) h2 a:hover {color:var(--teal);text-decoration:underline}
 :is(.course-readings,.course-sources) section {gap:6%}
 :is(.course-readings,.course-sources) .kicker {font-weight:580}
-@media(max-width:1020px) {
-  .wrap nav.side>details[open] {position:absolute;inset:0 0 auto;padding-inline:var(--edge);background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 12px 16px #172e450a;overscroll-behavior:contain}
-  .wrap nav.side>details[open] summary {position:sticky;top:0;background:var(--paper);z-index:1}
-}
 .reference-tabs {display:flex;gap:24px;padding-top:15px;border-bottom:1px solid var(--line);font:600 16px/1.35 var(--sans)}
 .reference-tabs a {padding-block:14px;color:var(--slate);text-decoration:none;border-bottom:3px solid transparent}
 .reference-tabs a[aria-current],.reference-tabs a:hover {color:var(--teal);border-color:var(--teal)}
@@ -256,12 +238,6 @@ nav.side .pn a:hover {text-decoration:underline}
 #next-step {background:var(--teal);color:white}
 .step-links>a:hover,.step-links>a:focus-visible {background:var(--tint)}
 #next-step:hover,#next-step:focus-visible {background:var(--teal-deep)}
-.step-track {display:flex;align-items:center}
-.step-track a {width:24px;height:34px;position:static}
-.step-track a::before {content:"";border-radius:8px;background:#cfddde;width:19px;height:5px}
-.step-track .earlier::before {background:#73ada7}
-.step-track [aria-current]::before {height:8px;background:linear-gradient(to right,var(--teal) calc(100% * var(--read)),#94c8bf 0);box-shadow:0 0 0 1px var(--teal)}
-.step-track a:hover::before,.step-track a:focus-visible::before {background:var(--rust);height:8px;box-shadow:none}
 .step-links a::after {content:attr(data-tip);pointer-events:none;opacity:0;visibility:hidden;position:absolute;right:0;top:calc(100% + 9px);width:max-content;max-width:305px;white-space:normal;padding:10px 14px;border-radius:9px;box-shadow:0 6px 18px #1732471a;background:var(--navy);color:white;font:500 15px/1.35 var(--sans);text-wrap:pretty}
 .step-links a:focus-visible::after {visibility:visible;opacity:1}
 @media(hover:hover) {
@@ -299,20 +275,6 @@ nav.side .pn a:hover {text-decoration:underline}
 @media(max-width:1100px) {
   .chapter-art {flex-basis:53px}
 }
-@media(max-width:1020px) {
-  .wrap nav.side:has(.step-links) {grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center}
-  .wrap nav.side:has(.step-links) details[open] {grid-column:1/-1}
-  .wrap nav.side:has(.step-links) details:not([open]) {width:100%;justify-self:stretch}
-  .wrap nav.side .step-links {order:3;gap:1px;padding:1px}
-  .step-track {display:none}
-  .step-links>a {height:39px;width:43px}
-  .step-links a::after {max-width:min(280px,90vw)}
-  .wrap nav.side:has(.step-links) summary {width:100%;text-align:center;display:flex;align-items:center;justify-content:center;gap:7px;list-style:none}
-  .wrap nav.side:has(.step-links) summary::-webkit-details-marker {display:none}
-  .wrap nav.side:has(.step-links) summary::after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
-  .wrap nav.side:has(.step-links) details[open] summary::after {transform:translateY(2px) rotate(225deg)}
-  .wrap nav.side:has(.step-links)::after {content:"";position:absolute;bottom:-1px;inset-inline:0;height:2px;background:var(--teal);transform-origin:left;transform:scaleX(var(--read,0));pointer-events:none}
-}
 @media(max-width:740px) {
   .chapter-art {display:none}
   .chapter b {align-self:start}
@@ -321,13 +283,8 @@ nav.side .pn a:hover {text-decoration:underline}
   .lesson-card small {font-size:14px}
   .lesson-card strong {font-size:20px}
 }
-@media(max-width:390px) {
-  .wrap nav.side:has(.step-links) {gap:5px}
-  .wrap nav.side:has(.step-links) summary,.wrap nav.side:has(.step-links) .crs {font-size:13px}
-  .step-links>a {width:38px}
-}
 @media(prefers-reduced-motion:no-preference) {
-  .lesson-card,.chapter-art svg,.lesson-card>svg,.step-links a,.step-track a::before {transition:transform .22s ease,box-shadow .22s ease,background-color .15s,height .18s}
+  .lesson-card,.chapter-art svg,.lesson-card>svg,.step-links a {transition:transform .22s ease,box-shadow .22s ease,background-color .15s,height .18s}
   .step-links a::after {transition:opacity .15s .18s,visibility 0s .18s}
   @keyframes math-in {from {opacity:.25;transform:translateX(6px)}}
   ::view-transition-group(root) {animation-duration:.22s;animation-timing-function:ease-out}
@@ -408,28 +365,137 @@ html.proof-turn {overflow-anchor:none}
 .open-board[aria-busy] {cursor:progress}
 .course-bar .open-board {margin-left:auto}
 .course-bar .open-board+.recent {margin-left:0}
-.course-bar .rail:has(.open-board) {column-gap:clamp(16px,2.5vw,38px)}
-.trail .open-board {flex:none;margin-left:auto}
-.trail .step-links {margin-left:0}
-.wrap nav.side .open-board {order:2}
-@media(max-width:1120px) {
-  .open-board span {display:none}
-  .course-bar .rail:has(.open-board) {column-gap:12px}
-}
-@media(min-width:741px) and (max-width:1020px) {
-  .course-bar .rail:has(.open-board) #site-links {gap:12px}
-}
-@media(max-width:740px) {
-  .course-bar .rail:has(.open-board) {column-gap:6px}
-}
-@media(max-width:365px) {
-  .wrap nav.side:has(.step-links) {padding:0 8px;gap:3px}
-  .wrap nav.side .step-links>a {width:33px}
-  .wrap nav.side .open-board {min-width:35px}
-  .course-bar .rail:has(.open-board) {column-gap:4px}
-  .course-bar .open-board+.recent summary svg {display:none}
-}
 @media print {
   .open-board {display:none}
   #outline-content .lecs>li>div {position:static}
+}
+
+/* Shared lesson and proof contents. The toggle is outside the collapsing column. */
+.trail[hidden],.has-contents nav.side[hidden],.has-contents .side summary {display:none!important}
+.trail .open-board {flex:none;margin-left:auto}
+.trail .step-links {margin-left:0}
+.trail .rail {min-height:52px;gap:12px}
+:root {--trail:53px}
+#contents-toggle {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  flex:none;min-height:38px;padding:6px 10px;border:none;border-radius:8px;
+  background:transparent;color:var(--teal-deep);font:600 15px/1.3 var(--sans);cursor:pointer
+}
+#contents-toggle[aria-expanded=true] {background:#dfefeb}
+#contents-toggle:hover,#contents-toggle:focus-visible {background:#cde6e1}
+#contents-toggle[aria-expanded=false] svg {transform:scaleX(-1)}
+#chapter-top,#proof-index {font-weight:600}
+#short-title {display:none;white-space:nowrap}
+.has-contents nav.side {top:var(--trail);height:calc(100dvh - var(--trail));padding:23px 20px 36px 9px}
+.has-contents .wrap nav.side .lt {margin:0 0 14px;font:500 21px/1.2 var(--serif);text-wrap:pretty}
+.has-contents nav.side .pn {font-size:15px}
+.has-contents nav.side .pn a {min-height:34px;display:flex;align-items:center}
+.course-lab.has-contents nav.side .crs {display:none}
+.course-lab .wrap nav.side li a {grid-template-columns:32px minmax(0,1fr)}
+.has-contents .wrap nav.side li a {padding-block:9px}
+.has-contents .wrap nav.side li a span {text-wrap:pretty}
+.has-contents .wrap nav.side li a[aria-current] {background:var(--tint);color:var(--teal-deep);font-weight:630}
+html.with-trail .course-lab .plate {top:calc(var(--trail) + 16px)}
+
+@media(min-width:1021px) {
+  .has-contents .wrap.contents-closed {grid-template-columns:minmax(0,1fr)}
+  .has-contents .wrap.contents-closed main {padding-inline:0;margin-inline:auto}
+  .course-reader .wrap.contents-closed main {max-width:970px}
+  .course-lab .wrap.contents-closed main {max-width:1120px}
+  html:not(.with-trail) .course-lab .wrap main {max-width:1000px}
+}
+@media(max-width:1120px){
+  .open-board span {display:none}
+}
+@media(max-width:1020px){
+  .has-contents .wrap {display:block}
+  .has-contents .wrap nav.side {
+    display:block;position:sticky;top:var(--trail);height:0;min-height:0;
+    width:100%;overflow:visible;z-index:9;padding:0;border:0
+  }
+  .has-contents .wrap nav.side>details[open] {
+    display:block;position:absolute;inset:0 auto auto 0;box-sizing:border-box;
+    width:min(100%,390px);max-height:calc(100dvh - var(--trail) - 64px);
+    overflow-y:auto;overscroll-behavior:contain;margin:0;
+    padding:20px var(--edge);background:var(--plate);
+    border:1px solid var(--line);border-radius:0 0 13px 0;
+    box-shadow:0 16px 28px #162e4521
+  }
+  .has-contents .wrap nav.side li a {padding-block:12px}
+  .step-links a::after {max-width:min(280px,90vw)}
+  .step-links>a {height:38px;width:40px}
+  .step-links {padding:1px;gap:2px}
+  .trail .rail {gap:10px}
+}
+@media(max-width:740px) {
+  #contents-toggle span {display:none}
+  #contents-toggle {padding:8px;min-height:40px;width:40px}
+  .trail .rail {gap:8px}
+  .course-reader #trail-title {display:none}
+  #short-title {display:block}
+  .trail .open-board {min-width:36px}
+  .course-bar .rail:has(.open-board) {gap:12px}
+  .course-bar a {white-space:nowrap}
+}
+@media(max-width:420px) {
+  .course-bar .rail:has(.open-board) {gap:6px}
+  .trail .rail {gap:6px;font-size:14px}
+  .course-bar .open-board {min-width:35px;padding:4px}
+  .step-links>a {width:36px}
+  .history-panel {max-height:calc(100dvh - 80px)}
+}
+@media(max-width:366px) {
+  .course-bar .rail,.trail .rail {width:calc(100% - 22px)}
+  .course-bar .rail {font-size:14px}
+  #site-links {gap:10px}
+  .recent summary {gap:5px}
+  .trail .rail {font-size:13px;gap:4px}
+  .step-links>a {width:31px}
+  .trail .open-board {min-width:32px}
+}
+@media print {
+  .has-contents .wrap {display:block}
+  .has-contents nav.side {display:none}
+}
+
+/* The same questions lead into a path from Chapters and Study order. */
+.change-scope,.path-picker a {color:var(--teal);font:600 16px/1.35 var(--sans);text-decoration:none}
+.change-scope {margin-right:auto;white-space:nowrap}
+.change-scope:hover,.picker-heading a:hover,.path-reading:hover {text-decoration:underline}
+.path-picker {border-top:1px solid var(--line);padding:20px 0 0;font:16px/1.4 var(--sans)}
+.path-picker[hidden],.course-reader section.lesson[hidden],.course-reader .map tr[hidden],.course-reader nav.side li[hidden] {display:none!important}
+.path-picker .picker-heading {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.path-picker .picker-heading :is(h2,h3) {font:500 27px/1.2 var(--serif);color:var(--navy);margin:0;letter-spacing:-.02em}
+.path-picker .picker-heading a {flex:none}
+.path-picker>p, .library-shell .path-picker p {margin:.4em 0 .85em;color:var(--slate);text-wrap:pretty}
+.path-picker>ol {padding:0;margin:0;list-style:none}
+.path-picker>ol>li {margin:0;padding:0;border-top:1px solid #e0eaea}
+.path-picker>ol>li>a {display:grid;grid-template-columns:minmax(230px,32%) 1fr 12px;gap:12px;align-items:center;padding:12px 8px;border-radius:8px}
+.path-picker>ol.path-stages>li>a {grid-template-columns:135px 1fr 12px}
+.path-picker>ol>li>a:hover,.path-picker>ol>li>a:focus-visible {background:var(--paper)}
+.path-picker>ol>li>a::after {content:"";width:7px;height:7px;border:solid #628789;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
+.path-picker>ol strong {font:600 17px/1.25 var(--sans);color:var(--teal-deep)}
+.path-picker>ol span {color:var(--slate);font-weight:420;text-wrap:pretty}
+.path-picker .path-practice {margin:0;padding:14px 8px;border-block:1px solid var(--line)}
+.path-practice summary {font-weight:600;cursor:pointer;color:var(--teal)}
+.path-practice p {max-width:72ch}
+.path-picker .path-reading {display:inline-block;margin:13px 8px}
+#ai-paths {margin:20px 0;border:0;padding:0}
+@media(max-width:760px) {
+  .path-picker>ol>li>a,.path-picker>ol.path-stages>li>a {grid-template-columns:minmax(0,1fr) 12px;gap:3px 10px;padding:12px 0}
+  .path-picker>ol span {grid-column:1}
+  .path-picker>ol>li>a::after {grid-column:2;grid-row:1/3}
+  .path-picker .picker-heading {align-items:baseline;flex-wrap:wrap;gap:7px}
+  .path-picker .picker-heading :is(h2,h3) {font-size:24px}
+}
+.path-picker .topic-guide {border-top:1px solid var(--line);padding:14px 8px 0;scroll-margin-top:128px}
+.topic-guide summary {cursor:pointer;color:var(--teal);font-weight:600}
+.path-picker .topic-guide h3 {font:500 22px/1.24 var(--serif);margin:24px 0 8px;color:var(--navy)}
+.path-picker .topic-guide p {max-width:78ch;font:420 17px/1.5 var(--sans);margin:.55em 0}
+.topic-guide a:hover {text-decoration:underline}
+.pca-angle {display:flex;align-items:center;flex-wrap:wrap;gap:12px;border-radius:9px;padding:13px 16px;background:var(--paper);color:var(--teal-deep);max-width:560px;font-weight:600}
+.pca-angle input {min-width:120px;flex:1;accent-color:var(--teal)}
+.pca-angle output {font-variant-numeric:tabular-nums}
+@media(max-width:740px) {
+  .path-picker .topic-guide {padding-inline:0;scroll-margin-top:185px}
 }

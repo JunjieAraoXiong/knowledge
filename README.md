@@ -1,26 +1,31 @@
-# Measure Theory
+# Our scholarly quest
 
-Interactive lectures on measure theory, probability and stochastic calculus, by **Junjie Xiong**.
+Notes on measure theory, probability and functional analysis for AI by **Junjie Xiong**.
 
-**[Read the lectures](https://junjiearaoxiong.github.io/measure-theory/)**
+**[Open the notes and whiteboard](https://junjiearaoxiong.github.io/measure-theory/)**
 
-## Purpose
+## Where to start
 
-This project builds measure theory from first principles and follows it to where it is used: probability, stochastic processes, Itô calculus and the function spaces behind modern machine learning.
+Start with [measure and integration](https://junjiearaoxiong.github.io/measure-theory/#foundations-01). The same integral that gives the length of an interval gives the expected loss of a model. [Which math should I learn first?](https://junjiearaoxiong.github.io/measure-theory/#topics) connects open sets, Hilbert spaces, duality and spectral theory to questions in machine learning.
 
-It has three aims.
+Choose a question to see the relevant lessons in order, a whiteboard exercise and a reading. Previous and Next follow the selected path. You can switch paths without losing a lesson’s whiteboard.
 
-- **Make the arguments clear.** Each lesson defines its terms, then works through the reasoning in short steps.
-- **Make the ideas visible.** Each lesson has an interactive figure, so the reader can change a quantity and see what the theorem controls.
-- **Connect theory to research.** The later lectures apply the same tools to diffusion models, kernels, optimizers and embeddings.
-
-It is written for students who want a solid foundation in measure-theoretic probability, and for machine learning researchers who want to understand the mathematics their methods rely on.
+| Question | Study path |
+| --- | --- |
+| What does squared error teach a model to predict? | [Prediction and denoising](https://junjiearaoxiong.github.io/measure-theory/#path-prediction) |
+| How does a norm affect the steepest step? | [Losses and optimization](https://junjiearaoxiong.github.io/measure-theory/#path-optimization) |
+| How do finite samples determine a function? | [Kernel methods](https://junjiearaoxiong.github.io/measure-theory/#path-kernels) |
+| What survives a change of coordinates? | [Embeddings and representation learning](https://junjiearaoxiong.github.io/measure-theory/#path-embeddings) |
+| Can we estimate test error from a different training distribution? | [Distribution shift](https://junjiearaoxiong.github.io/measure-theory/#path-shift) |
+| Can rare errors keep the mean loss high? | [Convergence of expected loss](https://junjiearaoxiong.github.io/measure-theory/#path-convergence) |
 
 ## Finding your place
 
-[Lessons](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html) lists each lesson and the topics it covers. Search for a number, a title or a term such as “outer measure” or “外测度”. Select a lesson to start reading.
+[Chapters](https://junjiearaoxiong.github.io/measure-theory/) opens five folders with 31 starting lessons. [All chapters](https://junjiearaoxiong.github.io/measure-theory/#all) includes advanced measure theory and the optional stochastic calculus material. [Lessons](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html) lets you search by lesson number or topic, including terms such as “outer measure” and “外测度”.
 
-The [home page](https://junjiearaoxiong.github.io/measure-theory/) groups the same lessons into folders. In [Chapter 01](https://junjiearaoxiong.github.io/measure-theory/#folder-01), for example, **Overview** opens the introduction and **PDF** opens the printable chapter. The up arrow returns to the parent folder. Your browser’s Back button restores the previous view and search. Use [Starred](https://junjiearaoxiong.github.io/measure-theory/#starred) to revisit favorite folders and lessons, or **Recent** to return to your last reading position.
+**Contents** opens and closes the sidebar. On desktop, the browser remembers the setting. On a phone, tap the panel icon and choose a lesson. **More** holds your starred items, recent lessons, the study order and references.
+
+[Proof lab](https://junjiearaoxiong.github.io/measure-theory/lectures/proof-lab.html) starts with five proofs about integration, projection and prediction. Select a proof to work through a numerical example or jump to the interactive steps. [All proofs](https://junjiearaoxiong.github.io/measure-theory/lectures/proof-lab.html?path=all#start) opens all eleven.
 
 ## Whiteboard
 
@@ -28,7 +33,7 @@ Select the pencil to draw or type alongside a lesson. Each lesson has its own bo
 
 The site saves boards, stars and recent lessons in this browser when local storage is available. They stay on this device. Clearing site data removes them.
 
-## Lectures
+## All chapters
 
 [Sources by lesson](https://junjiearaoxiong.github.io/measure-theory/lectures/sources.html) lets you search by topic, author or lesson number. In any web lecture, select a bracketed number beside a proof step to see the source and open the cited PDF page. **Source result** identifies a result from the reference. **Course application** explains how the lesson uses or adapts it.
 

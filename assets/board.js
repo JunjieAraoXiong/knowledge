@@ -20,7 +20,7 @@
       <path d="${icons[action]}"/></svg></button>`;
   }
   let active;
-  window.openMathBoard = ({id = 'blank', title = ''} = {}) => {
+  window.openMathBoard = ({id = 'blank', title = '', layout} = {}) => {
     if (active?.id === id) return active.focus();
     const opener = document.activeElement;
     active?.close(false);
@@ -267,7 +267,10 @@
       if (!action) return;
       finishStroke(); finishText();
       if (action==='close') close();
-      else if (action==='move') dialog.classList.toggle('mb-right');
+      else if (action==='move') {
+        dialog.classList.toggle('mb-right');
+        placeBoard();
+      }
       else if (action==='export') download();
       else if (action==='undo'||action==='redo') historyStep(action==='undo');
       else {
@@ -290,10 +293,14 @@
       }
     }
     const size = new ResizeObserver(fit);
+    function placeBoard() {
+      layout?.(mobile.matches?null:dialog.classList.contains('mb-right')?'right':'left');
+    }
     function show() {
       if (dialog.open) dialog.close();
       if (mobile.matches) dialog.showModal();
       else dialog.show();
+      placeBoard();
       fit();
       tools.pen.focus({preventScroll:true});
     }
@@ -307,6 +314,7 @@
       document.removeEventListener('keydown',keydown,true);
       dialog.close();
       dialog.remove();
+      layout?.(null);
       active = null;
       if (restore && opener?.isConnected) opener.focus({preventScroll:true});
     }

@@ -13,11 +13,25 @@
 }
 #math-board[open] {display:flex;flex-direction:column}
 #math-board.mb-right {left:auto;right:14px}
-@media(min-width:1021px) {
-  /* Keep the left panel inside the course outline and its gutter. */
-  .course-reader #math-board:not(.mb-right) {
-    max-width:calc((100vw - min(var(--width,1200px),100vw - 2 * var(--edge,5vw))) / 2 + 236px + clamp(28px,4.5vw,64px))
+/* Give the writing panel its own space beside the open lesson or proof. */
+@media(min-width:761px) {
+  .has-contents {
+    --board-width:clamp(300px,29vw,450px);
+    --board-inset:max(0px, var(--board-width) + 32px - (100vw - min(var(--width),100vw - 2 * var(--edge))) / 2)
   }
+  .has-contents #math-board {
+    width:var(--board-width);top:calc(var(--trail) + 12px);
+    height:min(830px,100dvh - var(--trail) - 26px)
+  }
+  .has-contents .wrap[data-board=left] {padding-left:var(--board-inset)}
+  .has-contents .wrap[data-board=right] {padding-right:var(--board-inset)}
+  .course-lab .wrap[data-board] .stage {grid-template-columns:minmax(0,1fr)}
+  .course-lab .wrap[data-board] .plate {position:static;order:2}
+}
+@media(min-width:761px) and (max-width:1020px){
+  .has-contents {--board-inset:calc(var(--board-width) + 18px)}
+  .course-lab .wrap[data-board] .map2 {grid-template-columns:minmax(0,1fr)}
+  .course-lab .wrap[data-board] #card {position:static}
 }
 #math-board .mb-head,#math-board .mb-tools {display:flex;align-items:center;gap:4px;flex:none;padding:6px 10px;border-bottom:1px solid var(--mb-line)}
 #math-board .mb-head {padding:12px 10px 12px 16px;gap:1px}

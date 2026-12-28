@@ -2,7 +2,7 @@
 // Shared single-click chapter browser. The ordinary HTML directory and all
 // lecture links remain available without scripts, including from local files.
 window.createCourseLibrary = function({
-  chapters, lessons, allById, lessonArt, lessonUrl, makeLink, fold, site, kind, path, read, write
+  chapters, lessons, allById, lessonArt, lessonUrl, makeLink, fold, site, kind, path, read, write, eligible, rootHash, folderHash, paths, pathPicker
 }) {
   const questions = {
   "01": "How little can a cover of a set cost?",
@@ -281,7 +281,7 @@ window.createCourseLibrary = function({
   const mount = document.querySelector('#main-content');
   const shell = document.createElement('section');
   shell.className='library-shell'+(home?' rail':'');
-  shell.setAttribute('aria-label','Course library');
+  shell.setAttribute('aria-label','Chapter library');
   const $ = sel=>shell.querySelector(sel);
   const $$ = sel=>[...shell.querySelectorAll(sel)];
   const icons={
@@ -347,19 +347,14 @@ window.createCourseLibrary = function({
   }
 
   const heading = part('header','library-heading');
-  heading.append(part('h1',null,'Measure theory'));
+  const identity = part('div','identity');
+  identity.append(part('h1',null,'Our scholarly quest'),part('p',null,'Measure theory, probability and functional analysis for AI'));
+  heading.append(identity);
+  const scope = makeLink('#all','All chapters','change-scope');
+  heading.append(scope);
+  const picker=part('section','path-picker');
   const files = part('div','explorer');
   files.innerHTML=
-    '<aside class="places" aria-label="Library locations">'+
-      '<div class="locations"><h2>Library</h2>'+
-      '<a href="#all">'+icon('folder')+'Chapters</a>'+
-      '<a href="#starred">'+icon('star')+'Starred</a>'+
-      '<a href="#models">'+icon('cube')+'3D models</a></div>'+
-      '<div class="resource-links"><h2>Tools</h2>'+
-      '<a href="'+base+'proof-lab.html#order">'+icon('route')+'Prerequisite map</a>'+
-      '<a href="'+base+'readings.html">'+icon('book')+'Reading list</a>'+
-      '<a href="'+(home?'':'../index.html')+'#study-guide">'+icon('download')+'Study guide</a></div>'+
-    '</aside>'+
     '<div class="browser-pane">'+
      '<div class="file-bar">'+
       '<nav aria-label="Folder path" class="file-path"><a href="#all" id="folder-up" aria-label="Up to all chapters" title="Up one level">'+icon('up')+'</a><span class="crumbs"></span></nav>'+
@@ -370,7 +365,8 @@ window.createCourseLibrary = function({
      '<span class="sr-results" role="status" id="file-count"></span>'+
      '<div id="file-items"></div>'+
     '</div>';
-  shell.append(heading,files);
+  files.querySelector('.file-bar').prepend(heading);
+  shell.append(files,picker);
   mount.prepend(shell);
   if(home){
     const h=mount.querySelector('.welcome h1');
@@ -402,11 +398,11 @@ window.createCourseLibrary = function({
   }
   refreshModes();
   const isOutline=()=>!home && (!location.hash||location.hash.startsWith('#outline')||location.hash==='#integral-example');
-  const root=()=>path()==='foundations'?'#foundations':'#all';
-  const folderURL=c=>(path()==='foundations'?'#foundations-':'#folder-')+c.num;
-  const eligible=l=>path()!=='foundations'||l.core;
-  const directory=()=>location.hash.match(/^#(?:folder|foundations|lecture)-(\d{1,2})$/)?.[1]?.padStart(2,'0');
-  const state=()=>({query:field.value, place});
+  const root=()=>rootHash();
+  const folderURL=folderHash;
+  const directory=()=>location.hash.match(/^#(?:folder|foundations|lecture|path-[a-z]+)-(\d{1,2})$/)?.[1]?.padStart(2,'0');
+  const state=()=>({query:field.value, place,
+    practice:[...picker.querySelectorAll('details')].map(d=>d.open)});
   function key(){
     const id=directory();
     return 'math199-library-v1:'+(id?path()+'-'+id:['#models','#starred'].includes(location.hash)?location.hash:root());
@@ -414,26 +410,27 @@ window.createCourseLibrary = function({
   function renderPath(){
     const crumbs=$('.crumbs');
     shell.classList.toggle('inside-chapter',!!chapter);
-    document.title = (chapter ? chapter.title : place==='#foundations'?'Selected chapters':
-      place==='#starred'?'Starred':place==='#models'?'3D models':'Measure theory')+' · Math 199';
-    heading.hidden=!!chapter;
-    const prefix=makeLink('#all',chapter?'Measure theory':'Chapters');
+    const saved=place==='#starred', modelsPage=place==='#models';
+    const top=!chapter && !saved && !modelsPage;
+    document.title=(chapter?.title || (saved?'Starred':modelsPage?'3D models':paths[path()]?.title || 'Measure theory'))+' · Our scholarly quest';
+    heading.hidden=!top;
+    scope.href=path()==='all'?'#foundations':'#all';
+    scope.textContent=path()==='all'?'AI paths':'All chapters';
+    const prefix=makeLink(chapter?root():'#foundations','Chapters');
     crumbs.replaceChildren(prefix);
-    if(place!=='#all' || chapter) {
-      const label=chapter?'Chapter '+chapter.num:place==='#starred'?'Starred':place==='#models'?'3D models':'Selected chapters';
-      if(chapter && path()==='foundations'){
-        prefix.href='#foundations';prefix.textContent='Selected chapters';
-      }
+    if(!top){
+      const label=chapter?'Chapter '+chapter.num:saved?'Starred':'3D models';
       crumbs.insertAdjacentHTML('beforeend',icon('chevron'));
       crumbs.append(part('span','current-folder',label));
-    } else prefix.setAttribute('aria-current','page');
-    up.hidden=place==='#all' && !chapter;
-    $('.file-path').hidden=up.hidden;
-    up.href=chapter?root():'#all';
-    up.setAttribute('aria-label',chapter && path()==='foundations'?'Up to selected chapters':'Up to chapters');
-    for(const a of $$('.locations a')) {
-      if(a.hash===place || (place==='#foundations' && a.hash==='#all'))a.setAttribute('aria-current','page');
-      else a.removeAttribute('aria-current');
+    }
+    up.hidden=top;
+    $('.file-path').hidden=top;
+    up.href=prefix.href;
+    up.setAttribute('aria-label','Up to chapters');
+    if(top && path()!=='all'){
+      pathPicker(picker);
+      if(paths[path()])$('.file-bar').after(picker);
+      else shell.append(picker);
     }
     const title=$('#chapter-heading');
     title.replaceChildren();
@@ -441,7 +438,7 @@ window.createCourseLibrary = function({
       const copy=part('div','chapter-copy');
       copy.append(part('h1',null,chapter.title));
       const actions=part('div','folder-actions');
-      const link=makeLink(base+chapter.file+(path()==='foundations'?'?path=foundations':''),'Overview');
+      const link=makeLink(base+chapter.file+'?path='+path(),'Overview');
       link.insertAdjacentHTML('afterbegin',icon('book'));
       const pdf=makeLink(base+chapter.pdf,'PDF');
       pdf.insertAdjacentHTML('afterbegin',icon('download'));
@@ -452,10 +449,6 @@ window.createCourseLibrary = function({
       title.append(stamp,copy,actions);
     }
     field.placeholder=chapter?'Search this chapter':place==='#models'?'Search models':place==='#starred'?'Search starred':'Search lessons';
-    const plan=path()==='foundations';
-    for(const a of $$('.resource-links a')){
-      if(/proof-lab\.html$/.test(a.pathname)) a.search=plan?'?path=foundations':'';
-    }
   }
   function star(key,title) {
     const b=part('button','file-star');
@@ -505,13 +498,15 @@ window.createCourseLibrary = function({
     const saved=place==='#starred', modelsPage=place==='#models';
     const folders=!chapter && !modelsPage && !text;
     const viewKey=folders?'folders':'files';
+    picker.hidden=!folders||saved||path()==='all';
+    shell.classList.toggle('focus-folders',!picker.hidden);
     const compact=viewModes[viewKey]==='list';
     for(const b of $$('[data-view]')) b.setAttribute('aria-pressed',String(b.dataset.view===(compact?'list':'grid')));
     files.classList.toggle('compact',compact);
     const list=document.createDocumentFragment();
     let nf=0,nl=0;
     if(!chapter && !modelsPage && !number)for(const c of chapters) {
-      if(!c.lessons.some(eligible) || (saved&&!starred.has('c'+c.num)))continue;
+      if(!c.lessons.some(l=>eligible(l)) || (saved&&!starred.has('c'+c.num)))continue;
       if(partNo ? +partNo[1]!==+c.num : !words.every(w=>fold('chapter '+c.num+' '+c.title).includes(w)))continue;
       list.append(folder(c));nf++;
     }
@@ -529,6 +524,7 @@ window.createCourseLibrary = function({
       }
     }
     items.replaceChildren(list);
+    items.style.setProperty('--folder-count',String(Math.min(6,Math.max(1,nf))));
     if(!nl&&!nf){
       const empty=part('div','empty-folder');
       empty.innerHTML=icon(saved&&!text?'star':'magnify');
@@ -553,7 +549,7 @@ window.createCourseLibrary = function({
     if(home) {
       for (const child of mount.children) if(child!==shell)child.hidden=!guide;
       if(guide){
-        document.title='Study guide · Math 199';
+        document.title='Study guide · Our scholarly quest';
         chapter=null;
         return;
       }
@@ -563,14 +559,15 @@ window.createCourseLibrary = function({
       original.hidden=!outline;
     }
     if(outline){
-      document.title='Lessons · Math 199';
+      document.title='Lessons · Our scholarly quest';
       chapter=null;
       return;
     }
     place=['#models','#starred'].includes(location.hash)?location.hash:root();
-    chapter=chapters.find(c=>c.num===directory() && c.lessons.some(eligible)) || null;
+    chapter=chapters.find(c=>c.num===directory() && c.lessons.some(l=>eligible(l))) || null;
     field.value=info?.query || '';
     renderPath();
+    picker.querySelectorAll('details').forEach((d,i)=>d.open=info?.practice?.[i]===true);
     render();
   }
   // When the toolbar is pinned, begin a new search at its first result.

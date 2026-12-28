@@ -28,11 +28,96 @@
   const byId = id => document.getElementById(id);
   const lessons = chapters.flatMap(c => c.lessons.map(l => ({...l, chapter:c})));
   const allById = new Map(lessons.map(l => [l.id,l]));
-  const core = lessons.filter(l => l.core);
-  const path = () => (kind==='catalog' || kind==='home' ?
-    /^#(?:outline-)?foundations(?:-\d+)?$/.test(location.hash) :
-    new URLSearchParams(location.search).get('path') === 'foundations') ? 'foundations' : 'all';
-  const indexUrl = () => site + 'index.html#' + path();
+  // Paths reuse the same chapters, anchors and whiteboards. A stage is a
+  // consecutive range within a chapter, with its own reason for studying it.
+  const basics = [
+    [1,8,'Build the integral from sets and learn when limits pass through it.'],
+    [9,16,'Turn squared error into distance and find the closest point by projection.']
+  ];
+  const probability = [...basics,[26,31,'Treat an expectation as an integral against a distribution.']];
+  const prediction = [...probability,[32,35,'Condition on what the model sees. Use projection to find its best prediction.']];
+  const paths = {
+    prediction:{
+      title:'Prediction and denoising',
+      question:'What does a model learn when it minimizes squared error?',
+      stages:[...prediction,[74,74,'Compare the mean and median as targets for different losses.']],
+      exercise:'A sensor gives the same reading for clean values 0, 0 and 6, each equally likely. Which constant minimizes squared error? Which minimizes absolute error?',
+      answer:'For a prediction a, the mean squared error is (a − 2)² + 8. Its minimum is at 2. The mean absolute error is (2|a| + |6 − a|)/3, minimized at the median, 0.',
+      reading:['Stanford EE 278B · Estimation by conditional expectation','https://web.stanford.edu/class/ee278b/lectures/lect02-2.pdf#page=8']
+    },
+    optimization:{
+      title:'Losses and optimization',
+      question:'Why does changing the norm change a gradient step?',
+      stages:[...prediction,[74,75,'Use the dual norm to find the steepest allowed step.'],[108,109,'Prove the triangle inequality and completeness for Lᵖ.']],
+      exercise:'For gradient (3, 4), minimize its dot product with a step of length at most one. Try both the Euclidean norm and the maximum norm.',
+      answer:'In the Euclidean ball take (−3/5, −4/5). Cauchy–Schwarz gives the minimum −5. In the maximum-norm ball each coordinate may reach −1, giving (−1, −1) and a minimum of −7.',
+      reading:['Boyd and Vandenberghe · Steepest descent, §9.4','https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=491']
+    },
+    kernels:{
+      title:'Kernel methods',
+      question:'How can finitely many examples determine a function?',
+      stages:[...basics,[76,76,'Represent evaluation by an inner product and reduce kernel ridge regression to a matrix problem.']],
+      exercise:'Split a candidate function into its projection onto the span of the training kernels and an orthogonal remainder. What changes if you drop the remainder?',
+      answer:'The remainder has zero inner product with every training kernel, so every training prediction stays fixed. By Pythagoras, dropping it reduces the squared norm by its own squared norm. A positive ridge penalty therefore rules out any nonzero remainder.',
+      reading:['MIT 9.520 · Reproducing kernels, Theorem 11','https://www.mit.edu/~9.520/spring10/scribe-notes/class03-rkhs-scribe.pdf#page=8']
+    },
+    embeddings:{
+      title:'Embeddings and representation learning',
+      question:'Which properties of an embedding survive a change of coordinates?',
+      stages:[...prediction,[74,76,'Connect norms, linear tests and kernel similarity.'],[77,78,'Use low-rank approximations to build embeddings and compare their geometry.']],
+      exercise:'Rotate all row embeddings by the same orthogonal matrix Q. Do their pairwise inner products change? Try stretching one axis instead.',
+      answer:'The new Gram matrix is (XQ)(XQ)ᵀ = XQQᵀXᵀ = XXᵀ. Stretching one axis by 2 multiplies that coordinate’s contribution to each inner product by 4. A following linear layer can undo that stretch even though distances changed.',
+      reading:['HaoChen et al. · Spectral contrastive learning, §3.2','https://proceedings.neurips.cc/paper_files/paper/2021/file/27debb435021eb68b3965290b5e24c49-Paper.pdf#page=6']
+    },
+    shift:{
+      title:'Distribution shift',
+      question:'When can training data tell us the test error?',
+      stages:[...probability,[96,98,'Subtract two laws and measure how far apart they are.'],[99,100,'Check whether a density ratio exists or a test population is missing.']],
+      exercise:'Two groups have training proportions (½, ½) and test proportions (¼, ¾). If their mean losses remain 2 and 6, what weights recover the test risk?',
+      answer:'Divide each test proportion by its training proportion to get weights ½ and 3/2. The weighted training mean is ½ × ½ × 2 + ½ × 3/2 × 6 = 5. A group absent from training but present at test time has no such weight.',
+      reading:['Sugiyama et al. · Importance weighting under covariate shift','https://www.jmlr.org/papers/volume8/sugiyama07a/sugiyama07a.pdf#page=3']
+    },
+    convergence:{
+      title:'Convergence of expected loss',
+      question:'Can errors vanish in probability while the average loss stays high?',
+      stages:[...probability,[32,32,'Compare convergence in probability with convergence in mean square.'],[90,91,'Track shrinking error sets and extract a convergent subsequence.'],[95,95,'Use uniform integrability to control the contribution of rare, large losses.']],
+      exercise:'At step n a model loses n with probability 1/n and zero otherwise. Does the loss go to zero in probability? What happens to its expectation?',
+      answer:'For every fixed positive threshold, the chance of exceeding it is 1/n for large n. Yet the mean loss stays at n × (1/n) = 1. For any cutoff K, taking n > K leaves all of that mean above K, so uniform integrability fails.',
+      reading:['UC San Diego · Uniform integrability, §11.5','https://mathweb.ucsd.edu/~bdriver/280_06-07/Lecture_Notes/N9.pdf#page=121']
+    }
+  };
+  const routes = new Map([['all',lessons],['foundations',lessons.filter(l=>l.core)]]);
+  for(const [key,p] of Object.entries(paths)) {
+    routes.set(key,p.stages.flatMap(([from,to])=>lessons.filter(l=>+l.id>=from && +l.id<=to)));
+  }
+  const chapter = chapters.find(c=>location.pathname.endsWith('/'+c.file));
+  const defaultReader = chapter?.lessons.every(l=>l.core) ? 'foundations' : 'all';
+  function readerPath(){
+    const requested=new URLSearchParams(location.search).get('path');
+    const target=byId(location.hash.slice(1))?.closest('section.lesson');
+    if(target && routes.has(requested) && !eligible(allById.get(target.id.slice(1)),requested))return 'all';
+    return routes.get(requested)?.some(l=>l.chapter===chapter)?requested:defaultReader;
+  }
+  const path = () => {
+    if(kind==='catalog' || kind==='home') {
+      const hash=location.hash.replace(/^#outline-/,'#');
+      if(!hash || hash==='#topics' || /^#foundations(?:-\d+)?$/.test(hash))return 'foundations';
+      const name=hash.match(/^#path-([a-z]+)(?:-\d+)?$/)?.[1];
+      return routes.has(name)?name:'all';
+    }
+    const requested=new URLSearchParams(location.search).get('path');
+    if(kind==='reader')return readingPath;
+    if(kind==='lab' && requested==='ito')return 'all';
+    return routes.has(requested)?requested:'foundations';
+  };
+  const eligible=(l,track=path())=>routes.get(track).includes(allById.get(l.id));
+  const readingPath=kind==='reader'?readerPath():null;
+  const rootHash=(track=path())=>'#'+(paths[track]?'path-':'')+track;
+  const outlineHash=()=>path()==='all'?'#outline':'#outline-'+rootHash().slice(1);
+  const folderHash=c=>(path()==='all'?'#folder':rootHash())+'-'+c.num;
+  const indexUrl = () => (kind==='home'?'':'../')+'index.html'+rootHash();
+  const trackSearch=track=>'?path='+track;
+
   const historyKey = 'math199-recent-v1';
   const local = 'localStorage', session = 'sessionStorage';
   function read(area,key) {
@@ -44,11 +129,11 @@
   function visited() {
     const data = read(local,historyKey);
     return Array.isArray(data) ? data.filter(item => item && allById.has(item.id)
-      && (item.path === 'all' || (item.path === 'foundations' && allById.get(item.id).core))) : [];
+      && routes.has(item.path) && eligible(allById.get(item.id),item.path)) : [];
   }
   function lessonUrl(lesson,track,restore=false) {
     const query = new URLSearchParams();
-    if (track === 'foundations' && lesson.core) query.set('path','foundations');
+    query.set('path',track);
     if (restore) query.set('resume','1');
     return site + lesson.chapter.file + (query.size ? '?' + query : '') + '#L' + lesson.id;
   }
@@ -59,6 +144,104 @@
     if (css) a.className = css;
     return a;
   }
+  function topicGuide() {
+    const guide=document.createElement('details');
+    guide.className='topic-guide';
+    if(kind==='home')guide.id='topics';
+    const mit='https://math.mit.edu/~kehle/files/Introduction_to_functional_analysis_18_102.pdf#page=';
+    const lesson=id=>{
+      const l=allById.get(id);
+      return '<a href="'+lessonUrl(l,l.core?'foundations':'all')+'">Lesson '+id+'</a>';
+    };
+    const pages=(page,end)=>'<a href="'+mit+page+'">MIT 18.102, pp. '+page+'–'+end+'</a>';
+    guide.innerHTML=`
+      <summary>Which math should I learn first?</summary>
+      <div>
+        <h3>Start with sets, limits and averages</h3>
+        <p><strong>Topology.</strong> A topology specifies which sets are open. It includes the empty set and the whole space and is closed under arbitrary unions and finite intersections. On the real line, an open set contains a small interval around each of its points. For now, learn distances, open balls, continuity, compactness and Cauchy sequences. Save abstract topology for later.</p>
+        <p><strong>Measure.</strong> Open sets describe nearness. A σ-algebra specifies which sets we can assign mass to. On the real line, the Borel σ-algebra is the smallest σ-algebra containing all open sets. Start with length, turn it into probability, then integrate a loss to get expected risk.</p>
+        <p>${lesson('01')} · ${lesson('03')} · ${lesson('07')} · ${lesson('10')} · ${pages(4,14)} · ${pages(24,41)}</p>
+        <h3>Learn Hilbert spaces for prediction</h3>
+        <p>A norm gives a vector a length. A Banach space is a normed space where every Cauchy sequence has a limit in the space. A <strong>Hilbert space</strong> is complete in the norm given by an inner product. That extra structure gives us angles and perpendicularity.</p>
+        <p>Take square-integrable real random variables, identifying variables equal almost surely. Their inner product is E[XY]. The squared distance between a target Y and a prediction g(X) is E[(Y − g(X))²]. Among square-integrable functions of X, the closest point to Y is E[Y | X]. The prediction error is perpendicular to every such function. This is the geometry of least squares.</p>
+        <p>${lesson('11')} · ${lesson('14')} · ${lesson('15')} · ${lesson('34')} · ${pages(48,57)}</p>
+        <h3>For optimization, learn duality</h3>
+        <p>The <strong>continuous dual</strong> X* consists of all continuous linear maps from X to scalars. For example, (u, v) ↦ 3u + 4v gives a first-order change in loss if the gradient is (3, 4). Its dual norm is the largest absolute change over allowed unit steps. In the Euclidean ball that is 5. In the square |u|, |v| ≤ 1 it is 7.</p>
+        <p>${lesson('75')} · ${lesson('111')} · ${pages(15,19)}</p>
+        <h3>For embeddings, start with matrices and PCA</h3>
+        <p><strong>Spectral theory</strong> asks for which scalars λ the operator T − λI lacks a bounded inverse on the whole space. For a square matrix these are its eigenvalues. In infinite dimensions the spectrum can also contain values with no eigenvector. Learn symmetric matrices and the singular value decomposition before compact operators.</p>
+        <p>Try principal component analysis (PCA) with centered data whose covariance matrix has diagonal entries 4 and 1 and zero off-diagonal entries. A unit direction (cos θ, sin θ) captures variance 4 cos² θ + sin² θ. Which angle captures the most?</p>
+        <label class="pca-angle">Angle <input type="range" min="0" max="90" value="45" step="1" aria-label="PCA direction in degrees"><output></output></label>
+        <p>The variance is 1 + 3 cos² θ, so the first coordinate axis captures the most variance, 4. It is an eigenvector direction for the largest eigenvalue.</p>
+        <p>${lesson('16')} · ${lesson('77')} · ${pages(58,67)}</p>
+        <h3>For convergence proofs, add weak topologies</h3>
+        <p>The <strong>weak topology</strong> on X is the coarsest topology making every member of X* continuous. A sequence converges weakly to x if every fixed continuous linear test gives values converging to its value at x. For <strong>weak-star</strong> convergence in X*, test the functionals on each fixed vector of X.</p>
+        <p>In ℓ² let eₙ be 1 in coordinate n and zero elsewhere. Every continuous linear test is an inner product with a fixed square-summable vector y. For real sequences, ⟨eₙ, y⟩ = yₙ → 0, since otherwise the sum of squares would diverge. Yet ‖eₙ‖ = 1. This is weak convergence to zero without norm convergence.</p>
+        <p>${lesson('112')} · ${lesson('113')} · ${pages(42,47)}</p>
+        <p>Return to Brownian motion and stochastic calculus if you decide to study continuous-time diffusion models. You can follow any of the six paths above without them.</p>
+      </div>`;
+    const angle=guide.querySelector('input');
+    const update=()=>{
+      const variance=1+3*Math.cos(Number(angle.value)*Math.PI/180)**2;
+      guide.querySelector('output').textContent=angle.value+'° · Variance '+variance.toFixed(2);
+    };
+    angle.addEventListener('input',update);
+    update();
+    return guide;
+  }
+
+
+  function pathPicker(box) {
+    box.classList.add('path-picker');
+    const home=kind==='home'?'':'../index.html';
+    const topic=kind!=='lab' && paths[path()];
+    const heading=document.createElement(kind==='lab'?'h3':'h2');
+    heading.textContent=topic ? topic.title : 'AI study paths';
+    const top=document.createElement('div');
+    top.className='picker-heading';
+    top.append(heading);
+    if(topic)top.append(makeLink(home+'#foundations','Change path'));
+    const prompt=document.createElement('p');
+    prompt.textContent=topic?topic.question:'Start with measure and integration, then choose a question to follow.';
+    box.replaceChildren(top,prompt);
+    const list=document.createElement('ol');
+    box.append(list);
+    function row(href,name,detail){
+      const li=document.createElement('li');
+      const a=makeLink(href,'');
+      const label=document.createElement('strong');
+      const text=document.createElement('span');
+      label.textContent=name;
+      text.textContent=detail;
+      a.append(label,text);
+      li.append(a);
+      list.append(li);
+    }
+    if(!topic){
+      for(const [key,p] of Object.entries(paths))row(home+rootHash(key),p.title,p.question);
+      box.append(topicGuide());
+      return;
+    }
+    list.className='path-stages';
+    for(const [from,to,reason] of topic.stages) {
+      const l=allById.get(String(from).padStart(2,'0'));
+      const range=from===to?'Lesson '+l.id:'Lessons '+l.id+'–'+String(to).padStart(2,'0');
+      row(lessonUrl(l,path()),range,reason);
+    }
+    const practice=document.createElement('details');
+    practice.className='path-practice';
+    practice.innerHTML='<summary>Try it on the whiteboard</summary><p></p><details><summary>Show solution</summary><p></p></details>';
+    practice.querySelector('p').textContent=topic.exercise;
+    practice.querySelector(':scope > details > p').textContent=topic.answer;
+    const source=makeLink(topic.reading[1],topic.reading[0]+' ↗','path-reading');
+    box.append(practice,source);
+  }
+  if($('#ai-paths')){
+    pathPicker($('#ai-paths'));
+    window.setStudyRoute?.(path(),routes.get(path()).map(l=>l.id),paths[path()]?.title);
+  }
+
+
   function refreshRecent() {
     const recent = visited();
     const list = $('#recent-list');
@@ -75,7 +258,7 @@
   }
 
   // The writing surface is loaded only when someone asks to use it.
-  let boardAssets;
+  let boardAssets, dockBoard;
   function loadBoard() {
     if (!boardAssets) {
       const root=kind==='home'?'assets/':'../assets/';
@@ -111,7 +294,7 @@
       b.setAttribute('aria-busy','true');
       try {
         await loadBoard();
-        window.openMathBoard(board);
+        window.openMathBoard({...board,layout:dockBoard});
       } catch (error) {
         console.error(error);
         alert('The whiteboard could not open. Check your connection and try again.');
@@ -121,49 +304,53 @@
   }
   if(kind!=='reader') $('.recent').before(boardButton());
 
-  // One set of destinations on all surfaces, including the short route.
+  // One small, shared menu. Keep legacy route URLs working without route tabs.
   function setPathLinks() {
-    const guide = kind === 'home' && ['#study-guide','#area-demo','#proof-lab','#stochastic-calculus'].includes(location.hash);
-    const menu = $('#site-links');
-    menu.querySelector('[data-page=catalog]').href = site+'index.html#outline'+(path()==='foundations'?'-foundations':'');
-    const short = path() === 'foundations';
-    menu.querySelector('[data-page=sources]').href = site + 'sources.html' + (short ? '?path=foundations' : '');
-    for (const tab of $$('.reference-tabs a')) tab.search = short ? '?path=foundations' : '';
-    menu.querySelector('[data-page=lab]').href = site + 'proof-lab.html' + (path() === 'foundations' ? '?path=foundations#order' : '');
-    if (kind === 'home') {
-      menu.querySelector('[aria-current]')?.removeAttribute('aria-current');
-      menu.querySelector(guide ? '[data-page=guide]' : '[data-page=home]').setAttribute('aria-current','page');
+    const bar=$('.course-bar');
+    const suffix=trackSearch(path());
+    const link=name=>bar.querySelector('[data-page='+name+']');
+    link('home').href=indexUrl();
+    link('catalog').href=site+'index.html'+outlineHash();
+    link('sources').href=site+'sources.html'+suffix;
+    link('readings').href=site+'readings.html'+suffix;
+    link('order').href=site+'proof-lab.html'+suffix+'#order';
+    link('lab').href=site+'proof-lab.html'+suffix;
+    for(const tab of $$('.reference-tabs a'))tab.search=suffix;
+    if(kind==='lab' || kind==='sources' || kind==='readings'){
+      const targets=kind==='lab'?'[data-match],#order a[data-lesson],#card a[href]':'main a[href]';
+      for(const a of $$(targets)){
+        if(a.origin!==location.origin || a.pathname===location.pathname)continue;
+        const id=a.dataset.match || a.dataset.lesson || a.hash.match(/^#L(\d+)$/)?.[1];
+        const l=allById.get(id);
+        const c=chapters.find(c=>a.pathname.endsWith('/'+c.file));
+        if(!c)continue;
+        const included=l?eligible(l):routes.get(path()).some(l=>l.chapter===c);
+        a.search=included?suffix:'?path=all';
+      }
+      if(kind==='lab')$('nav.side .crs').href=link('catalog').href;
     }
+    let page=kind==='reader'?'catalog':kind;
+    if(kind==='home' || kind==='catalog'){
+      if(['#study-guide','#area-demo','#proof-lab','#stochastic-calculus'].includes(location.hash)) page='guide';
+      else if(['#models','#starred'].includes(location.hash))page=location.hash.slice(1);
+      else page=kind==='catalog' && library?.isOutline()?'catalog':'home';
+    }
+    bar.querySelectorAll('a[aria-current]').forEach(a=>a.removeAttribute('aria-current'));
+    link(page)?.setAttribute('aria-current','page');
   }
-  const toggle = $('#menu-toggle');
-  function closeMenus() {
-    toggle.setAttribute('aria-expanded','false');
-    $('#site-links').classList.remove('shown');
-    $('.recent').open = false;
-  }
-  toggle.onclick = () => {
-    const next = toggle.getAttribute('aria-expanded') === 'false';
-    closeMenus();
-    toggle.setAttribute('aria-expanded', String(next));
-    $('#site-links').classList.toggle('shown',next);
-  };
-  document.addEventListener('click', e => {
-    if (e.target.closest('.recent summary')) {
-      if (!$('.recent').open) { closeMenus(); refreshRecent(); }
-    } else if (!toggle.contains(e.target)) closeMenus();
-    const side = $('nav.side details');
-    if (side && !e.target.closest('nav.side') && matchMedia('(max-width:1020px)').matches) side.open=false;
+  const more=$('.recent');
+  function closeMenus(){more.open=false;}
+  more.addEventListener('toggle',()=>{if(more.open)refreshRecent();});
+  document.addEventListener('click',e=>{
+    if(!more.contains(e.target)||e.target.closest('a'))closeMenus();
   });
-  document.addEventListener('keydown',e => {
-    if (e.key !== 'Escape') return;
-    if ($('.recent').open) $('.recent summary').focus();
-    if ($('#site-links').classList.contains('shown')) toggle.focus();
-    closeMenus();
-    const d = $('nav.side details');
-    if (d?.open && matchMedia('(max-width:1020px)').matches) { d.open=false; d.querySelector('summary').focus(); }
-  });
-  $('.recent').addEventListener('toggle',() => {
-    if ($('.recent').open) refreshRecent();
+  document.addEventListener('focusin',e=>{if(!more.contains(e.target))closeMenus();});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && more.open){
+      closeMenus();
+      more.querySelector('summary').focus({preventScroll:true});
+      e.preventDefault();
+    }
   });
   if (kind === 'home') {
     const input = $('#rectangles');
@@ -194,6 +381,8 @@
   let catalog = null;
   function createCatalog() {
     const field = $('#filter-lessons');
+    const filter=makeLink('','','change-scope');
+    $('#outline-content h1').after(filter);
     const groups=$$('.lecs > li').map((row,i)=>{
       const c=chapters[i];
       const heading=row.querySelector('h2 a');
@@ -217,12 +406,15 @@
       const number=text.match(/^(?:(?:lesson|l|第)\s*)?0*(\d+)\s*课?$/);
       const part=text.match(/^(?:chapter|lecture|第)\s*0*(\d+)\s*章?$/);
       let visible=false;
+      filter.href=path()==='all'?'#outline-foundations':'#outline';
+      filter.textContent=path()==='all'?'AI lessons':'All lessons';
+      $('#outline-content h1').textContent=paths[path()]?.title || 'Lessons';
       for(const {row,c,heading,entries} of groups){
-        heading.href=(path()==='foundations'?'#foundations-':'#folder-')+c.num;
+        heading.href=folderHash(c);
         let found=false;
         for(const {a,l,corpus} of entries) {
           const match=number?+number[1]===+l.id:part?+part[1]===+c.num:words.every(w=>corpus.includes(w));
-          const show=match && (path()!=='foundations'||l.core);
+          const show=match && eligible(l);
           a.closest('li').hidden=!show;
           a.href=lessonUrl(l,path());
           if(show) found=true;
@@ -254,10 +446,8 @@
 
   // Keep the lecture as one continuous document. Explicit jumps add history
   // entries. Reading by scrolling changes the trail and the saved location only.
-  const sections = $$('section.lesson');
-  const chapter = chapters.find(c=>location.pathname.endsWith('/'+c.file));
-  const linkTo = (l,track) => l.chapter === chapter && (track !== 'foundations' || l.core)
-    ? '#L'+l.id : lessonUrl(l,track);
+  const sections = $$('section.lesson').filter(s=>eligible(allById.get(s.id.slice(1))));
+  const linkTo = (l,track) => l.chapter === chapter && track===path() ? '#L'+l.id : lessonUrl(l,track);
   const activeSection = () => sections.findLast(el => el.getBoundingClientRect().top <= Math.max(110,innerHeight*.33));
   const narrow = matchMedia('(max-width:1020px)');
   let activeId = '';
@@ -396,8 +586,8 @@
     return `<svg aria-hidden="true" viewBox="0 0 140 100" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">${art}</svg>`;
   }
 
-  // Use the same order for the pager, mini outline and end-of-lesson previews.
-  const routeFor = l => path()==='foundations' && (!l || l.core) ? core : lessons;
+  // Use the same order for the pager and end-of-lesson previews.
+  const routeFor = l => !l || eligible(l) ? routes.get(path()) : lessons;
   const arrow = '<svg class="turn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"/></svg>';
   const bookIcon = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h1m4 0h9M3 10h1m4 0h9M3 15h1m4 0h9"/></svg>';
   function destination(current,delta) {
@@ -405,7 +595,7 @@
     const target=current ? order[order.indexOf(current)+delta] :
       delta>0 && order.find(l=>l.chapter===chapter);
     if (target) return {
-      href:linkTo(target,order===core?'foundations':'all'),
+      href:linkTo(target,order===lessons?'all':path()),
       label:(delta<0?'Previous':'Next')+' · Lesson '+target.id,
       title:target.title, illustration:lessonArt(target)
     };
@@ -413,7 +603,7 @@
     return {
       href:overview?'#start':indexUrl(),
       label:overview?'Lecture '+chapter.num:'Directory',
-      title:overview?'Chapter overview':'Chapters',
+      title:overview?'Chapter overview':paths[path()]?.title || 'Chapters',
       illustration:bookIcon
     };
   }
@@ -437,34 +627,126 @@
     row.replaceChildren(preview(lesson,-1),preview(lesson,1));
     section.append(row);
   }
-  function installSteps() {
-    const dock=$('.step-links');
-    const track=$('.step-track');
-    dock.before(boardButton());
-    const board=$('.open-board');
-    for (const item of chapter.lessons) {
-      if (path()==='foundations' && !item.core) continue;
-      const a=makeLink('#L'+item.id,'');
-      a.setAttribute('aria-label','Lesson '+item.id+' · '+item.title);
-      a.dataset.tip=a.getAttribute('aria-label');
-      a.dataset.lesson=item.id;
-      track.append(a);
+  // The control stays in the sticky toolbar even when the outline is closed.
+  // Phones open a temporary menu. Desktop preferences belong to each view.
+  function setupContents(trail) {
+    const lab=kind==='lab';
+    const side=$('nav.side'), list=side.querySelector('details');
+    const key='math199-contents-'+kind;
+    const button=document.createElement('button');
+    button.type='button';
+    button.id='contents-toggle';
+    side.id='contents-panel';
+    side.setAttribute('aria-label',lab?'Proofs':'Chapter contents');
+    button.setAttribute('aria-controls',side.id);
+    button.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M10 4v16M6 9h1M6 12h1M6 15h1" stroke-linecap="round"/></svg><span>Contents</span>';
+    trail.querySelector('.rail').prepend(button);
+    let preferred=read(local,key);
+    if(typeof preferred!=='boolean') preferred=!lab;
+    document.body.classList.add('has-contents');
+    function display(open) {
+      side.hidden=!open;
+      side.parentElement.classList.toggle('contents-closed',!open);
+      list.open=open;
+      button.setAttribute('aria-expanded',String(open));
+      button.title=open?'Hide contents':'Show contents';
+      button.setAttribute('aria-label',button.title);
+      if(open) {
+        const current=side.querySelector('a[aria-current]');
+        if(current) {
+          const panel=narrow.matches?list:side;
+          const y=current.getBoundingClientRect().top-panel.getBoundingClientRect().top;
+          if(y<0||y+current.offsetHeight>panel.clientHeight)panel.scrollTop+=y-panel.clientHeight/2;
+        }
+      }
     }
-    const mount=()=> {
-      if (narrow.matches) $('nav.side').append(board,dock);
-      else $('.trail .rail').append(board,dock);
+    function sync() {
+      const landing=lab && !$('#start').hidden;
+      trail.hidden=landing;
+      document.documentElement.classList.toggle('with-trail',!landing);
+      display(!landing&&!narrow.matches&&preferred&&!side.parentElement.dataset.board);
+      if(lab){
+        const title=$('.view:not([hidden]) h2')?.textContent;
+        $('#trail-title').textContent=title||'';
+      }
+    }
+    sync();
+    narrow.addEventListener('change',sync);
+    if(lab) {
+      addEventListener('hashchange',sync);
+      addEventListener('popstate',sync);
+    }
+    function keepPlace(change){
+      // Keep the paragraph (or interactive proof step) in place after reflow.
+      const main=$('.wrap main');
+      const blocks=main.querySelectorAll('h1,h2,h3,h4,.fig,.st,p,li,.ln,summary,tr,canvas');
+      const ref=Array.from(blocks).find(el=>{
+        const r=el.getBoundingClientRect();
+        return r.height>0 && r.bottom>90 && r.top<innerHeight;
+      });
+      const before=ref?.getBoundingClientRect().top;
+      const y=scrollY;
+      change();
+      if(ref && y>0)scrollTo({top:y+ref.getBoundingClientRect().top-before,behavior:'instant'});
+      if(!lab)updateTrail();
+      queueSave();
+    }
+    dockBoard=position=>{
+      const wrap=side.parentElement;
+      keepPlace(()=>{
+        if(position)wrap.dataset.board=position;
+        else delete wrap.dataset.board;
+        sync();
+      });
     };
-    mount();
-    narrow.addEventListener('change',mount);
+    button.addEventListener('click',()=>{
+      const open=side.hidden;
+      const closeBoard=$('#math-board [data-tool="close"]');
+      if(closeBoard)closeBoard.click();
+      if(narrow.matches){display(open);return;}
+      keepPlace(()=>display(open));
+      preferred=open;
+      write(local,key,open);
+    });
+    document.addEventListener('click',e=>{
+      if(!narrow.matches || side.hidden || button.contains(e.target))return;
+      if(!side.contains(e.target) || e.target.closest('a'))display(false);
+    });
+    document.addEventListener('keydown',e=>{
+      if(e.key!=='Escape'||e.defaultPrevented||side.hidden)return;
+      if(!narrow.matches && !side.contains(e.target) && e.target!==button)return;
+      button.focus({preventScroll:true});
+      button.click();
+    });
+    document.addEventListener('focusin',e=>{
+      if(narrow.matches&&!side.hidden && !side.contains(e.target) && !trail.contains(e.target))display(false);
+    });
+    addEventListener('pageshow',e=>{
+      if(!e.persisted)return;
+      const saved=read(local,key);
+      if(typeof saved==='boolean')preferred=saved;
+      sync();
+    });
+  }
+  function initProofToolbar(){
+    const trail=document.createElement('nav');
+    trail.className='trail';
+    trail.setAttribute('aria-label','Proof navigation');
+    trail.innerHTML='<div class="rail"><a id="proof-index" href="#start">Proof lab</a><span aria-hidden="true">/</span><span id="trail-title"></span></div>';
+    $('.wrap').before(trail);
+    setupContents(trail);
+    const relocate=()=>{
+      const board=$('.open-board');
+      if(trail.hidden)more.before(board);
+      else trail.querySelector('.rail').append(board);
+    };
+    relocate();
+    addEventListener('popstate',relocate);
+    addEventListener('hashchange',relocate);
   }
   function updateTrail() {
     const el=activeSection();
     const id=el?.id.slice(1) || '';
-    const dock=$('.step-links');
-    const fraction=el?(Math.max(110,innerHeight*.33)-el.getBoundingClientRect().top)/el.offsetHeight:0;
-    const progress=Math.min(1,Math.max(0,fraction));
-    dock.style.setProperty('--read',progress);
-    if (narrow.matches) $('nav.side').style.setProperty('--read',progress);
     if (id === activeId) return;
     activeId=id;
     const lesson = allById.get(id);
@@ -480,33 +762,54 @@
       a.dataset.tip=d.label+' · '+d.title;
       a.setAttribute('aria-label',a.dataset.tip);
     }
-    for (const a of $$('nav.side a[data-l],.step-track a')) {
-      const target=a.dataset.lesson || a.dataset.l;
+    for (const a of $$('nav.side a[data-l]')) {
+      const target=a.dataset.l;
       if (target===id) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');
-      if (a.dataset.lesson) a.classList.toggle('earlier',Number(target)<Number(id));
     }
-    const summary = $('nav.side summary');
-    summary.textContent=lesson?'Lesson '+id:'Lecture '+chapter.num;
+    $('#short-title').textContent=lesson?'Lesson '+id:'Overview';
   }
 
   function initReader() {
     const intro = $('main header');
-    const first = chapter.lessons[0];
+    const first = routes.get(path()).find(l=>l.chapter===chapter);
+    // A filtered chapter keeps its original numbers and links. References to
+    // material outside the chosen route can still open the full chapter.
+    if(path()!=='all'){
+      $('main > .next')?.remove();
+      for(const s of $$('section.lesson'))s.hidden=!sections.includes(s);
+      for(const a of $$('nav.side a[data-l], .opening .map a[href^="#L"]')){
+        const l=allById.get(a.dataset.l || a.hash.slice(2));
+        if(l && !eligible(l))a.closest('li,tr').hidden=true;
+      }
+      for(const a of $$('main a[href]')) {
+        if(a.origin!==location.origin)continue;
+        if(a.pathname===location.pathname){
+          if(byId(a.hash.slice(1))?.closest('section.lesson[hidden]'))a.search='?path=all';
+          continue;
+        }
+        const target=allById.get(a.hash.match(/^#L(\d+)$/)?.[1]);
+        if(target && eligible(target) && a.pathname.endsWith('/'+target.chapter.file))a.search=trackSearch(path());
+        if(/\/(proof-lab|sources|readings)\.html$/.test(a.pathname))a.search=trackSearch(path());
+      }
+    }
     const menu = $('nav.side .lt');
-    menu.replaceChildren(makeLink('#start','Lecture '+chapter.num+' · '+chapter.title));
-    const folderUrl='index.html#'+(path()==='foundations'?'foundations-':'folder-')+chapter.num;
-    $('nav.side .crs').href=folderUrl;
-    $('nav.side .crs').textContent='Chapter '+chapter.num;
+    menu.replaceChildren(makeLink('#start',chapter.title));
+    const folderUrl='../index.html'+folderHash(chapter);
     const trail=document.createElement('nav');
     trail.className='trail';
     trail.setAttribute('aria-label','Reading position');
-    trail.innerHTML='<div class="rail"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a id="parent-folder"></a><span aria-hidden="true">/</span><a id="chapter-top" href="#start"></a><span aria-hidden="true">/</span><span id="trail-title"></span><div class="step-links"><a id="prev-step">'+arrow+'</a><div class="step-track"></div><a id="next-step">'+arrow+'</a></div></div>';
+    trail.innerHTML='<div class="rail"><a id="chapter-top"></a><span aria-hidden="true">/</span><span id="trail-title"></span><span id="short-title"></span><div class="step-links"><a id="prev-step">'+arrow+'</a><a id="next-step">'+arrow+'</a></div></div>';
     $('.wrap').before(trail);
-    $('#parent-folder').textContent='Chapters';
-    $('#parent-folder').href=indexUrl();
     $('#chapter-top').textContent='Chapter '+chapter.num;
     $('#chapter-top').href=folderUrl;
     $('#chapter-top').title='Open chapter folder';
+    $('nav.side .crs').remove();
+    $('nav.side .pn').replaceChildren(makeLink(chapter.pdf,'Chapter PDF'));
+    const extra=$('nav.side .pn');
+    if(paths[path()])extra.prepend(makeLink(indexUrl(),paths[path()].title));
+    if(chapter.lessons.length!==sections.length)extra.append(makeLink(chapter.file+'?path=all','Full chapter'));
+    $('.step-links').before(boardButton());
+    setupContents(trail);
     const actions=document.createElement('div');
     actions.className='actions';
     const jump=makeLink('#L'+first.id,'Start lesson '+first.id,'primary-action');
@@ -514,7 +817,10 @@
     intro.append(actions);
     const ai = $$('.opening h2').find(h=>h.textContent.trim()==='Where AI uses this');
     const pre = $$('.opening h2').find(h=>h.textContent.trim()==='Before you start');
-    if (pre) pre.id='prerequisites';
+    if(pre){
+      pre.id='prerequisites';
+      if(chapter.lessons.length!==sections.length)pre.textContent='Prerequisites for the full chapter';
+    }
     if (ai && pre) {
       const note=document.createElement('details');
       note.className='ai-note';
@@ -525,20 +831,17 @@
       while (ai.nextElementSibling && ai.nextElementSibling!==pre) note.append(ai.nextElementSibling);
       ai.remove();
     }
-    installSteps();
     for (const section of sections) installCards(section);
     activeId=null;
     updateTrail();
     let frame=0;
     addEventListener('scroll',()=>{frame ||= requestAnimationFrame(()=>{frame=0;updateTrail();});},{passive:true});
     addEventListener('resize',updateTrail);
-    $('.side').addEventListener('click',e=>{
-      if (e.target.closest('a') && narrow.matches) $('nav.side details').open=false;
-    });
   }
-  if (kind==='reader' && chapter) initReader();
+  if(kind==='reader' && chapter)initReader();
+  if(kind==='lab')initProofToolbar();
   const library = (kind==='home'||kind==='catalog') && window.createCourseLibrary ?
-    window.createCourseLibrary({chapters,lessons,allById,lessonArt,lessonUrl,makeLink,fold,site,kind,path,read,write}) : null;
+    window.createCourseLibrary({chapters,lessons,allById,lessonArt,lessonUrl,makeLink,fold,site,kind,path,read,write,eligible,rootHash,folderHash,paths,pathPicker}) : null;
   // Persist layout relative to a specific paragraph, so reopening a disclosure
   // or changing viewport size does not move the reader to a different lesson.
   const details = kind==='reader' ? $$('main details') : [];
@@ -578,11 +881,11 @@
     if (restoring || document.visibilityState==='prerender') return;
     const state=capture();
     try { history.replaceState({...history.state,math199:state},''); } catch { /* May be disabled for file URLs. */ }
-    if (state.library && (!location.hash || /^#(all|starred|models|foundations|folder-|foundations-|lecture-)/.test(location.hash))) {
+    if (state.library && (!location.hash || /^#(all|starred|models|foundations|path-|folder-|foundations-|lecture-)/.test(location.hash))) {
       write(session,library.key(),state);
     } else if (state.folder) write(session,folderKey(),state);
     if (state.id) {
-      const track=path()==='foundations' && allById.get(state.id)?.core?'foundations':'all';
+      const track=eligible(allById.get(state.id))?path():'all';
       write(local,posKey(track,state.id),state);
       const entries=visited();
       if (entries[0]?.id!==state.id || entries[0]?.path!==track) {
@@ -613,11 +916,15 @@
     let state=history.state?.math199;
     if (state?.hash!==location.hash) state=null;
     const browsing=library && !library.isOutline();
-    const destination=browsing && /^#(lecture-\d+|lectures)$/.test(location.hash) ? null : fragment();
-    if (!state && browsing && location.hash && !destination) {
+    let destination=browsing && /^#(lecture-\d+|lectures)$/.test(location.hash) ? null : fragment();
+    if (!state && browsing && location.hash && location.hash!=='#topics' && !destination) {
       state=read(session,library.key());
     }
     if (library) library.restore(state?.library);
+    if(kind==='home' && location.hash==='#topics'){
+      destination=byId('topics');
+      if(!state)destination.open=true;
+    }
     if (!state && catalog && !browsing && !destination) {
       const previous=read(session,folderKey());
       if (isArrival) state=previous;
