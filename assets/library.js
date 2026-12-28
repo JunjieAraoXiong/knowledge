@@ -312,46 +312,58 @@ window.createCourseLibrary = function({
   }
   function folderArt(c) {
     const id = `lecture-folder-${c.num}-${folderArt.seq = (folderArt.seq || 0) + 1}`;
-    const [light, base, deep] = [
-      ['#6fd8c6','#179b90','#096660'], ['#83cefc','#348edc','#2362a1'],
-      ['#ffda8a','#d7892e','#ae5c19'], ['#b6bcff','#7681dc','#4b519b'],
-      ['#8bd8d9','#2ea2b3','#136475'], ['#ffc1ad','#dc7d66','#ab4d41'],
-      ['#accfa2','#5fa581','#36745d'], ['#c4b5f4','#8f79cf','#64449d']
-    ][(+c.num-1)%8];
-    const symbol={
-      real:'<path d="M10 78H132M18 92V10M22 70C60 18 67 14 127 14"/><path stroke-dasharray="5 6" d="M18 14H127"/>',
-      information:'<path d="M12 82H128M18 81V23H38V81M54 81V45H74V81M90 81V64H110V81"/>',
-      functional:'<path d="M10 82H126M20 82L91 12M80 14L91 12L89 24M80 82V71H91"/><path stroke-dasharray="6 5" d="M91 12V82"/>'
+    const colors = [
+      ['#71ead5','#25bfab','#089784','#086c69'], ['#8bdcff','#4aaef9','#2784e6','#195cb1'],
+      ['#ffdf84','#ffb642','#ed8a22','#b2590b'], ['#b5caff','#859bf9','#6474e3','#4449a2'],
+      ['#83e6f6','#37c5dd','#139ebd','#0a6888'], ['#ffbca8','#ff896f','#ed644f','#b53b30'],
+      ['#aae8ad','#60c682','#33a764','#217749'], ['#d7bcff','#b18af1','#9160de','#6336a2']
+    ];
+    const [light,mid,base,deep] = c.slug === 'ai' ? ['#8bede8','#33c7c6','#0b9ea7','#006a7c'] : colors[(+c.num-1)%colors.length];
+    // Draw the subject marks around the centre of the flap.
+    const dots = (points,r=4) => points.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="white" stroke="none"/>`).join('');
+    const mark = c.slug && {
+      real: '<path d="M-12 18C3 31 -4 -31 12 -18" stroke-width="5"/>'+dots([[-12,18],[12,-18]],3.6),
+      linear: '<path d="M-15-19H-22V19H-15M15-19H22V19H15"/>'+dots([-11,0,11].flatMap(x=>[-11,0,11].map(y=>[x,y])),3),
+      measure: '<path d="M-27 18H27M-23 17V9H-12V2H0V-8H12V-14H23V17M-12 17V9M0 17V2M12 17V-8" stroke-width="3.2"/><path d="M-26 7C-9 5 -4 -20 25 -20"/>',
+      probability: '<path d="M-29 15C-9 15 -12 -18 0 -18S9 15 29 15Z" fill="white" fill-opacity=".14"/><path d="M0-16V14" stroke-width="2.5" stroke-dasharray="3 6" opacity=".75"/>',
+      information: '<path d="M-20 15V-3M-7 15V-16M7 15V-8M20 15V5" stroke-width="8"/>',
+      functional: '<path d="M-25 16H25M-20 15L15-18L14-6M15-18L3-18M6 16V7H15"/><path d="M15-4V16" stroke-dasharray="3 6" stroke-width="3"/>',
+      harmonic: '<path d="M-29 0H29" opacity=".5" stroke-width="2.5"/><path d="M-29 0Q-15-33 0 0T29 0" stroke-width="4.6"/>',
+      stochastic: '<path d="M-27 16L-18 1L-12 7L-5-10L5 7L13-9L18-3L27-18"/>'+dots([[-27,16],[27,-18]],4.5),
+      ai: '<path d="M-23-12L0-18L23-12L0 0ZM-23 12L0 18L23 12L0 0ZM-23-12L0 18L23-12M-23 12L0-18L23 12" stroke-width="2.5" opacity=".72"/>'+dots([[-23,-12],[-23,12],[0,-18],[0,0],[0,18],[23,-12],[23,12]],4.6)
     }[c.slug];
-    const art=symbol?'<svg viewBox="0 0 140 100" fill="none" stroke="white" stroke-width="4" stroke-linecap="round">'+symbol+'</svg>':lessonArt(allById.get(c.art || c.lessons[0].id));
-    const motif = art.replace('<svg ',
-      '<svg x="74" y="45" width="70" height="50" style="width:70px;height:50px;stroke-width:3.35;transform:none;--diagram:#fff;--highlight:#fff" ');
-    const lip = 'M14 35H146Q156 35 155 45L151 99Q150 108 141 108H19Q10 108 9 99L5 45Q4 35 14 35Z';
+    const insignia = mark
+      ? `<g transform="translate(80 69)" opacity=".9" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${mark}</g>`
+      : `<text x="42" y="81" fill="white" text-anchor="middle" style="font:700 35px -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;letter-spacing:-1px">${c.num}</text>
+         <g opacity=".92">${lessonArt(allById.get(c.art || c.lessons[0].id)).replace('<svg ',
+           '<svg x="74" y="44" width="70" height="50" style="width:70px;height:50px;stroke-width:3.35;transform:none;--diagram:#fff;--highlight:#fff" ')}</g>`;
+    const flap = 'M17 31H143Q155 31 154.5 43L152 97Q151.5 108 140 108H20Q8.5 108 8 97L5.5 43Q5 31 17 31Z';
     return `<svg aria-hidden="true" viewBox="0 0 160 116" fill="none">
       <defs>
-        <linearGradient id="${id}-back" x2="0" y2="1">
-          <stop stop-color="${base}"/><stop offset=".33" stop-color="${deep}"/>
+        <radialGradient id="${id}-shadow"><stop stop-color="#142e46" stop-opacity=".28"/><stop offset="1" stop-color="#142e46" stop-opacity="0"/></radialGradient>
+        <linearGradient id="${id}-tab" x2="0" y2="1">
+          <stop stop-color="${mid}"/><stop offset=".24" stop-color="${deep}"/>
         </linearGradient>
-        <linearGradient id="${id}-face" x1="0" y1="0" x2=".16" y2="1">
-          <stop stop-color="${light}"/><stop offset=".49" stop-color="${base}"/>
-          <stop offset="1" stop-color="${deep}"/>
+        <linearGradient id="${id}-face" x2=".08" y2="1">
+          <stop stop-color="${light}"/><stop offset=".24" stop-color="${mid}"/>
+          <stop offset=".94" stop-color="${base}"/><stop offset="1" stop-color="${deep}"/>
         </linearGradient>
-        <linearGradient id="${id}-glint" x2="1" y2=".14">
-          <stop stop-color="#fff" stop-opacity=".24"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/>
+        <linearGradient id="${id}-sheen" x2=".84" y2=".42">
+          <stop stop-color="white" stop-opacity=".22"/><stop offset=".68" stop-color="white" stop-opacity="0"/>
         </linearGradient>
       </defs>
-      <rect x="12" y="96" width="136" height="16" rx="8" fill="#0c2837" opacity=".08"/>
-      <path d="M9 97V16Q9 6 19 6H50Q55 6 59 10L65 15Q68 18 74 18H141Q151 18 151 28V97Q151 109 140 109H20Q9 109 9 97Z" fill="url(#${id}-back)"/>
-      <path d="M11 17Q11 8 20 8H50Q54 8 58 12L64 17Q67 20 74 20H140" stroke="#fff" stroke-opacity=".36" stroke-width="1.6"/>
-      <rect x="21" y="23" width="118" height="50" rx="5" fill="#dce8ed"/>
-      <rect x="16" y="28" width="128" height="48" rx="5" fill="white"/>
-      <path d="M16 33H144" stroke="${deep}" stroke-opacity=".14" stroke-width="4"/>
-      <path d="${lip}" fill="url(#${id}-face)" stroke="${deep}" stroke-opacity=".38"/>
-      <path d="M6 45Q5 36 14 36H146Q155 36 154 45L154 48Q77 59 8 78Z" fill="url(#${id}-glint)"/>
-      <path d="M7 45Q6 36.5 15 36.5H145Q154 36.5 153 45" stroke="#fff" stroke-width="1.8" opacity=".65"/>
-      <path d="M11 98Q12 105 20 105H140Q148 105 149 98" stroke="#fff" stroke-width="1.4" opacity=".25"/>
-      <text x="41" y="82" fill="white" text-anchor="middle" style="font:700 35px -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;letter-spacing:-1px;fill:white;text-shadow:0 1px 1px rgb(0 35 60 / .16)">${c.num}</text>
-      <g opacity=".92">${motif}</g>
+      <ellipse cx="80" cy="108" rx="80" ry="7.5" fill="url(#${id}-shadow)"/>
+      <rect x="10" y="92" width="140" height="19" rx="10" fill="${deep}" opacity=".12"/>
+      <path d="M9 96V17Q9 5 21 5H49C61 5 61 17 73 17H139Q151 17 151 29V96Z" fill="url(#${id}-tab)" stroke="${deep}" stroke-opacity=".4"/>
+      <path d="M10 17Q10 6 21 6H49C61 6 61 18 73 18H139Q150 18 150 29" stroke="white" stroke-width="1.6" opacity=".38"/>
+      <rect x="20" y="21.5" width="120" height="40" rx="5" fill="#e1edf2"/>
+      <rect x="15" y="25" width="130" height="40" rx="6" fill="#fff" stroke="#43617d" stroke-opacity=".24"/>
+      <path d="M15 30H145" stroke="#19384d" stroke-width="2" opacity=".13"/>
+      <path d="${flap}" fill="url(#${id}-face)" stroke="${deep}" stroke-opacity=".55"/>
+      <path d="${flap}" fill="url(#${id}-sheen)"/>
+      <path d="M7 44Q6 32.5 17 32.5H143Q154 32.5 153 44" stroke="white" stroke-opacity=".77" stroke-width="2"/>
+      <path d="M9.5 96Q10 105.5 20 105.5H140Q150 105.5 150.5 96" stroke="white" stroke-opacity=".25" stroke-width="1.5"/>
+      ${insignia}
     </svg>`;
   }
 
@@ -399,7 +411,7 @@ window.createCourseLibrary = function({
     return new Set(Array.isArray(data)?data.filter(id=>/^[cls]\d{2,3}$/.test(id)):[]);
   };
   let starred=favoriteIds(), place='', chapter=null;
-  const viewModes={folders:'grid',files:'list',subjects:matchMedia('(max-width:480px)').matches?'list':'grid'};
+  const viewModes={folders:'grid',files:'list',subjects:!home && matchMedia('(max-width:480px)').matches?'list':'grid'};
   function refreshModes(){
     for(const key of Object.keys(viewModes)){
       const value=read(local,'math199-view-'+key);
@@ -542,6 +554,7 @@ window.createCourseLibrary = function({
     };
   }
   const syncTree=createTree();
+  const desktop=home && window.createNotesDesktop?.({shell,files,field,items,part,makeLink,icon,read,write});
 
 
   function renderPath(){
@@ -554,7 +567,8 @@ window.createCourseLibrary = function({
     const section=onShelf()?'Subjects':saved?'Starred':modelsPage?'3D models':
       path()==='all'?'All chapters':paths[path()]?.title || 'Research paths';
     document.title=(subject?.title || chapter?.title || section)+' · Our scholarly quest';
-    identity.querySelector('h1').textContent=top && place==='#all'?section:'Our scholarly quest';
+    identity.querySelector('h1').textContent=desktop ?
+      (paths[path()]?'Research paths':section) : top && place==='#all'?section:'Our scholarly quest';
     heading.hidden=!top;
     scope.href=onShelf()?'#foundations':'#subjects';
     scope.textContent=onShelf()?'Research paths':'Subjects';
@@ -610,7 +624,10 @@ window.createCourseLibrary = function({
     text.append(part('strong',null,c.title));
     a.append(graphic,text);
     const tag=c.key?'subject ':'chapter ';
-    if(c.key)text.append(part('span','subject-question',c.question));
+    if(c.key){
+      text.append(part('span','subject-question',c.question));
+      a.setAttribute('aria-description',c.question);
+    }
     a.setAttribute('aria-label','Open '+tag+c.num+', '+c.title);
     row.append(a,star((c.key?'s':'c')+c.num,tag+c.num));
     return row;
@@ -746,6 +763,7 @@ window.createCourseLibrary = function({
     $('#file-count').textContent=text?plural(nf+nl,'result'):'';
     $('#clear-files').hidden=!raw;
     items.dataset.mode=subject?'subject':viewKey;
+    if(desktop)desktop.update({folders:nf,lessons:nl,search:!!text,modelsPage,subjects:onShelf(),compact});
   }
   function restore(info){
     // Back can leave the browser for the outline while the drawer is open.
@@ -755,6 +773,7 @@ window.createCourseLibrary = function({
     const guide=home && ['#study-guide','#stochastic-calculus','#area-demo','#proof-lab'].includes(location.hash);
     shell.hidden=outline||guide;
     if(home) {
+      desktop?.setVisible(!guide);
       for (const child of mount.children) if(child!==shell)child.hidden=!guide;
       if(guide){
         document.title='Study guide · Our scholarly quest';

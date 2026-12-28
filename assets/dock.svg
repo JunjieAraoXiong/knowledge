@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dock-blue-tab" x2="0" y2="1">
+      <stop stop-color="#56bdfa"/>
+      <stop offset=".29" stop-color="#0872c9"/>
+    </linearGradient>
+    <linearGradient id="dock-blue-face" x2=".08" y2="1">
+      <stop stop-color="#a3e9ff"/>
+      <stop offset=".28" stop-color="#60c4ff"/>
+      <stop offset=".93" stop-color="#2492ef"/>
+      <stop offset="1" stop-color="#1672cf"/>
+    </linearGradient>
+    <linearGradient id="dock-jade" x2=".25" y2="1">
+      <stop stop-color="#61dfb6"/>
+      <stop offset=".49" stop-color="#17bc94"/>
+      <stop offset="1" stop-color="#008776"/>
+    </linearGradient>
+    <linearGradient id="dock-cream" x2="0" y2="1">
+      <stop stop-color="#fffef9"/>
+      <stop offset=".7" stop-color="#fff5d9"/>
+      <stop offset="1" stop-color="#ffe6ac"/>
+    </linearGradient>
+    <linearGradient id="dock-gold" x2=".3" y2="1">
+      <stop stop-color="#ffeb71"/>
+      <stop offset=".48" stop-color="#ffc326"/>
+      <stop offset="1" stop-color="#ee8105"/>
+    </linearGradient>
+    <linearGradient id="dock-copper" x2=".18" y2="1">
+      <stop stop-color="#ffba63"/>
+      <stop offset=".46" stop-color="#f48933"/>
+      <stop offset="1" stop-color="#ce4c17"/>
+    </linearGradient>
+    <linearGradient id="dock-paper" x2=".07" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#fff4df"/>
+    </linearGradient>
+    <linearGradient id="dock-violet" x2=".22" y2="1">
+      <stop stop-color="#ab94ff"/>
+      <stop offset=".51" stop-color="#7d5beb"/>
+      <stop offset="1" stop-color="#4935bf"/>
+    </linearGradient>
+    <linearGradient id="dock-liquid" x2="0" y2="1">
+      <stop stop-color="#9cffff"/>
+      <stop offset="1" stop-color="#53ceff"/>
+    </linearGradient>
+    <linearGradient id="dock-rim" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".67"/>
+      <stop offset=".32" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".26"/>
+    </linearGradient>
+    <linearGradient id="dock-page-edge" x2="0" y2="1">
+      <stop stop-color="#bbcfdb"/>
+      <stop offset=".34" stop-color="#fff"/>
+      <stop offset="1" stop-color="#e3ecf4"/>
+    </linearGradient>
+    <linearGradient id="dock-book-blue" x2=".12" y2="1">
+      <stop stop-color="#5eaaf6"/>
+      <stop offset=".62" stop-color="#317cd8"/>
+      <stop offset="1" stop-color="#1c58a7"/>
+    </linearGradient>
+    <linearGradient id="dock-book-red" x2=".18" y2="1">
+      <stop stop-color="#ff997d"/>
+      <stop offset=".64" stop-color="#ec6055"/>
+      <stop offset="1" stop-color="#c93e37"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="subjects" viewBox="0 0 48 48">
+    <path fill="url(#dock-blue-tab)" stroke="#1878be" stroke-width=".6"
+      d="M3 38V9.5Q3 5 7.5 5H15c4 0 4 4 8 4h17.5Q45 9 45 13.5V38Z"/>
+    <path fill="none" stroke="#fff" stroke-opacity=".54" stroke-width=".7"
+      d="M3.6 10q0-4.4 4-4.4H15c4 0 4 4 8 4h17.4q4 0 4 4"/>
+    <rect x="6.4" y="10.6" width="35.2" height="18" rx="2" fill="#d1e5f5"/>
+    <rect x="4.9" y="12.1" width="38.2" height="18" rx="2.2" fill="#fff"/>
+    <path stroke="#98c9e8" stroke-opacity=".55" d="M5 14h38"/>
+    <path fill="url(#dock-blue-face)" stroke="#167ccc" stroke-width=".55"
+      d="M5.7 14.6h36.6c3.1 0 4.4 1.6 4.2 4.6l-1.2 20Q45 43 41 43H7q-4 0-4.3-3.8l-1.2-20c-.2-3 1.1-4.6 4.2-4.6Z"/>
+    <path stroke="url(#dock-rim)" stroke-width="1" fill="none"
+      d="M5.9 15.3h36.2c2.7 0 3.9 1.3 3.7 3.9l-1.2 19.6q-.3 3.3-3.6 3.3H7q-3.3 0-3.6-3.3L2.2 19.2q-.3-3.9 3.7-3.9Z"/>
+  </symbol>
+
+  <symbol id="paths" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="11" fill="url(#dock-jade)" stroke="#098969" stroke-opacity=".6" stroke-width=".7"/>
+    <rect x="2.8" y="2.8" width="42.4" height="42.4" rx="10.3" fill="none" stroke="url(#dock-rim)"/>
+    <g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 33v-3c0-8-11-5-11-13v-5m11 18c0-8 11-5 11-13v-5"/>
+      <path d="m8 16 5-5 5 5m12 0 5-5 5 5"/>
+    </g>
+    <circle cx="24" cy="35" r="4" fill="#078d79" stroke="#fff" stroke-width="3"/>
+  </symbol>
+
+  <symbol id="starred" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="11" fill="url(#dock-cream)" stroke="#e3c790" stroke-width=".7"/>
+    <rect x="3" y="3" width="42" height="42" rx="10.1" stroke="#fff" stroke-opacity=".92" fill="none"/>
+    <path d="M24 9 29 19 40 20.5 32 28 34 39 24 34 14 39 16 28 8 20.5 19 19Z" fill="#a45200" opacity=".16" stroke="#a45200" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M24 8 29 18 40 19.5 32 27 34 38 24 33 14 38 16 27 8 19.5 19 18Z" fill="url(#dock-gold)" stroke="#f4a116" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M24 24V8l-5 10ZM24 24l16-4.5L29 18ZM24 24 14 38l10-5Z" fill="#fff29c" opacity=".86"/>
+    <path d="M24 24V8l5 10ZM24 24 8 19.5l8 7.5ZM24 24l10 14-2-11Z" fill="#ed8300" opacity=".52"/>
+    <path d="M24 24v9l10 5Z" fill="#ffbf0f"/>
+  </symbol>
+
+  <symbol id="lessons" viewBox="0 0 48 48">
+    <rect x="5" y="2" width="39" height="44" rx="6" fill="url(#dock-copper)" stroke="#bd551e" stroke-width=".7"/>
+    <rect x="5.8" y="2.8" width="37.4" height="42.4" rx="5.2" stroke="url(#dock-rim)" fill="none"/>
+    <rect x="10" y="8" width="30.5" height="34" rx="2.6" fill="#aa410b" opacity=".46"/>
+    <rect x="10" y="6.8" width="30.5" height="34" rx="2.6" fill="#ffd8a6"/>
+    <rect x="10" y="5.3" width="30.5" height="34" rx="2.6" fill="url(#dock-paper)"/>
+    <path d="M15 6v33" stroke="#f9a477" stroke-width="1.2" opacity=".64"/>
+    <path d="M19 14h8m-8 6h16m-16 6h16m-16 6h11" stroke="#87a2b7" stroke-linecap="round" stroke-width="1.7" fill="none"/>
+    <path fill="#df5b24" d="M30 5.3h7v11L33.5 14 30 16.3Z"/>
+    <path d="M4 10h6M4 19h6M4 28h6M4 37h6" stroke="#954116" stroke-width="4" stroke-linecap="round"/>
+    <path d="M4 9.5h6M4 18.5h6M4 27.5h6M4 36.5h6" stroke="#ffe6bd" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="lab" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="11" fill="url(#dock-violet)" stroke="#4d36b0" stroke-opacity=".7" stroke-width=".7"/>
+    <rect x="2.8" y="2.8" width="42.4" height="42.4" rx="10.3" fill="none" stroke="url(#dock-rim)"/>
+    <path d="M20 10v10l-9 14a3 3 0 0 0 2.7 4.5h20.6A3 3 0 0 0 37 34l-9-14V10Z" fill="#fff" opacity=".14"/>
+    <path d="M17.4 27c5-3.6 9 3.6 14.2 1l4.6 8H12Z" fill="url(#dock-liquid)"/>
+    <path d="M20 10v10l-9 14a3 3 0 0 0 2.7 4.5h20.6A3 3 0 0 0 37 34l-9-14V10M17.5 10h13" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="23" cy="23" r="1.5" fill="#c7ffff"/>
+    <circle cx="26.5" cy="31" r="1.5" fill="#fff"/>
+    <circle cx="21" cy="33" r="1" fill="#fff"/>
+  </symbol>
+
+  <symbol id="references" viewBox="0 0 48 48">
+    <g stroke-linejoin="round" stroke-width=".65">
+      <path d="M10 31H44q1 0 1 1v11q0 1-1 1H10a6.5 6.5 0 0 1 0-13Z" fill="url(#dock-book-blue)" stroke="#2058ac"/>
+      <path d="M11 33h32q-2.8 4.5 0 9H11a4.5 4.5 0 0 1 0-9Z" fill="url(#dock-page-edge)" stroke="#26586d" stroke-opacity=".42"/>
+      <path d="M5 18H38a6.5 6.5 0 0 1 0 13H5q-1 0-1-1V19q0-1 1-1Z" fill="url(#dock-jade)" stroke="#087c70"/>
+      <path d="M6 20H37a4.5 4.5 0 0 1 0 9H6q2.8-4.5 0-9Z" fill="url(#dock-page-edge)" stroke="#26586d" stroke-opacity=".42"/>
+      <path d="M10 5H41q1 0 1 1v11q0 1-1 1H10a6.5 6.5 0 0 1 0-13Z" fill="url(#dock-book-red)" stroke="#c44839"/>
+      <path d="M11 7H40q-2.8 4.5 0 9H11a4.5 4.5 0 0 1 0-9Z" fill="url(#dock-page-edge)" stroke="#26586d" stroke-opacity=".42"/>
+    </g>
+    <path d="M13 12h25M8 25h23M15 38h26" fill="none" stroke="#9db3c3" stroke-opacity=".48"/>
+    <path d="M11 5.7h29M6 18.7h31M11 31.7h32" stroke="white" stroke-opacity=".52" stroke-width=".8" fill="none"/>
+    <path d="M24 8.4h7V22l-3.5-2.8L24 22Z" fill="#733314" opacity=".16"/>
+    <path d="M23 7.2h7v13.6L26.5 18 23 20.8Z" fill="url(#dock-gold)" stroke="#d48913" stroke-width=".55" stroke-linejoin="round"/>
+  </symbol>
+</svg>
