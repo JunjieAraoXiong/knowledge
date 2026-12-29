@@ -1,0 +1,64 @@
+/* Reading lists, citations, and the two short lecture collections. */
+body {--ink:var(--navy);--sea:var(--teal);--rule:var(--line)}
+main {font:400 var(--index-text)/1.54 var(--serif)}
+#main-content header {padding:36px 0 26px}
+main header>p {max-width:none;margin:14px 0 0;text-wrap:pretty}
+main header>p:not(.attribution) {text-align:center}
+main header .return {font:600 15px/1.4 var(--sans);margin-bottom:20px}
+#main-content h1 {font:var(--index-title);letter-spacing:-.02em;text-align:center;margin:0}
+#main-content .kicker {font:550 15px/1.4 var(--sans);color:var(--slate);margin:0 0 5px}
+main section {display:block;padding:28px 0 32px}
+main section>div+div {margin-top:16px}
+#main-content section h2,main #watch-guide h2 {font:var(--index-subhead);letter-spacing:-.015em;margin:0}
+main section .notes {max-width:none}
+main .notes h3 {font:600 1.03em/1.4 var(--serif);color:var(--navy)}
+main .notes .formula {border-left:2px solid var(--line);padding-left:12px;font-size:1em}
+main .notes :is(.exercise,.check,.experiment),main .control {border-radius:4px}
+main .notes .exercise p {font-size:var(--index-text)}
+main .notes .exercise h3 {font-size:18px}
+main figure,main .control {margin:16px auto 0}
+main .links {margin:2px 0 -8px}
+main .jump {margin:18px 0 0;font:550 16px/1.4 var(--sans);color:var(--slate)}
+.course-information .jump {gap:0 16px;justify-content:space-between}
+.course-information .jump a span {color:var(--slate)}
+footer {font:550 15px/1.4 var(--sans)}
+
+/* Group together each lecture's sources and keep PDF links beside the reading. */
+main .reference-tabs {align-items:stretch;padding-top:0;font-size:15px}
+main .reference-tabs a {display:flex;align-items:center;border-bottom-width:2px}
+main .filters {margin-top:22px}
+main .filters :is(input,select) {height:40px;padding:5px 9px;font-size:16px;border-color:#b9c6c8}
+main #count {font-size:15px;color:var(--slate)}
+.course-sources article {border-top:1px solid var(--line);margin:0;padding:12px 0 14px}
+.course-sources article:last-child {padding-bottom:0}
+.course-sources article:target {padding-left:12px}
+.course-sources article h3 {margin-bottom:6px}
+.course-sources h3 a {font:500 var(--index-text)/1.4 var(--serif);color:#233c47;text-decoration:none}
+.course-sources h3 a:hover {color:var(--teal);text-decoration:underline}
+.course-sources article .byline {margin:4px 0 0;color:var(--slate);line-height:1.5}
+main .row {padding:12px 0;border-top:1px solid var(--line);column-gap:14px}
+main .row+.row {margin-top:0}
+main .row:last-child {padding-bottom:0}
+main .row small {color:var(--slate);font-weight:450}
+main .row small a {color:var(--teal);font-weight:550}
+main .row .topic {margin-top:3px}
+main .row .open {white-space:nowrap}
+main #watch-guide h2 {margin-top:28px}
+main .watch-list {font-size:16px}
+main .watch-list b {color:var(--slate)}
+main .watch-list .first {background:var(--paper)}
+@media (min-width:791px) {
+  .watch-list th,.watch-list td {padding:11px 8px;vertical-align:top}
+  .watch-list th:first-child {width:26%}
+  .watch-list th a {gap:7px}
+  .watch-list td:last-child a {display:block}
+  .watch-list td:last-child a+a {margin-left:0}
+}
+@media (max-width:740px) {
+  #main-content header {padding:26px 0 20px}
+  main section {padding:22px 0 26px}
+  main .reference-tabs {gap:12px;justify-content:space-between;font-size:14px}
+  main .reference-tabs a {text-align:center}
+  main .row {column-gap:10px}
+  main .row .open {font-size:15px}
+}

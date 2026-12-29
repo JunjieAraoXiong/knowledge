@@ -284,7 +284,6 @@
     const suffix=trackSearch(path());
     const link=name=>bar.querySelector('[data-page='+name+']');
     link('home').href=(kind==='home'?'':'../')+'index.html#subjects';
-    link('home').textContent=document.body.classList.contains('terminal-page')?'~/notes':'Subjects';
     link('catalog').href=site+'index.html'+(kind==='information'?'#outline':outlineHash());
     link('sources').href=site+'sources.html'+suffix;
     link('readings').href=site+'readings.html'+suffix;
@@ -463,145 +462,9 @@
   const activeSection = () => sections.findLast(el => el.getBoundingClientRect().top <= Math.max(110,innerHeight*.33));
   const narrow = matchMedia('(max-width:1020px)');
   let activeId = '';
-  function lessonArt(lesson) {
-    const n = +lesson.id, k = n % 3, ink = 'var(--diagram)', gold = 'var(--highlight)';
-    let art = '';
-    const line = (d, color = ink, opacity = 1, fill = 0) => {
-      art += `<path d="${d}" stroke="${color}" opacity="${opacity}" fill="${color}" fill-opacity="${fill}"/>`;
-    };
-    const ghost = d => line(d, ink, .3);
-    const mark = (x,y,r=3.5,color=gold) => {
-      art += `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="none"/>`;
-    };
-    const series = (m,fn) => Array.from({length:m},(_,i)=>fn(i)).join(' ');
-    const curve = fn => 'M' + series(41,i=>`${10+3*i},${Math.round(fn(i/40))}`);
-    const axis = 'M9 79H131M19 88V12';
-    const wave = 'M10 70C39 73 35 20 64 23S97 74 130 38';
-    const walk = 'M10 64l8 -10 6 6 8 -21 6 10 7 -6 6 21 4 -7 5 11 8 -23 5 7 6 -26 7 8 5 -14 5 23 6 -8 5 17 8 -23 7 9 8 -16';
-    switch (+lesson.chapter.num) {
-      case 1:
-        if (n === 1) {
-          ghost('M10 76H130M22 70V82M64 70V82M89 70V82M118 70V82');
-          line('M22 53V31H89V53ZM64 65V43H118V65Z',ink,1,.09);
-          line('M64 43H89V53H64Z',gold,1,.4);
-          mark(22,76); mark(118,76);
-        } else if (n === 2) {
-          ghost('M10 50H130');
-          [19,44,69,94,119].forEach((x,i)=>{
-            const w=[9,5,17,7,4][i];
-            line(`M${x-w} 50a${w} ${w} 0 0 1 ${2*w} 0`);
-            mark(x,50,2.8);
-          });
-          ghost('M52 60V68H86V60M14 60V64H24V60M111 60V64H127V60');
-        } else if (n === 3) {
-          line('M46 50a31 31 0 1 0 62 0a31 31 0 1 0 -62 0M16 50a31 31 0 1 0 62 0a31 31 0 1 0 -62 0',ink,1,.06);
-          line('M62 23A31 31 0 0 1 62 77A31 31 0 0 1 62 23Z',gold,1,.23);
-          mark(120,27);
-        } else if (n === 4) {
-          [1,2,4,8].forEach((m,j)=>line(series(m,i=>`M${12+116*i/m} ${28+17*j}v-8h${116/m-4}v8Z`),j===2?gold:ink,1,.12));
-        } else if (n === 5) {
-          ghost('M18 37h45v39H18ZM54 14h42v42H54ZM88 32h36v51H88ZM53 54h36v30H53Z');
-          line('M27 60C24 32 58 50 67 28S91 55 108 48S112 83 78 72S31 92 27 60Z',ink,1,.09);
-          mark(68,28); mark(108,48);
-        } else if (n === 6) {
-          ghost(axis);
-          line('M20 79V64H36V39H52V24H68V31H84V52H100V57H116V79Z',ink,.7,.12);
-          line(wave,gold);
-        } else if (n === 7) {
-          ghost(axis);
-          [1,2,4,8].forEach((a,i)=>line(curve(t=>75-60*(1-Math.exp(-a*t))),i===3?gold:ink,.35+i*.21));
-          mark(10,75);
-        } else {
-          ghost('M15 58L73 26L126 51L68 83Z');
-          for(let i=0;i<5;i++) line(`M${15+i*14} ${62-i*8}l53 25v${-6-i*4}l-53 -25Z`,i===2?gold:ink,.87,.11);
-        }
-        break;
-      case 2: {
-        const x=74+9*k;
-        ghost('M15 83H129M28 89V12');
-        line(`M28 83L${x} 22V83M${x-9} 83v-9h9`);
-        line(`M28 83H${x}`,gold);
-        mark(x,22); mark(x,83);
-        break;
-      }
-      case 3:
-        ghost('M9 50H131');
-        [1,3,5].forEach(j=>line(curve(t=>50-28*Math.sin((2+k)*Math.PI*t*j)/j),ink,.35));
-        line(curve(t=>50-[1,3,5].reduce((s,j)=>s+28*Math.sin((2+k)*Math.PI*t*j)/j,0)),gold);
-        break;
-      case 4: {
-        const bell=t=>79-60*Math.exp(-(18+8*k)*(t-.5)**2);
-        const d=curve(bell);
-        line(d+'V79H10Z',ink,.35,.18); line(d);
-        line('M10 79H130M70 79V19',ink,.65);
-        mark(70,19); mark(70,79);
-        break;
-      }
-      case 5:
-        line('M13 50L48 29L84 19L120 10M13 50L48 71L84 81L120 90M48 29L84 50L120 29M48 71L84 50L120 71M48 29L84 19L120 29M48 71L84 81L120 71',ink,.5);
-        line(['M13 50L48 29L84 50L120 71','M13 50L48 71L84 50L120 29','M13 50L48 29L84 19L120 29'][k],gold);
-        [[13,50],[48,29],[48,71],[84,19],[84,50],[84,81]].forEach(([x,y])=>mark(x,y,3.4,ink));
-        mark(120,k?29:71); break;
-      case 6:
-        line('M33 63L59 30M50 33L59 30L58 39M81 30L107 63M98 60L107 63V54M101 73H39L46 67M39 73L46 79');
-        [[26,73],[70,20],[114,73]].forEach(([x,y],i)=>{
-          line(`M${x-12} ${y}a12 12 0 1 0 24 0a12 12 0 1 0 -24 0`,i===k?gold:ink,1,.1);
-          mark(x,y,3,i===k?gold:ink);
-        }); break;
-      case 7:
-        ghost('M10 64H130M10 20H130');
-        line(walk); mark(91,20); mark(130,22); break;
-      case 8:
-        if(n>=65) {
-          line('M33 50a37 37 0 1 0 74 0a37 37 0 1 0 -74 0',ink,1,.06);
-          line('M52 18A37 37 0 0 1 100 28',gold);
-          line('M60 64l12 -8 -6 -12 12 4 -1 -14 12 -16'); mark(89,18);
-        } else {
-          ghost(axis);
-          line('M10 72H38M38 51H61M61 62H82M82 35H107M107 15H130');
-          [[38,51],[61,62],[82,35],[107,15]].forEach(([x,y])=>mark(x,y));
-        } break;
-      case 9:
-        ghost('M10 83H130M10 64L32 39L51 64L79 26L102 35L130 22');
-        line('M10 83V64H32V39H51V64H79V26H102V35H130V83Z',ink,.56,.11);
-        line(walk,gold); break;
-      case 10:
-        line('M70 12L108 50L70 88L32 50ZM32 50a38 38 0 1 0 76 0a38 38 0 1 0 -76 0M32 12H108V88H32Z',ink,.72,.04);
-        line('M70 50L97 23',gold); mark(97,23); break;
-      case 11:
-        line('M18 15H122V85H18ZM59 15V85M59 47H122M88 47V85M18 65H59M88 66H122M102 66V85');
-        line(['M18 15H59V65H18Z','M59 47H88V85H59Z','M88 47H122V66H88Z'][k],gold,1,.23); break;
-      case 12:
-        ghost(series(6,i=>`M${20+i*20} 15V85M20 ${15+i*14}H120`));
-        line('M20 85V15H120V85ZM20 85Q41 19 120 15',ink,1,.05);
-        line(`M${40+20*k} 15V85M20 ${71-14*k}H120`,gold);
-        mark(40+20*k,71-14*k,4,ink); break;
-      case 13:
-        ghost(axis);
-        [1,2,4,8].forEach((p,i)=>line(curve(t=>79-63*t**p),i===k+1?gold:ink,.85));
-        mark(130,16); break;
-      case 14:
-        ghost('M10 50H130');
-        line('M10 50C28 50 27 9 50 16S64 50 79 50Z',ink,1,.15);
-        line('M79 50C95 50 91 86 111 83S119 50 130 50Z',gold,1,.17);
-        mark(79,50); break;
-      case 15:
-        ghost(axis); line(wave);
-        line('M24 75L65 11',gold); mark(44,44);
-        ghost('M44 44V79H82V44Z'); break;
-      case 16:
-        ghost('M10 48L50 88M20 12L97 89M45 10L122 87');
-        line('M40 50a30 30 0 1 0 60 0a30 30 0 1 0 -60 0',ink,1,.08);
-        line('M70 50L91 29M70 8L131 69',gold);
-        mark(91,29); mark(70,50,3,ink); break;
-    }
-    return `<svg aria-hidden="true" viewBox="0 0 140 100" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">${art}</svg>`;
-  }
-
   // Use the same order for the pager and end-of-lesson previews.
   const routeFor = l => !l || eligible(l) ? routes.get(path()) : lessons;
   const arrow = '<svg class="turn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"/></svg>';
-  const bookIcon = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h1m4 0h9M3 10h1m4 0h9M3 15h1m4 0h9"/></svg>';
   function destination(current,delta) {
     const order=routeFor(current);
     const target=current ? order[order.indexOf(current)+delta] :
@@ -609,14 +472,13 @@
     if (target) return {
       href:linkTo(target,order===lessons?'all':path()),
       label:(delta<0?'Previous':'Next')+' · Lesson '+target.id,
-      title:target.title, illustration:lessonArt(target)
+      title:target.title
     };
     const overview=current && delta<0;
     return {
       href:overview?'#start':indexUrl(),
       label:overview?'Lecture '+chapter.num:'Directory',
-      title:overview?'Chapter overview':subjectFor(path())?.title || paths[path()]?.title || 'Chapters',
-      illustration:bookIcon
+      title:overview?'Chapter overview':subjectFor(path())?.title || paths[path()]?.title || 'Chapters'
     };
   }
   function preview(current,delta) {
@@ -628,7 +490,6 @@
     const title=document.createElement('strong');
     title.textContent=d.title;
     a.append(label,title);
-    a.insertAdjacentHTML('beforeend',d.illustration);
     return a;
   }
   function installCards(section) {
@@ -654,7 +515,7 @@
     button.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M10 4v16M6 9h1M6 12h1M6 15h1" stroke-linecap="round"/></svg><span>Contents</span>';
     trail.querySelector('.rail').prepend(button);
     let preferred=read(local,key);
-    if(typeof preferred!=='boolean') preferred=!lab;
+    if(typeof preferred!=='boolean') preferred=false;
     document.body.classList.add('has-contents');
     function display(open) {
       side.hidden=!open;
@@ -792,7 +653,7 @@
     trail.innerHTML='<div class="rail"><a id="chapter-top"></a><span aria-hidden="true">/</span><span id="trail-title"></span><span id="short-title"></span><div class="step-links"><a id="prev-step">'+arrow+'</a><a id="next-step">'+arrow+'</a></div></div>';
     $('.wrap').before(trail);
     const subject=subjectFor(path());
-    $('#chapter-top').textContent=subject?'Subject '+subject.num:'Chapter '+chapter.num;
+    $('#chapter-top').textContent=subject?.slug==='ai'?'Math for AI':subject?.title || 'Chapter '+chapter.num;
     $('#chapter-top').href=folderUrl;
     $('#chapter-top').title=subject?'Return to '+subject.title:'Open chapter folder';
     $('nav.side .crs').remove();
@@ -914,12 +775,12 @@
     if (!state && browsing && location.hash && !destination) {
       state=read(session,library.key());
     }
-    if (library) library.restore(state?.library);
     if (!state && catalog && !browsing && !destination) {
       const previous=read(session,folderKey());
       if (isArrival) state=previous;
       else if (previous) state={folder:previous.folder,y:0};
     }
+    if (library) library.restore(browsing ? state?.library : state?.folder);
     if (kind==='sources' && (state || isArrival || location.hash!=='#catalog')) {
       $('#lecture').value=state?.sources?.lecture || '';
       $('#q').value=state?.sources?.query || '';

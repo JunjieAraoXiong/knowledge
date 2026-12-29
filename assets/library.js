@@ -288,28 +288,35 @@ window.createCourseLibrary = function({
   const shell=part('section','library-shell'+(home?' rail':''));
   shell.setAttribute('aria-label','Notes library');
   shell.innerHTML=
-    '<header class="file-bar">'+
-      '<h1 class="directory-title" tabindex="-1"></h1>'+
-      '<a href="#subjects" id="folder-up"></a>'+
-      '<div class="file-search">'+
-        '<svg aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>'+
-        '<input id="file-search" type="search" autocomplete="off" spellcheck="false">'+
-        '<kbd aria-hidden="true">/</kbd>'+
-        '<button id="clear-files" type="button" aria-label="Clear search" hidden>×</button>'+
-      '</div>'+
-    '</header>'+
+    '<a href="#subjects" id="folder-up" hidden></a>'+
+    '<div class="file-search">'+
+      '<svg aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>'+
+      '<input id="file-search" type="search" autocomplete="off" spellcheck="false">'+
+      '<kbd aria-hidden="true">/</kbd>'+
+      '<button id="clear-files" type="button" aria-label="Clear search" hidden>×</button>'+
+    '</div>'+
     '<header id="chapter-heading"></header>'+
     '<section class="path-picker" hidden></section>'+
     '<span id="file-count" role="status"></span>'+
     '<div id="file-items"></div>';
   mount.prepend(shell);
   const $=selector=>shell.querySelector(selector);
-  const heading=$('.directory-title'), title=$('#chapter-heading'), picker=$('.path-picker');
+  const title=$('#chapter-heading'), picker=$('.path-picker');
   const search=$('.file-search');
   const up=$('#folder-up'), items=$('#file-items'), field=$('#file-search'), clear=$('#clear-files');
   const isOutline=()=>!home && (!location.hash||location.hash.startsWith('#outline')||location.hash==='#integral-example');
   const directory=()=>location.hash.match(/^#(?:folder|foundations|lecture|path-[a-z]+)-(\d{1,2})$/)?.[1]?.padStart(2,'0');
-  let subject,chapter,topic,place,terminal,opened;
+  // The two search fields keep separate queries when navigating back.
+  const outlineField=document.getElementById('filter-lessons');
+  if(outlineField) {
+    outlineField.setAttribute('aria-label',outlineField.placeholder);
+    outlineField.closest('.finder').hidden=true;
+    field.after(outlineField);
+  }
+  document.getElementById('site-links').prepend(up);
+  document.querySelector('.course-bar .recent').before(search);
+  let subject,chapter,topic,place,directoryView,opened;
+  const activeField=()=>isOutline()?outlineField:field;
   const state=()=>({query:field.value,opened,
     practice:[...picker.querySelectorAll('details')].map(d=>d.open)});
   function key(){
@@ -333,13 +340,15 @@ window.createCourseLibrary = function({
   }
   document.body.classList.add('has-library');
 
-  // The two directory branches are native disclosures. Lesson and folder
-  // names remain real links for Back, new tabs and copied URLs.
+  const groupNames={
+    subjects:'Subjects','research-paths':'Research paths',foundations:'Foundations',
+    chapters:'Chapters',lessons:'Lessons','3d-models':'Interactive models'
+  };
   function branch(name,rows,expanded){
     const group=part('details','directory-branch');
     group.open=field.value.trim()?true:(opened[name]??expanded);
-    const toggle=part('summary',null,name+'/');
-    const list=part('div','tree-rows');
+    const toggle=part('summary',null,groupNames[name]);
+    const list=part('div','directory-rows');
     list.id='folders-'+name;
     list.append(...rows);
     group.append(toggle,list);
@@ -354,9 +363,8 @@ window.createCourseLibrary = function({
     if(description)link.append(part('span','entry-description',description));
     return link;
   }
-  const slug=name=>name.toLowerCase().replaceAll(' ','-')+'/';
   function subjectLink(s){
-    const a=entry('#'+s.key,s.num,slug(s.slug==='ai'?'Math for AI':s.title),s.question);
+    const a=entry('#'+s.key,s.num,s.title,s.question);
     a.dataset.subject=s.slug;
     a.setAttribute('aria-label',s.title);
     a.setAttribute('aria-description',s.question);
@@ -420,7 +428,7 @@ window.createCourseLibrary = function({
     const add=(name,links,open=true)=>{
       if(!links.length)return;
       count+=links.length;
-      list.append(terminal?branch(name,links,open):group(name,links));
+      list.append(directoryView?branch(name,links,open):group(name,links));
     };
     const available=chapters.filter(c=>c.lessons.some(l=>eligible(l)));
     const research=place==='#foundations';
@@ -450,8 +458,7 @@ window.createCourseLibrary = function({
         const pathsList=[];
         for(const [i,[key,p]] of Object.entries(paths).entries()){
           if(!searching||(!number&&!partNo&&matches(key,p.title,p.question))){
-            const name=key==='shift'?'distribution-shift':key;
-            pathsList.push(entry(rootHash(key),String(i+1).padStart(2,'0'),name+'/',p.question,'research'));
+            pathsList.push(entry(rootHash(key),String(i+1).padStart(2,'0'),p.title,p.question,'research'));
           }
         }
         if(!searching)pathsList.push(entry('#topics','?','Which math should I learn first?','','guide'));
@@ -497,21 +504,18 @@ window.createCourseLibrary = function({
     place=hash==='#models'||hash==='#topics'?hash:
       subject||chapter||topic||hash==='#foundations'?rootHash():
       hash==='#all'||hash==='#lectures'?'#all':'#subjects';
-    terminal=!shell.hidden && !subject && !chapter && !topic && place!=='#topics';
-    document.body.classList.toggle('terminal-page',terminal);
-    document.body.classList.toggle('notes-index',!shell.hidden&&!terminal);
-    const siteLinks=document.getElementById('site-links');
-    up.hidden=terminal||shell.hidden;
+    directoryView=!subject && !chapter && !topic && place!=='#topics';
+    document.body.classList.toggle('notes-index',!guide);
+    up.hidden=directoryView||shell.hidden;
+    search.hidden=guide||place==='#topics';
+    field.hidden=outline;
+    if(outlineField)outlineField.hidden=!outline;
     if(shell.hidden){
-      search.hidden=true;
+      clear.hidden=!info?.query;
       document.title=(guide?'Study guide':'Lessons')+' · Our scholarly quest';
       return;
     }
-    if(terminal){
-      $('.file-bar').append(search);
-    }else{
-      siteLinks.prepend(up);
-      document.querySelector('.course-bar .recent').before(search);
+    if(!directoryView){
       const parent=chapter?rootHash():subject?'#subjects':'#foundations';
       up.href=parent;
       up.textContent='← '+(parent==='#subjects'?'Subjects':parent==='#all'?'Chapters':
@@ -521,65 +525,65 @@ window.createCourseLibrary = function({
       ({'#models':'3D models','#all':'All chapters','#topics':'Which math should I learn first?',
         '#foundations':'Research paths'})[place] || 'Subjects';
     document.title=name+' · Our scholarly quest';
-    heading.textContent=place==='#subjects'||place==='#foundations'?'Our scholarly quest':name;
-    $('.file-bar').hidden=!terminal;
-    title.replaceChildren();
+    const homePage=directoryView && (place==='#subjects'||place==='#foundations');
+    const h=part('h1',null,homePage?'Our scholarly quest':name);
+    h.tabIndex=-1;
+    title.replaceChildren(h);
     picker.replaceChildren();
-    if(!terminal){
-      const h=part('h1',null,name);
-      h.tabIndex=-1;
-      title.append(h);
-      if(subject)title.append(part('p',null,subject.question));
-      if(subject?.overview)title.append(makeLink(localUrl(subject.overview[1]),subject.overview[0],'overview'));
-      if(chapter)title.append(makeLink(site+chapter.file+'?path='+path(),'Chapter overview','overview'));
-      else if(topic)pathPicker(picker);
-      else if(place==='#topics')picker.append(topicGuide(true));
-    }
+    if(subject)title.append(part('p',null,subject.question));
+    if(subject?.overview)title.append(makeLink(localUrl(subject.overview[1]),subject.overview[0],'overview'));
+    if(chapter)title.append(makeLink(site+chapter.file+'?path='+path(),'Chapter overview','overview'));
+    else if(topic)pathPicker(picker);
+    else if(place==='#topics')picker.append(topicGuide(true));
     opened={...info?.opened};
     picker.querySelectorAll('details').forEach((d,i)=>{
       if(typeof info?.practice?.[i]==='boolean')d.open=info.practice[i];
     });
-    field.placeholder=terminal?'Search notes':subject?'Search this subject':chapter?'Search this chapter':'Search lessons';
+    field.placeholder=directoryView?'Search notes':subject?'Search this subject':chapter?'Search this chapter':'Search lessons';
     field.setAttribute('aria-label',field.placeholder);
     field.value=info?.query||'';
-    search.hidden=place==='#topics';
     render();
   }
 
   function reset(){
-    field.value='';
-    render();
-    field.focus();
+    const input=activeField();
+    input.value='';
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    input.focus();
   }
   clear.onclick=reset;
-  field.addEventListener('input',()=>{
-    render();
+  search.addEventListener('input',()=>{
+    if(isOutline())clear.hidden=!outlineField.value;
+    else render();
     if(scrollY>0)scrollTo(0,0);
   });
   items.addEventListener('click',e=>{
     if(e.target.closest('.reset-files'))reset();
   });
   // Keyboard shortcuts follow the same links as a pointer or touch.
-  const visibleLinks=()=>[...items.querySelectorAll('a')].filter(a=>a.getClientRects().length);
+  const visibleLinks=()=>[...(isOutline()?document.querySelectorAll('.lecs a[data-l]'):items.querySelectorAll('a'))]
+    .filter(a=>a.getClientRects().length);
   document.addEventListener('keydown',e=>{
-    if(shell.hidden || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.isComposing)return;
-    if(e.key==='/' && !e.target.closest('input,textarea,select,[contenteditable]') && field.getClientRects().length){
+    if(search.hidden || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.isComposing)return;
+    const input=activeField();
+    if(e.key==='/' && !e.target.closest('input,textarea,select,[contenteditable]')){
       e.preventDefault();
-      field.focus();
-      field.select();
+      input.focus();
+      input.select();
       return;
     }
-    if(e.target===field){
+    if(e.target===input){
       if(e.key==='Escape'){
         e.preventDefault();
-        if(field.value)reset();
-        else field.blur();
-      }else if(e.key==='Enter'){
+        if(input.value)reset();
+        else input.blur();
+      }else if(e.key==='Enter' && !isOutline()){
         const results=visibleLinks();
         if(results.length===1)results[0].click();
       }
     }
-    if(e.target!==field && !items.contains(e.target) && !(terminal&&e.target===document.body))return;
+    if(e.target!==input && !items.contains(e.target) && !e.target.closest('.lecs a[data-l]') &&
+      !(directoryView&&e.target===document.body))return;
     if(e.target.closest('summary'))return;
     const link=e.target.closest('a');
     if(link && e.key==='Backspace' && !up.hidden){e.preventDefault();up.click();return;}
@@ -594,7 +598,7 @@ window.createCourseLibrary = function({
     rows[to].scrollIntoView({block:'nearest',behavior:'instant'});
   });
   function focusPath(){
-    if(!shell.hidden)(terminal?heading:title.querySelector('h1')).focus({preventScroll:true});
+    if(!shell.hidden)title.querySelector('h1').focus({preventScroll:true});
   }
   return {state,restore,key,isOutline,focusPath};
 };

@@ -1,12 +1,15 @@
 /* Shared course navigation and reading surfaces. The individual lectures still
    contain their own math, exercise, figure and print styles. */
 :root {
-  --navy:#172e45; --teal:#006962; --teal-deep:#00504b; --rust:#ac472b;
-  --line:#d3dfdf; --tint:#e4eeec; --slate:#486174; --paper:#f3f7f6;
-  --plate:#fdfefe; --white:#fff; --focus:#246b9c; --chart:#91ccc1;
+  --navy:#1c252b; --teal:#006962; --teal-deep:#00504b; --rust:#ac472b;
+  --line:#d9dede; --tint:#e4eeec; --slate:#48575e; --paper:#f3f7f6;
+  --plate:#fff; --white:#fff; --focus:#246b9c; --chart:#91ccc1;
   --sans:'Source Sans 3 Variable','Source Sans 3',system-ui,sans-serif;
   --serif:'Source Serif 4 Variable','Source Serif 4',Georgia,serif;
-  --edge:clamp(20px,5vw,72px); --width:1200px; --trail:49px;
+  --edge:clamp(20px,5vw,72px); --measure:41rem; --width:var(--measure); --trail:53px;
+  --index-title:450 clamp(28px,3.2vw,34px)/1.2 var(--serif);
+  --index-text:19px; --index-subhead:620 21px/1.35 var(--serif);
+  color-scheme:light;
 }
 * {box-sizing:border-box}
 html {scroll-behavior:auto;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
@@ -17,15 +20,15 @@ a:hover {color:var(--rust)}
 .rail,main.ix.rail,.wrap {width:min(var(--width),100% - 2 * var(--edge));margin-inline:auto;padding-inline:0}
 .skip-main {position:fixed;top:8px;left:10px;z-index:90;padding:8px;background:var(--white);transform:translateY(-155%)}
 .skip-main:focus {transform:none}
-.course-bar {background:var(--plate);position:relative;z-index:20;border-bottom:1px solid var(--line);font:550 16px/1.25 var(--sans)}
+.course-bar {background:var(--plate);position:relative;z-index:20;border-bottom:1px solid var(--line);font:550 15px/1.25 var(--sans)}
 .course-bar .rail,#site-links,.course-bar summary {display:flex;align-items:center}
-.course-bar .rail {min-height:58px;gap:clamp(16px,2.5vw,38px)}
+.course-bar .rail {min-height:62px;gap:19px}
 .course-bar a {text-decoration:none}
-#site-links {align-self:stretch;gap:clamp(18px,2.6vw,38px)}
+#site-links {align-self:stretch;gap:22px}
 #site-links a {display:flex;align-items:center;align-self:stretch;color:var(--slate);position:relative}
 #site-links a[aria-current],#site-links a:hover,.recent summary:hover {color:var(--teal-deep)}
 #site-links a[aria-current] {font-weight:700}
-#site-links a[aria-current]::after {content:'';position:absolute;bottom:-1px;height:3px;inset-inline:0;background:var(--teal)}
+#site-links a[aria-current]::after {content:'';position:absolute;bottom:-1px;height:2px;inset-inline:0;background:var(--teal)}
 .course-bar .recent {position:relative;margin:0 0 0 auto;font:inherit}
 .recent summary {min-height:44px;gap:8px;color:var(--slate);font:inherit;cursor:pointer;list-style:none}
 .recent summary::-webkit-details-marker {display:none}
@@ -51,7 +54,7 @@ a:hover {color:var(--rust)}
 .course-home {font:18px/1.52 var(--serif)}
 .course-home h1,.course-home h2 {margin:0;font:450 clamp(30px,2.5vw,36px)/1.1 var(--serif);letter-spacing:-.025em}
 .course-home p,.course-home li,.course-home ol,.course-home ul {margin:0;padding:0;list-style:none}
-.welcome {background:var(--paper);border-bottom:1px solid var(--line)}
+.welcome {border-bottom:1px solid var(--line)}
 .welcome .rail {display:grid;align-items:center;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:5%;padding-block:48px}
 .welcome .byline {color:var(--teal);font:600 17px/1.3 var(--sans);margin-bottom:12px}
 .welcome h1 {font-size:clamp(48px,5.6vw,78px);line-height:1.02;letter-spacing:-.045em}
@@ -78,9 +81,8 @@ a:hover {color:var(--rust)}
 #home-count {color:var(--teal);font-weight:600}
 .shelf-link {display:block;position:relative;text-decoration:none;padding:19px 25px 20px 0;border-block-start:1px solid var(--line)}
 .shelf-link::after {content:'↗';position:absolute;right:0;top:18px}
-.shelf-link strong {font:610 19px var(--sans)}
+.shelf-link strong {font:var(--index-subhead)}
 #study-guide,#stochastic-calculus {padding:52px 0;border-top:1px solid var(--line)}
-#study-guide {background:var(--paper)}
 #study-guide p {max-width:680px;margin:15px 0 22px}
 #study-guide .sg {columns:2;column-gap:6%;margin-top:34px}
 .sg li {break-inside:avoid;border-top:1px solid var(--line)}
@@ -104,12 +106,15 @@ a:hover {color:var(--rust)}
 
 /* Reading position and course outline */
 html.with-trail {scroll-padding-top:calc(var(--trail) + 12px)}
-.trail {position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line);font:520 15px/1.3 var(--sans);color:var(--slate)}
+.trail {position:sticky;top:0;z-index:10;background:var(--plate);border-bottom:1px solid var(--line);font:520 15px/1.3 var(--sans);color:var(--slate)}
 .trail .rail {display:flex;align-items:center;gap:12px;min-height:var(--trail)}
 .trail a {white-space:nowrap;text-decoration:none}
 .trail a:hover {text-decoration:underline}
 .trail .rail>span[aria-hidden] {color:#799492}
 #trail-title {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* Interactive diagrams and the proof workspace can use a wider sheet. */
+.with-trail .course-lab .wrap {--width:70rem}
+.course-reader .wrap {--width:62rem}
 .wrap {grid-template-columns:264px minmax(0,1fr)}
 .wrap main {padding:40px 0 80px clamp(28px,4.5vw,64px)}
 .wrap nav.side {border-right:1px solid var(--line);padding:32px 25px 32px 8px;scrollbar-width:thin}
@@ -136,7 +141,6 @@ nav.side .pn a:hover {text-decoration:underline}
 .wrap .path-nav a {text-decoration:none}
 .wrap .path-nav a:hover {text-decoration:underline}
 .wrap .next {margin-top:48px}
-.course-lab .map:has(#lab-table) td:first-child {width:66px}
 @media(max-width:1020px) {
   :root {--edge:clamp(18px,4vw,38px)}
   .welcome .rail {gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);padding-block:34px}
@@ -156,9 +160,9 @@ nav.side .pn a:hover {text-decoration:underline}
   .wrap .readout .kv {white-space:normal;min-width:0;max-width:100%}
 }
 @media(max-width:740px) {
-  .course-bar .rail {min-height:57px;gap:10px}
-  .course-bar .rail {gap:12px;font-size:15px;min-height:52px}
-  #site-links {gap:clamp(12px,4vw,24px)}
+  :root {--index-text:17px;--index-subhead:620 19px/1.35 var(--serif)}
+  .course-bar .rail {gap:13px;font-size:15px;min-height:55px}
+  #site-links {gap:15px}
   .welcome .rail {display:block;padding-block:32px}
   .welcome .byline {font-size:16px}
   .welcome h1 {font-size:clamp(38px,11.9vw,56px)}
@@ -183,12 +187,6 @@ nav.side .pn a:hover {text-decoration:underline}
   .catalog-title {margin:26px 0 20px;align-items:flex-start;flex-direction:column}
   .finder {gap:10px}
   .finder input {padding-inline:10px}
-  .course-lab table:has(#lab-table) thead {display:none}
-  .course-lab #lab-table tr {display:grid;grid-template-columns:64px minmax(0,1fr);border-top:1px solid var(--line);padding:12px 0;gap:4px 10px}
-  .course-lab #lab-table td {display:block;padding:0;border:none}
-  .course-lab #lab-table td:first-child {font:500 14px/1.7 var(--sans);color:var(--slate)}
-  .course-lab #lab-table td:first-child::before {content:'Lesson '}
-  .course-lab #lab-table td:last-child {display:block;grid-column:2;font:16px/1.4 var(--sans)}
   .wrap .path-nav a:last-child {text-wrap:pretty}
 }
 @media(max-width:430px) {
@@ -220,68 +218,38 @@ nav.side .pn a:hover {text-decoration:underline}
   .reference-tabs {padding-top:4px;gap:18px}
   .course-sources header,.course-readings header {padding-top:20px}
 }
-/* The chapter artwork also identifies the corresponding lesson previews. */
-.chapter-art {display:grid;place-items:center;flex:0 0 70px;align-self:center;--diagram:#166d69;--highlight:#c35a2b}
-.chapter-art svg {width:100%;display:block;stroke-width:2.6}
-.chapter {align-items:center}
-.chapter b {align-self:center}
-.chapter:hover .chapter-art svg {transform:scale(1.07)}
-
 /* Quick navigation within a chapter. */
-.step-links {flex:none;display:flex;align-items:center;gap:7px;padding:2px;border:1px solid #ccdddc;border-radius:50px;background:var(--white);box-shadow:0 2px 3px #0e484706;position:relative;margin-left:auto}
-.step-links a {display:grid;place-items:center;cursor:pointer}
-.step-links>a {height:34px;width:38px;color:var(--teal-deep);border-radius:22px}
+.step-links {flex:none;display:flex;gap:4px;position:relative;margin-left:auto}
+.step-links a {display:grid;place-items:center;height:40px;width:40px;color:var(--teal-deep);border-radius:4px}
 #prev-step svg,.previous .turn-arrow {transform:rotate(180deg)}
-#next-step {background:var(--teal);color:white}
-.step-links>a:hover,.step-links>a:focus-visible {background:var(--tint)}
-#next-step:hover,#next-step:focus-visible {background:var(--teal-deep)}
+.step-links>a:is(:hover,:focus-visible) {background:var(--tint)}
 .step-links a::after {content:attr(data-tip);pointer-events:none;opacity:0;visibility:hidden;position:absolute;right:0;top:calc(100% + 9px);width:max-content;max-width:305px;white-space:normal;padding:10px 14px;border-radius:9px;box-shadow:0 6px 18px #1732471a;background:var(--navy);color:white;font:500 15px/1.35 var(--sans);text-wrap:pretty}
 .step-links a:focus-visible::after {visibility:visible;opacity:1}
 @media(hover:hover) {
   .step-links a:hover::after {visibility:visible;opacity:1}
 }
-/* End of a lesson */
-.wrap section.lesson>.path-nav {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0 0;padding:0;align-items:stretch;border:none;max-width:none}
-.wrap .path-nav .lesson-card {--diagram:#39877e;--highlight:#b55230;--accent:#09675f;display:grid;grid-template-columns:minmax(0,1fr) 30%;grid-template-rows:auto 1fr;gap:10px 8px;position:relative;align-content:center;min-width:0;min-height:138px;grid-column:auto;text-decoration:none;isolation:isolate;overflow:hidden;border:1px solid #c7dcd9;border-radius:16px;padding:21px 15px 21px 22px;background:linear-gradient(120deg,#fafcfb,#eaf3f0);color:var(--navy)}
-.wrap .path-nav .following {--diagram:#adede0;--highlight:#ffbe80;--accent:#c2f4ea;background:linear-gradient(115deg,#064e4e,#0c6964 85%);color:white;border-color:transparent}
-.lesson-card::before {content:"";inset:0;position:absolute;z-index:-1;background:radial-gradient(circle,var(--diagram) .85px,transparent 1px) 0 0 / 11px 11px;mask-image:linear-gradient(95deg,transparent 35%,black);opacity:.15}
-.lesson-card small {font:600 15px/1.2 var(--sans);letter-spacing:.01em;color:var(--accent);display:flex;align-items:center;gap:9px}
-.lesson-card strong {font:500 clamp(20px,1.7vw,23px)/1.2 var(--serif);letter-spacing:-.015em;text-wrap:pretty;min-width:0;align-self:start}
-.lesson-card>svg {grid-column:2;grid-row:1/3;width:100%;align-self:center;justify-self:center}
-.lesson-card>svg[width] {height:46px;width:46px;color:var(--diagram)}
-.lesson-card:hover,.lesson-card:focus-visible {transform:translateY(-3px);box-shadow:0 9px 20px -9px #0d4a4552}
-.lesson-card:hover>svg,.lesson-card:focus-visible>svg {transform:scale(1.07)}
-@media(hover:none) {
-  .lesson-card:hover,.lesson-card:hover>svg {transform:none;box-shadow:none}
+/* End of a lesson or proof */
+.wrap section.lesson>.path-nav,.wrap main>.next,.course-lab article>.next {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;
+  margin:30px auto 0;padding:0;align-items:start;max-width:var(--measure);border:0
 }
-.lesson-card:active {transform:scale(.985)}
-.wrap main>.next,.course-lab article>.next {margin-top:25px;border-top:none;padding:0;gap:18px}
-.wrap .next a {font:550 16px/1.35 var(--sans);border-top:1px solid var(--line);padding:16px 0 6px;color:var(--teal-deep);text-wrap:pretty}
-.wrap .next a small {font:500 14px/1.3 var(--sans);display:block;margin-bottom:4px;color:var(--slate)}
+.wrap .path-nav .lesson-card,.wrap .next a {
+  display:block;grid-column:auto;padding:14px 0 8px;min-width:0;border-top:1px solid var(--line);
+  text-decoration:none;color:var(--teal-deep);font:460 var(--index-text)/1.4 var(--serif);text-wrap:pretty
+}
+.lesson-card small,.wrap .next a small {
+  font:550 15px/1.35 var(--sans);color:var(--slate);display:flex;gap:6px;align-items:center;margin-bottom:5px
+}
+.lesson-card strong {font-weight:inherit}
 .wrap .next a:first-child small::before {content:"← ";color:var(--teal)}
 .wrap .next a:last-child small::after {content:" →";color:var(--teal)}
-.wrap .next a:hover {border-color:var(--teal);color:var(--teal)}
-.course-lab .wrap .next a {display:flex;flex-direction:column;justify-content:center;gap:4px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
-.course-lab .wrap .next a:last-child {background:var(--teal-deep);color:white}
-.course-lab .next a:last-child small,.course-lab .next a:last-child small::after {color:#b7e5db}
-.course-lab .wrap .next a:hover {text-decoration:underline}
-@media(max-width:500px) {
-  .course-lab .wrap .next {grid-template-columns:1fr;gap:10px}
+.wrap :is(.lesson-card,.next a):is(:hover,:focus-visible) {color:var(--teal);text-decoration:underline}
+@media(max-width:540px) {
+  .wrap section.lesson>.path-nav,.wrap main>.next,.course-lab article>.next {grid-template-columns:1fr;gap:6px}
   .course-lab .wrap .next span:empty {display:none}
 }
-@media(max-width:1100px) {
-  .chapter-art {flex-basis:53px}
-}
-@media(max-width:740px) {
-  .chapter-art {display:none}
-  .chapter b {align-self:start}
-  .wrap section.lesson>.path-nav {grid-template-columns:1fr;gap:10px}
-  .wrap .path-nav .lesson-card {min-height:110px;padding:15px 14px 16px 19px;grid-template-columns:minmax(0,1fr) 27%;gap:6px 10px;border-radius:14px}
-  .lesson-card small {font-size:14px}
-  .lesson-card strong {font-size:20px}
-}
 @media(prefers-reduced-motion:no-preference) {
-  .lesson-card,.chapter-art svg,.lesson-card>svg,.step-links a {transition:transform .22s ease,box-shadow .22s ease,background-color .15s,height .18s}
+  .step-links a {transition:background-color .15s}
   .step-links a::after {transition:opacity .15s .18s,visibility 0s .18s}
   @keyframes math-in {from {opacity:.25;transform:translateX(6px)}}
   ::view-transition-group(root) {animation-duration:.22s;animation-timing-function:ease-out}
@@ -294,7 +262,7 @@ nav.side .pn a:hover {text-decoration:underline}
   ::view-transition-group(*),::view-transition-new(*),::view-transition-old(*) {animation:none!important}
 }
 @media print {
-  .step-links,.chapter-art {display:none}
+  .step-links {display:none}
 }
 /* Proof lab */
 html.proof-turn {overflow-anchor:none}
@@ -326,44 +294,37 @@ html.proof-turn {overflow-anchor:none}
 @media(max-width:600px) {
   .course-lab .stage .plate {margin-inline:0;padding-inline:12px}
 }
-/* A plain index with every lesson accessible directly. */
+/* The complete outline follows the same measure as a subject's lesson list. */
 #outline-content {padding-bottom:36px}
-#outline-content .catalog-title {margin:32px 0 25px;align-items:center;flex-direction:row}
-#outline-content .catalog-title h1 {margin:0;font:460 clamp(34px,3.8vw,50px)/1.12 var(--serif);letter-spacing:-.04em}
-#outline-content .finder {margin:0;flex:0 1 315px}
-#outline-content .finder input {border-radius:10px;border-color:var(--line);min-height:42px;background:#f8fafb}
-#outline-content .lecs>li {grid-template-columns:minmax(0,1fr) minmax(0,2.32fr);gap:15px 40px;align-items:start;padding:23px 0;border-color:var(--line)}
-#outline-content .lecs>li>div {position:sticky;top:24px}
-#outline-content h2 {margin:7px 0}
-#outline-content h2 a {gap:12px;grid-template-columns:auto 1fr;align-items:baseline;font:510 24px/1.2 var(--serif);letter-spacing:-.02em;text-wrap:balance}
-#outline-content h2 .no {color:var(--teal);font:600 17px/1.3 var(--sans)}
-#outline-content .lecs ol {columns:1;padding:0}
-#outline-content .lecs ol a {grid-template-columns:35px 1fr;align-items:baseline;padding:11px 12px;gap:8px;border-radius:9px;font:600 18px/1.28 var(--sans);text-wrap:pretty}
-#outline-content .lecs ol a:is(:hover,:focus-visible) {background:#edf6f4;color:var(--teal-deep)}
-#outline-content .lecs ol a b {color:var(--teal);font:540 15px/1.4 var(--sans);font-variant-numeric:tabular-nums}
-#outline-content .lecs ol a small {display:block;margin-top:3px;color:var(--slate);font:420 16px/1.4 var(--sans)}
+#outline-content .catalog-title {display:block;text-align:center;margin:40px 0 30px}
+#outline-content .catalog-title h1 {margin:0;font:var(--index-title);letter-spacing:-.02em}
+#outline-content .change-scope {display:inline-block;margin:12px 0 0;font:480 17px var(--serif)}
+#outline-content .lecs>li {display:block;padding:0;margin:34px 0;border:none}
+#outline-content h2 {margin:0 0 8px}
+#outline-content h2 a {
+  display:grid;gap:0;grid-template-columns:2.6rem 1fr;align-items:baseline;
+  font:var(--index-subhead);letter-spacing:-.015em;text-wrap:pretty;color:var(--navy)
+}
+#outline-content h2 .no {color:var(--slate);font:400 var(--index-text)/1.4 var(--serif);font-variant-numeric:tabular-nums}
+#outline-content .lecs ol {columns:1;padding:0;border-top:1px solid var(--line)}
+#outline-content .lecs ol li {margin:0;border-bottom:1px solid var(--line)}
+#outline-content .lecs ol a {
+  grid-template-columns:2.6rem minmax(0,1fr);align-items:baseline;padding:9px 0;gap:0;
+  color:#233c47;font:400 var(--index-text)/1.4 var(--serif);text-wrap:pretty
+}
+#outline-content .lecs a:is(:hover,:focus-visible) {color:var(--teal);text-decoration:underline}
+#outline-content .lecs ol a b {color:#5a656a;font:inherit;font-variant-numeric:tabular-nums}
+#outline-content .lecs ol a small {display:block;margin-top:3px;color:var(--slate);font:400 16px/1.45 var(--serif)}
 #outline-content .space-directory {margin-top:24px}
-@media(max-width:850px) {
-  #outline-content .lecs>li {grid-template-columns:1fr;gap:6px;padding:15px 0}
-  #outline-content .lecs>li>div {position:static}
-  #outline-content .lecs ol a {padding:10px 0;grid-template-columns:30px 1fr;font-size:17px}
-  #outline-content h2 a {font-size:22px;grid-template-columns:26px 1fr}
+@media(max-width:740px) {
+  #outline-content .catalog-title {margin:30px 0 22px}
+  #outline-content .lecs>li {margin:26px 0}
   #outline-content .lecs ol a small {font-size:15px}
-  #outline-content .catalog-title {margin:22px 0}
-}
-@media(max-width:510px) {
-  #outline-content .catalog-title {align-items:stretch;flex-direction:column;gap:16px;margin:19px 0}
-  #outline-content .finder {flex-basis:auto}
-}
-
-@media print {
-  #outline-content .lecs>li>div {position:static}
 }
 
 /* Shared lesson and proof contents. The toggle is outside the collapsing column. */
 .trail[hidden],.has-contents nav.side[hidden],.has-contents .side summary {display:none!important}
 .trail .rail {min-height:52px;gap:12px}
-:root {--trail:53px}
 #contents-toggle {
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   flex:none;min-height:38px;padding:6px 10px;border:none;border-radius:8px;
@@ -388,9 +349,9 @@ html.with-trail .course-lab .plate {top:calc(var(--trail) + 16px)}
 @media(min-width:1021px) {
   .has-contents .wrap.contents-closed {grid-template-columns:minmax(0,1fr)}
   .has-contents .wrap.contents-closed main {padding-inline:0;margin-inline:auto}
-  .course-reader .wrap.contents-closed main {max-width:970px}
+  .course-reader .wrap.contents-closed main {max-width:var(--measure)}
   .course-lab .wrap.contents-closed main {max-width:1120px}
-  html:not(.with-trail) .course-lab .wrap main {max-width:1000px}
+  html:not(.with-trail) .course-lab .wrap main {max-width:var(--measure)}
 }
 @media(max-width:1020px){
   .has-contents .wrap {display:block}
@@ -482,7 +443,100 @@ html.with-trail .course-lab .plate {top:calc(var(--trail) + 16px)}
 
 /* Citations stay with the lesson and its exercises in reading and print order. */
 .course-reader section.lesson>details.proof-sources {border-top:1px solid var(--line);margin-top:34px;scroll-margin-top:66px}
-.course-reader .proof-sources>summary {font:530 24px/1.25 var(--serif);color:var(--navy);padding:14px 0;cursor:pointer}
+.course-reader .proof-sources>summary {font:var(--index-subhead);color:var(--navy);padding:14px 0;cursor:pointer}
 .course-reader .proof-sources>summary span {font:440 15px/1.3 var(--sans)}
 .course-reader .proof-sources>summary::marker {font-size:15px;color:var(--teal)}
 .course-reader .proof-sources .source-link {overflow-wrap:anywhere}
+
+/* A lesson reads in the same column as its subject. The contents panel
+   can be opened without changing the measure of the text. */
+.course-reader {font:400 var(--index-text)/1.58 var(--serif)}
+.course-reader #chapter-top {flex:none;max-width:41%;overflow:hidden;text-overflow:ellipsis}
+.course-reader #short-title {flex:none}
+.course-reader .trail #trail-title {min-width:0;font-size:14px}
+.course-reader .trail .rail {gap:10px}
+.course-reader .trail #contents-toggle {padding-inline:0 6px}
+.course-reader #main-content {margin-inline:auto;min-width:0}
+.course-reader .wrap main header h1,.course-reader .wrap section.lesson>h2 {
+  display:block;font:var(--index-title);letter-spacing:-.02em;max-width:none;
+  text-align:center;text-wrap:balance;margin:0 0 24px
+}
+.course-reader .wrap section.lesson {border-top:1px solid var(--line);margin-top:36px;padding-top:34px}
+.course-reader .wrap section.lesson>h2 .no {
+  display:block;font:550 15px/1.45 var(--sans);color:var(--slate);margin-bottom:5px
+}
+.course-reader .wrap section.lesson>h2 .no::before {content:'Lesson '}
+.course-reader main header>p:not(.facts) {font:inherit}
+.course-reader .wrap header .actions {gap:24px;margin-top:16px}
+.course-reader .wrap .primary-action {padding:0;min-height:44px;background:none;color:var(--teal)}
+.course-reader .wrap .primary-action:hover {text-decoration:underline}
+.course-reader :is(.opening h2.sub,main h3,.pattern .bk,.proof-sources>summary) {
+  font:var(--index-subhead);letter-spacing:-.015em;color:var(--navy)
+}
+.course-reader main h3 {margin:32px 0 10px}
+.course-reader main :is(.vizhead,.clip>h3,.defn h3) {margin:0 0 8px}
+.course-reader main .defn {padding:0;margin:26px 0;width:100%}
+.course-reader .defn>:not(.dm),.course-reader .solb>:not(.dm) {max-width:100%}
+.course-reader .pattern {
+  padding:16px 20px;margin:26px 0;background:none;color:var(--navy);
+  border:1px solid #8f999e;border-radius:0;font:inherit
+}
+.course-reader .pattern li::marker {color:var(--slate)}
+.course-reader .note {
+  margin:24px 0;padding:0 0 0 18px;background:none;font:inherit;
+  border-left:2px solid var(--line);border-radius:0
+}
+.course-reader .steps h4 {font:600 1em/1.42 var(--serif)}
+.course-reader .steps>li {padding:0 0 20px 2.1em}
+.course-reader .steps>li::before {font:400 1.05em/1.42 var(--serif);color:var(--slate)}
+.course-reader .steps>li>:not(.dm) {max-width:none}
+.course-reader .steps details.why {border-color:var(--line)}
+.course-reader .steps .why summary,.course-reader .ans summary,
+.course-reader .ai-note summary {color:var(--teal);font:550 17px/1.42 var(--serif)}
+.course-reader .dm {padding-inline:0;max-width:100%}
+.course-reader .dm .katex-display>.katex {text-align:center;min-width:max-content}
+.course-reader :is(.fig,.clip,.space-study) {margin:36px 0 20px;padding-block:22px;border-block:1px solid var(--line)}
+.course-reader .vizsub {font:400 17px/1.5 var(--serif);max-width:none;margin-bottom:14px;color:var(--slate)}
+.course-reader .viz {padding:4px 0 0;margin-inline:0}
+.course-reader :is(.viz,#banach-demo) .btn.quiet {margin:0;padding-right:0}
+.course-reader #banach-demo {margin-inline:0;padding-inline:0}
+.course-reader .clipbox {margin-inline:0;padding:0;gap:20px}
+.course-reader .ex {grid-template-columns:92px minmax(0,1fr);gap:16px}
+.course-reader .exh b {font:550 1.25rem/1.3 var(--serif)}
+.course-reader .exb {min-width:0}
+.course-reader .source-note .source-copy strong {font-family:var(--serif)}
+.course-reader .side li a {font:400 16px/1.38 var(--serif)}
+.has-contents .wrap nav.side li a[aria-current] {border-radius:0;background:none;box-shadow:inset 2px 0 var(--teal)}
+#contents-toggle[aria-expanded=true] {background:none;box-shadow:inset 0 -2px var(--teal);border-radius:0}
+#contents-toggle:hover {background:var(--paper)}
+@media(min-width:1021px) {
+  .course-reader .wrap:not(.contents-closed) main {max-width:calc(var(--measure) + clamp(28px,4.5vw,64px))}
+  .course-reader .wrap.contents-closed main :is(section.lesson>.fig,section.lesson>.clip,section.lesson>.space-study) {
+    --extra:min(9rem,50vw - 50% - var(--edge));
+    margin-inline:calc(-1 * var(--extra));max-width:none
+  }
+}
+@media(max-width:1020px) {
+  .course-reader .wrap main {max-width:calc(var(--measure) + 2 * var(--edge))}
+  .course-reader .clipbox {grid-template-columns:minmax(0,1fr)}
+  .course-reader .clip video {max-width:480px;margin-inline:auto}
+}
+@media(max-width:740px) {
+  .course-reader .trail .rail {gap:6px}
+  .course-reader .trail #contents-toggle {padding:8px}
+  .course-reader #chapter-top {flex:0 1 auto}
+  .course-reader .wrap section.lesson {margin-top:26px;padding-top:25px}
+  .course-reader .wrap section.lesson>h2 {margin-bottom:20px}
+  .course-reader .wrap section.lesson>h2 .no {font-size:14px}
+  .course-reader .ex {grid-template-columns:minmax(0,1fr);gap:8px}
+  .course-reader .pattern {padding:14px 16px}
+  .course-reader .note {padding-left:14px}
+  .course-reader :is(.vizsub,.steps .why summary) {font-size:16px}
+  .course-reader .steps>li>.why {margin-left:-2.1em}
+  .course-reader .wrap main :is(.fig,.clip,.space-study) {margin:28px 0 18px;padding-block:18px}
+  .course-reader .wrap header .actions {gap:8px 16px}
+}
+@media print {
+  .course-reader .wrap.contents-closed main {max-width:none}
+  .course-reader .wrap main :is(.fig,.clip,.space-study) {margin-inline:0!important}
+}

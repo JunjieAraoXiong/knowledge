@@ -198,53 +198,86 @@ table.stack{border-collapse:collapse;width:100%;font:17px/1.45 var(--serif)}.sta
 @media(max-width:1180px){.stage{grid-template-columns:minmax(0,1fr)}.plate{position:static;order:2}.numbers .ln{grid-template-columns:minmax(0,1fr)}}
 </style><link rel="stylesheet" href="../assets/course.css">
 <style>
-/* A single link spans each proof, including its lesson and guiding question. */
-#start {max-width:58rem;margin-inline:auto}
-#start h1 {font:460 clamp(34px,3.8vw,50px)/1.12 var(--serif);letter-spacing:-.04em}
-#start .lab-intro {max-width:none;margin:10px 0 24px;color:var(--slate);font:400 18px/1.45 var(--sans)}
-#start .map,#lab-table {display:block}
-#start #lab-table tr {position:relative;display:grid;grid-template-columns:6.5rem minmax(0,1fr);
-  align-items:baseline;gap:2px 14px;border-top:1px solid var(--line);padding:13px 32px 13px 8px}
+/* Proof numbers follow the selected study order. Lesson numbers stay stable. */
+#start {max-width:var(--measure);margin-inline:auto}
+#start h1,.view>h2 {font:var(--index-title);letter-spacing:-.02em;text-align:center}
+#start .lab-intro {margin:15px 0 30px;font:400 var(--index-text)/1.5 var(--serif);text-align:center;text-wrap:balance}
+#start .map,#lab-table {display:block;font:400 var(--index-text)/1.4 var(--serif)}
+#start #lab-table tr {position:relative;display:grid;grid-template-columns:2.45em minmax(0,1fr);
+  align-items:baseline;gap:2px 0;border-top:1px solid var(--line);padding:11px 0}
 #start #lab-table tr:last-child {border-bottom:1px solid var(--line)}
-#start #lab-table tr::after {content:"";position:absolute;right:12px;top:calc(50% - 4px);width:7px;height:7px;
-  border:solid var(--slate);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);pointer-events:none}
-#start #lab-table td {display:block;width:auto;border:0;padding:0;font:600 18px/1.28 var(--sans)}
-#start #lab-table td:first-child {color:var(--teal);font:550 15px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+#start #lab-table td {display:block;width:auto;border:0;padding:0;font:inherit}
+#start #lab-table td:first-child {color:#5a656a;font-variant-numeric:tabular-nums}
 #start #lab-table td:first-child::before {content:none}
-#start #lab-table td:last-child {grid-column:2;font:420 16px/1.4 var(--sans)}
-#lab-table a::after {content:"";position:absolute;inset:0;border-radius:6px}
-#lab-table tr:is(:hover,:focus-within) {background:#edf6f4}
-#lab-table tr:is(:hover,:focus-within) a {color:var(--teal-deep);text-decoration:none}
+#start #lab-table td:nth-child(2) {display:flex;align-items:baseline;justify-content:space-between;gap:2px 12px;flex-wrap:wrap}
+#lab-table td span {color:var(--slate);font:450 15px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+#start #lab-table td:last-child {grid-column:2;color:var(--slate);font-size:16px}
+#lab-table a {color:#233c47;text-decoration:none}
+#lab-table a::after {content:"";position:absolute;inset:0}
+#lab-table tr:is(:hover,:focus-within) a {color:var(--teal);text-decoration:underline}
 #lab-table a:focus-visible {outline:none}
 #lab-table a:focus-visible::after {outline:3px solid var(--focus)}
-#start .lab-help summary {min-height:44px}
+#start .lab-help summary,#start .lab-switch,#start .lab-resources a {min-height:44px;padding:9px 0;font:500 17px/1.5 var(--serif)}
 #start .proof-options {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 1rem}
 #start .lab-help {flex:auto;margin:0}
-#start .lab-switch {padding:10px 0;font:520 16px/1.5 var(--sans)}
+#start .lab-resources {display:flex;flex-wrap:wrap;gap:0 22px}
+#start .lab-help h2 {margin:1rem 0 .6rem;font:var(--index-subhead)}
+
+/* The reference tables and prerequisite map need more room than prose. */
+#before,#ready,#build {max-width:54rem;margin-inline:auto}
+#limits {max-width:var(--measure);margin-inline:auto}
+#limits .cols {display:block}
+main>section.view>h2+p,#order-intro {max-width:var(--measure);margin-inline:auto;font:400 var(--index-text)/1.55 var(--serif)}
 #order [hidden] {display:none}
-#order #prerequisite-map>summary {padding:14px 0;font-size:17px}
+#order .seg {justify-content:center}
+#order #ai-paths,#order #prerequisite-map:not([open]) {max-width:var(--measure);margin-inline:auto}
+#ai-paths h3 {font:var(--index-subhead)}
+#ai-paths :is(p,summary),#order #prerequisite-map>summary {font:400 17px/1.5 var(--serif)}
+#ai-paths>ol>li>a {display:block;padding:11px 0;border-radius:0}
+#ai-paths>ol>li>a::after {display:none}
+#ai-paths>ol strong {font:450 var(--index-text)/1.4 var(--serif);color:#233c47}
+#ai-paths>ol span {display:block;margin-top:2px;font:400 16px/1.4 var(--serif)}
+#ai-paths a:is(:hover,:focus-visible) strong {text-decoration:underline;color:var(--teal)}
+#order #prerequisite-map>summary {padding:14px 0}
 #order #prerequisite-map:has(>summary:not([hidden])) {margin-top:22px;border-top:1px solid var(--line)}
-#start .lab-resources {display:flex;flex-wrap:wrap;gap:0 22px;font:520 16px/1.4 var(--sans)}
-#start .lab-resources a {padding:10px 0}
-#start .lab-help h2 {margin:1rem 0 .6rem;font:450 22px/1.24 var(--serif)}
-#lab-list article>h2 {margin-bottom:12px}
-/* A few formulas in the explanations are wider than a narrow phone. */
-#lab-list :is(.words dd,.ln p,details>p):has(.katex) {overflow-x:auto;padding-block:2px}
 #order #card {top:calc(var(--trail) + 12px);max-height:calc(100dvh - var(--trail) - 24px)}
 @media(max-width:900px) {#order #card {max-height:none}}
-#lab-list .lab-actions {display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-bottom:18px;font:580 16px/1.3 var(--sans)}
+
+/* Keep the text at the same measure as the notes. The diagram and the
+   current proof step can share a wider spread on large screens. */
+#lab-list article>* {max-width:var(--measure);margin-inline:auto;min-width:0}
+#lab-list article>.tag {text-align:center;margin-bottom:8px}
+#lab-list article>h2 {margin-bottom:10px}
+#lab-list .lab-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;margin-bottom:22px;font:550 16px/1.3 var(--sans)}
 #lab-list .lab-actions a {padding:11px 0}
-#lab-list [data-jump] {background:var(--teal);border:none;border-radius:10px;color:white;font:inherit;min-height:44px}
-#lab-list [data-jump]:hover {background:var(--teal-deep)}
-@media(max-width:600px) {
-  #start .lab-intro {font-size:17px;margin-bottom:18px}
-  #start #lab-table tr {grid-template-columns:minmax(0,1fr);gap:3px;padding:13px 24px 13px 0}
-  #start #lab-table tr::after {right:5px}
-  #start #lab-table td:first-child {font-size:14px}
-  #start #lab-table td:last-child {grid-column:1;font-size:15px}
-  #lab-list .lab-actions {gap:4px 14px}
+#lab-list [data-jump] {border-color:var(--line);border-radius:6px;color:var(--teal-deep);font:inherit;min-height:44px}
+#lab-list [data-jump]:hover {border-color:var(--teal)}
+#lab-list .plain {font:400 var(--index-text)/1.55 var(--serif)}
+#lab-list :is(h3,.exact h4) {font:var(--index-subhead);letter-spacing:-.015em}
+#lab-list .exact {border-top:1px solid var(--line);padding:20px 0 0;border-radius:0}
+#lab-list .exact h4 {color:inherit}
+#lab-list .exact p {font-size:var(--index-text);line-height:1.55}
+#lab-list .numbers .ln,#lab-list .after {grid-template-columns:minmax(0,1fr)}
+#lab-list .after h4 {margin-top:12px}
+#lab-list .guess {margin-top:32px}
+#lab-list article>details summary {font:500 var(--index-text)/1.45 var(--serif)}
+/* A few formulas in the explanations are wider than a narrow phone. */
+#lab-list :is(.words dd,.ln p,details>p):has(.katex) {overflow-x:auto;padding-block:2px}
+@media(min-width:1181px) {
+  #lab-list article>:is(.lab-steps-title,.stage) {max-width:none}
 }
-@media print {#lab-list [data-jump],#start #lab-table tr::after {display:none}}
+@media(max-width:740px) {
+  #start .lab-intro {margin:10px 0 22px}
+  #start #lab-table tr {grid-template-columns:2.35em minmax(0,1fr)}
+  #start #lab-table td:last-child {font-size:15px}
+  #lab-table td span {font-size:14px}
+  #lab-list .lab-actions {gap:4px 14px}
+  #lab-list .numbers {padding:16px}
+}
+@media(max-width:520px) {
+  #start #lab-table td:nth-child(2) {display:grid;grid-template-columns:minmax(0,1fr)}
+}
+@media print {#lab-list [data-jump] {display:none}}
 </style>
 <script defer src="../assets/subjects.js"></script>
 <script defer src="../assets/course.js"></script></head><body class="course-lab" data-site="lab">
@@ -8169,9 +8202,10 @@ labPlaces.directory = (route, current) => {
   toggle.href = core ? '?path=all#start' : '?path=foundations#start';
   toggle.textContent = core ? 'All proofs' : 'AI foundations';
   picker.innerHTML = list.map(tx => `<li><a href="#${tx.id}"><b>${tx.lesson.replace(' and ', ', ')}</b><span>${tx.title}</span></a></li>`).join('');
-  document.getElementById('lab-table').innerHTML = list.map(tx => `<tr>
-    <td id="${tx.id}-lesson">${tx.lesson.includes(' and ') ? 'Lessons' : 'Lesson'} ${tx.lesson.replace(' and ', ', ')}</td>
-    <td><a href="#${tx.id}" aria-describedby="${tx.id}-lesson ${tx.id}-question">${tx.title}</a></td>
+  document.getElementById('lab-table').innerHTML = list.map((tx, at) => `<tr>
+    <td>${String(at+1).padStart(2, '0')}</td>
+    <td><a href="#${tx.id}" aria-describedby="${tx.id}-lesson ${tx.id}-question">${tx.title}</a>
+      <span id="${tx.id}-lesson">${tx.lesson.includes(' and ') ? 'Lessons' : 'Lesson'} ${tx.lesson.replace(' and ', ', ')}</span></td>
     <td id="${tx.id}-question">${ASKS[tx.id]}</td>
   </tr>`).join('');
   list.forEach((tx, at) => {
