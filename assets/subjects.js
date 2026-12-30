@@ -7,6 +7,10 @@
     return [id,title,'study-guide/'+section+'.html#'+id,'study guide'];
   });
   const real=(first,...titles)=>guide('00',first,titles);
+  const proofs=real(1,'Reading a mathematical claim','Sets and intervals','Three ways to prove a claim','Functions and inverse images','Which sets can we list?');
+  const practice=['B01','From Math 55 and CS 70 to Math 104','study-guide/proof-practice.html',
+    'math55 cs70 math104 proof practice counterexample strong induction limits epsilon N convergence'];
+  const limits=real(6,'Supremum, infimum and compactness','Limits and Cauchy sequences','How to combine limits','When an infinite sum has a value');
   const linear=guide('02',31,[
     'Vectors and simultaneous equations','Span, independence and bases',
     'Linear maps and their matrices','Undoing and repeating a matrix',
@@ -17,17 +21,48 @@
   const hdp=(n,title,terms)=>['H'+n,title,'lectures/high-dimensional-probability.html#H'+n,
     'Roman Vershynin UCI high-dimensional probability HDP lecture '+n+' '+terms];
   const mit='https://math.mit.edu/~kehle/files/Introduction_to_functional_analysis_18_102.pdf#page=';
+  // These folders reuse published notes. Planned topics are plain text until a lesson exists.
+  const probability=guide('04',65,['Counting equally likely outcomes','Conditional probability and Bayes’ rule',
+    'From point masses to densities','Averaging a score and its square']);
+  window.studyCourses = [
+    {
+      slug:'math55',code:'Math 55',title:'Discrete Mathematics',
+      notes:[...proofs,practice],
+      planned:['Logic and proof writing','Relations and equivalence classes','Counting arguments','Graphs and trees'],
+      source:'https://math.berkeley.edu/courses/overview/lowerdivcourses/math55'
+    },
+    {
+      slug:'cs70',code:'CS 70',title:'Discrete Mathematics and Probability Theory',
+      notes:[proofs[0],proofs[2],practice,proofs[4],...probability.slice(0,2)],
+      planned:['Induction on graphs','Invariants and stable matching','Discrete probability problems'],
+      source:'https://www.eecs70.org/'
+    },
+    {
+      slug:'eecs126',code:'EECS 126',title:'Probability and Random Processes',
+      notes:[...probability,...guide('04',72,['Covariance and correlation']),...guide('06',98,['Reading a transition matrix'])],
+      planned:['Random vectors','Estimation and detection','Markov chains and Poisson processes'],
+      source:'https://www2.eecs.berkeley.edu/Courses/EECS126/'
+    },
+    {
+      slug:'eecs127',code:'EECS 127',title:'Optimization Models in Engineering',
+      notes:[linear[0],linear[2],linear[5],...guide('02',45,['Closest points and orthogonal projection','Projecting onto a constraint'])],
+      planned:['Convex sets and functions','Linear and quadratic programs','Optimality conditions and duality'],
+      source:'https://www2.eecs.berkeley.edu/Courses/EECS127/'
+    },
+    {
+      slug:'math104',code:'Math 104',title:'Introduction to Analysis',
+      notes:[practice,...limits],
+      planned:['Metric spaces and compactness','Continuity and differentiation','Riemann integration','Uniform convergence'],
+      source:'https://math.berkeley.edu/~tataru/104.html'
+    }
+  ];
   window.studySubjects = [
     {
       slug:'real',title:'Real Analysis',art:'10',
       question:'What does it mean to approach a limit?',
       groups:[
-        ['Proofs and sets',[
-          ...real(1,'Reading a mathematical claim','Sets and intervals','Three ways to prove a claim','Functions and inverse images','Which sets can we list?'),
-          ['B01','From Math 55 and CS 70 to Math 104','study-guide/proof-practice.html',
-            'math55 cs70 math104 proof practice counterexample strong induction limits epsilon N convergence']
-        ]],
-        ['Limits and convergence',real(6,'Supremum, infimum and compactness','Limits and Cauchy sequences','How to combine limits','When an infinite sum has a value')],
+        ['Proofs and sets',[...proofs,practice]],
+        ['Limits and convergence',limits],
         ['Continuity, derivatives and integration',real(10,'Exponentials, logarithms and angles','Continuity and derivatives','What a derivative tells us','From rectangles to antiderivatives','Integrals and infinite intervals','How small is the error?')]
       ],
       reading:['MIT 18.102 · Topological and metric spaces',mit+'4']

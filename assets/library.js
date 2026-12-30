@@ -315,7 +315,8 @@ window.createCourseLibrary = function({
   }
   document.getElementById('site-links').prepend(up);
   document.querySelector('.course-bar .recent').before(search);
-  let subject,chapter,topic,place,directoryView,opened;
+  const courses=window.studyCourses || [];
+  let course,subject,chapter,topic,place,directoryView,opened;
   const activeField=()=>isOutline()?outlineField:field;
   const state=()=>({query:field.value,opened,
     practice:[...picker.querySelectorAll('details')].map(d=>d.open)});
@@ -323,7 +324,7 @@ window.createCourseLibrary = function({
     const id=directory();
     const current=location.hash;
     const page=id?path()+'-'+id:
-      current==='#models'||current==='#topics'||current.startsWith('#subject-')?current:
+      current==='#models'||current==='#topics'||current==='#courses'||current.startsWith('#course-')||current.startsWith('#subject-')?current:
       current==='#subjects'||!current?'#subjects':rootHash();
     return 'math199-library-v1:'+page;
   }
@@ -341,7 +342,7 @@ window.createCourseLibrary = function({
   document.body.classList.add('has-library');
 
   const groupNames={
-    subjects:'Subjects','research-paths':'Research paths',foundations:'Foundations',
+    courses:'Courses',subjects:'Subjects','research-paths':'Research paths',foundations:'Foundations',
     chapters:'Chapters',lessons:'Lessons','3d-models':'Interactive models'
   };
   function branch(name,rows,expanded){
@@ -429,7 +430,17 @@ window.createCourseLibrary = function({
     const available=chapters.filter(c=>c.lessons.some(l=>eligible(l)));
     const research=place==='#foundations';
     picker.hidden=searching || !(topic&&!chapter || place==='#topics');
-    if(subject){
+    if(course){
+      const notes=course.notes.map(([id,title,url,covers])=>({id,title,url,covers}));
+      add('Related notes',notes.filter(l=>lessonMatches(l)).map(l=>{
+        const a=lessonLink(l);
+        a.search='?course='+course.slug;
+        return a;
+      }));
+      const planned=course.planned.filter(t=>matches(t));
+      add('Planned topics',planned.map(t=>part('span','planned-topic',t)));
+      if(!searching)list.append(makeLink(course.source,'Berkeley course page ↗','course-source'));
+    }else if(subject){
       for(const g of subject.groups){
         add(g.title,g.rows.filter(l=>lessonMatches(l,g.title)).map(l=>lessonLink(l,subject.key)));
       }
@@ -448,9 +459,12 @@ window.createCourseLibrary = function({
       if(!searching)add('Chapters',available.map(chapterLink));
       else add('Lessons',lessons.filter(l=>eligible(l)&&lessonMatches(l)).map(l=>lessonLink(l,path())));
     }else{
-      const root=place==='#subjects'||research;
+      const root=place==='#subjects'||place==='#courses'||research;
       if(root){
-        add('subjects',subjects.filter(s=>!searching || (!number&&!partNo&&matches(s.title,s.question,s.num))).map(subjectLink),searching||!research);
+        const courseLinks=courses.filter(c=>!searching || matches(c.code,c.slug,c.title,...c.planned))
+          .map(c=>entry('#course-'+c.slug,c.code,c.title,'','course'));
+        add('courses',courseLinks,searching||place==='#courses');
+        add('subjects',subjects.filter(s=>!searching || (!number&&!partNo&&matches(s.title,s.question,s.num))).map(subjectLink),searching||place==='#subjects');
         const pathsList=[];
         for(const [i,[key,p]] of Object.entries(paths).entries()){
           if(!searching||(!number&&!partNo&&matches(key,p.title,p.question))){
@@ -494,13 +508,14 @@ window.createCourseLibrary = function({
     if(home){
       for(const node of mount.children)if(node!==shell)node.hidden=!guide;
     }else document.getElementById('outline-content').hidden=!outline;
+    course=courses.find(c=>'#course-'+c.slug===hash);
     subject=subjects.find(s=>'#'+s.key===hash);
     chapter=chapters.find(c=>c.num===directory()&&c.lessons.some(l=>eligible(l)));
     topic=paths[path()];
-    place=hash==='#models'||hash==='#topics'?hash:
+    place=hash==='#models'||hash==='#topics'||hash==='#courses'?hash:
       subject||chapter||topic||hash==='#foundations'?rootHash():
       hash==='#all'||hash==='#lectures'?'#all':'#subjects';
-    directoryView=!subject && !chapter && !topic && place!=='#topics';
+    directoryView=!course && !subject && !chapter && !topic && place!=='#topics';
     document.body.classList.toggle('notes-index',!guide);
     up.hidden=directoryView||shell.hidden;
     search.hidden=guide||place==='#topics';
@@ -512,20 +527,21 @@ window.createCourseLibrary = function({
       return;
     }
     if(!directoryView){
-      const parent=chapter?rootHash():subject?'#subjects':'#foundations';
+      const parent=course?'#courses':chapter?rootHash():subject?'#subjects':'#foundations';
       up.href=parent;
-      up.textContent='← '+(parent==='#subjects'?'Subjects':parent==='#all'?'Chapters':
+      up.textContent='← '+(course?'Courses':parent==='#subjects'?'Subjects':parent==='#all'?'Chapters':
         paths[path()]&&chapter?'Study path':'Research paths');
     }
-    const name=subject?.title || chapter?.title || topic?.title ||
-      ({'#models':'3D models','#all':'All chapters','#topics':'Which math should I learn first?',
+    const name=course?.code || subject?.title || chapter?.title || topic?.title ||
+      ({'#courses':'Courses','#models':'3D models','#all':'All chapters','#topics':'Which math should I learn first?',
         '#foundations':'Research paths'})[place] || 'Subjects';
     document.title=home && directoryView && place==='#subjects' ? 'Knowledge' : name+' · Knowledge';
-    const homePage=directoryView && (place==='#subjects'||place==='#foundations');
+    const homePage=directoryView && (place==='#subjects'||place==='#courses'||place==='#foundations');
     const h=part('h1',null,homePage?'Knowledge':name);
     h.tabIndex=-1;
     title.replaceChildren(h);
     picker.replaceChildren();
+    if(course)title.append(part('p',null,course.title));
     if(subject)title.append(part('p',null,subject.question));
     if(subject?.overview)title.append(makeLink(localUrl(subject.overview[1]),subject.overview[0],'overview'));
     if(chapter)title.append(makeLink(site+chapter.file+'?path='+path(),'Chapter overview','overview'));
@@ -535,7 +551,7 @@ window.createCourseLibrary = function({
     picker.querySelectorAll('details').forEach((d,i)=>{
       if(typeof info?.practice?.[i]==='boolean')d.open=info.practice[i];
     });
-    field.placeholder=directoryView?'Search notes':subject?'Search this subject':chapter?'Search this chapter':'Search lessons';
+    field.placeholder=directoryView?'Search notes':course?'Search this course':subject?'Search this subject':chapter?'Search this chapter':'Search lessons';
     field.setAttribute('aria-label',field.placeholder);
     field.value=info?.query||'';
     render();

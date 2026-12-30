@@ -2,6 +2,19 @@
 (() => {
   'use strict';
   const input=document.getElementById('guide-search');
+  // Keep the course return link when following a proof or a related guide section.
+  const slug=new URLSearchParams(location.search).get('course');
+  const course=window.studyCourses?.find(c=>c.slug===slug);
+  const back=document.querySelector('.guide-bar a');
+  if(course && back){
+    back.href='../index.html#course-'+course.slug;
+    back.textContent='← '+course.code;
+    for(const link of document.querySelectorAll('main a[href]')){
+      if(/^(?:\d{2}|proofs-[0-8M]|proof-practice)\.html(?:#|$)/.test(link.getAttribute('href'))){
+        link.search='?course='+course.slug;
+      }
+    }
+  }
   // Only equations and tables wider than the reading column need a tab stop.
   const panels=document.querySelectorAll('.katex-display,.table-scroll');
   const setScrollable=()=>{

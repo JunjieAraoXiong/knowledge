@@ -6,6 +6,8 @@ Notes on proofs, analysis, probability, information theory and the mathematics o
 
 ## Where to start
 
+Open [Courses](https://junjiearaoxiong.github.io/knowledge/#courses) for [Math 55](https://junjiearaoxiong.github.io/knowledge/#course-math55), [CS 70](https://junjiearaoxiong.github.io/knowledge/#course-cs70), [EECS 126](https://junjiearaoxiong.github.io/knowledge/#course-eecs126), [EECS 127](https://junjiearaoxiong.github.io/knowledge/#course-eecs127) and [Math 104](https://junjiearaoxiong.github.io/knowledge/#course-math104). Each folder links to related notes and lists the topics planned for that course. The notes are shared with the subject directory.
+
 For proof practice, open **Real Analysis → Proofs and sets → [From Math 55 and CS 70 to Math 104](https://junjiearaoxiong.github.io/knowledge/study-guide/proof-practice.html)**. Use induction to bound a sequence, then use that bound to prove convergence. Search for any of the three course numbers to find this lesson.
 
 [Subjects](https://junjiearaoxiong.github.io/knowledge/#subjects) opens the directory. Expand **Subjects** or **Research paths** and select a name to open its reading list. Press `/` to search the notes, use the arrow keys to move between results and press Enter to open a lesson.

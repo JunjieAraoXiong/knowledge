@@ -87,6 +87,10 @@
   min-height:43px;padding:8px 0;color:#233c47;font:400 var(--index-text)/1.4 var(--serif);
 }
 .notes-index :is(.subject-number,.entry-no) {color:#5a656a;font-variant-numeric:tabular-nums}
+.notes-index .directory-rows .course-link {grid-template-columns:5.7em minmax(0,1fr)}
+.notes-index .course-link .entry-no {color:var(--teal-deep);white-space:nowrap}
+.notes-index .planned-topic {display:block;padding:8px 0;color:var(--slate);font-size:.94em}
+.notes-index .course-source {display:inline-block;margin-top:24px;font-size:.94em}
 .notes-index .subject-reading a {display:block;width:fit-content;padding:6px 0;font-size:18px}
 .notes-index .library-shell a:is(:hover,:focus-visible) {color:var(--teal)}
 .notes-index .library-shell a:is(:hover,:focus-visible):not(.directory-rows a) {text-decoration:underline}
