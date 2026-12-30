@@ -2,11 +2,12 @@
 // Each web range [first, last] reuses the notes and citations.
 // A guide or supplement can instead give its own [label, title, destination, optional search terms].
 (() => {
-  const guide=(file,first,titles)=>titles.map((title,i)=>[
-    'G'+String(first+i+(file.startsWith('02-')?30:0)).padStart(2,'0'),title,'study-guide/sections/'+file+'.pdf#page='+(first+i+1)
-  ]);
-  const real=(first,...titles)=>guide('00-proofs-and-calculus',first,titles);
-  const linear=guide('02-linear-algebra-and-hilbert-spaces',1,[
+  const guide=(section,first,titles)=>titles.map((title,i)=>{
+    const id='G'+String(first+i).padStart(2,'0');
+    return [id,title,'study-guide/'+section+'.html#'+id,'study guide'];
+  });
+  const real=(first,...titles)=>guide('00',first,titles);
+  const linear=guide('02',31,[
     'Vectors and simultaneous equations','Span, independence and bases',
     'Linear maps and their matrices','Undoing and repeating a matrix',
     'Eigenvectors and repeated updates','Perpendicular directions and least squares',
@@ -34,7 +35,7 @@
         ['Matrices and transformations',linear],
         ['Vector spaces and inner products',[9,13]]
       ],
-      reading:['Study guide · Linear algebra and Hilbert spaces','study-guide/sections/02-linear-algebra-and-hilbert-spaces.pdf']
+      reading:['Study guide · Linear algebra and Hilbert spaces','study-guide/02.html']
     },
     {
       slug:'measure',review:['31', '32'],title:'Measure Theory',art:'01',
@@ -71,13 +72,13 @@
       slug:'harmonic',review:['15', '16'],title:'Harmonic Analysis',art:'17',
       question:'How can we decompose a function into simpler parts?',
       groups:[['Fourier series',[17,19]],['Transforms, convolution and filters',[20,25]]],
-      reading:['Study guide · Fourier series and transforms','study-guide/sections/03-fourier-analysis.pdf']
+      reading:['Study guide · Fourier series and transforms','study-guide/03.html']
     },
     {
       slug:'stochastic',review:['23', '34'],title:'Stochastic Processes',art:'51',
       question:'How does randomness evolve over time?',
       groups:[['Martingales and stopping',[35,39]],['Markov chains and renewal',[40,50]],['Random walks and Brownian motion',[51,59]],['Jumps and harmonic functions',[60,66]],['Optional · Stochastic calculus',[67,73]]],
-      reading:['Study guide · Conditional expectation and martingales','study-guide/sections/05-conditional-expectation-and-martingales.pdf']
+      reading:['Study guide · Conditional expectation and martingales','study-guide/05.html']
     },
     {
       slug:'ai',review:['15', '31', '34'],title:'Mathematical Foundations of AI',art:'77',

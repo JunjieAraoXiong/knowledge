@@ -14,7 +14,9 @@ Notes on analysis, probability, information theory and the mathematics of AI by 
 
 For latent space and PCA, open [High-Dimensional Probability](https://junjiearaoxiong.github.io/measure-theory/#subject-high-dimensional-probability). The [watch guide](https://junjiearaoxiong.github.io/measure-theory/lectures/high-dimensional-probability.html) pairs five of Roman Vershynin’s lectures with his handwritten notes and a worked example. **H** keeps his original lecture numbers.
 
-Numbers refer to the original notes. **G** marks a study guide PDF page and **I** marks the four new information theory lessons. Some folders share lessons, so the same number always opens the same material. [Which math should I learn first?](https://junjiearaoxiong.github.io/measure-theory/#topics) connects the branches to examples.
+Numbers refer to the original notes. **G** marks a [study guide lesson](https://junjiearaoxiong.github.io/measure-theory/study-guide/00.html#G01) and **I** marks an information theory lesson. Some folders share lessons, so the same number always opens the same material. [Which math should I learn first?](https://junjiearaoxiong.github.io/measure-theory/#topics) connects the branches to examples.
+
+The main [Lessons](https://junjiearaoxiong.github.io/measure-theory/lectures/index.html#outline) list includes 22 guide lessons on real analysis and linear algebra. Open **More → [Study guide](https://junjiearaoxiong.github.io/measure-theory/study-guide/index.html)** to search all 145 guide lessons and browse the [proof companion](https://junjiearaoxiong.github.io/measure-theory/study-guide/index.html#proofs).
 
 ## Research paths
 
@@ -79,7 +81,7 @@ The [reading list for Lectures 11 to 16](https://junjiearaoxiong.github.io/measu
 | Resource | Description |
 | --- | --- |
 | [Proof lab](https://junjiearaoxiong.github.io/measure-theory/lectures/proof-lab.html) | Eleven key proofs explained line by line, with a study order for the lessons |
-| [Study guide](study-guide/Math-199-Study-Guide.pdf) | A separate set of notes that starts from ordinary algebra, with its own lesson numbers ([sections](study-guide/#sections)) |
+| [Study guide](https://junjiearaoxiong.github.io/measure-theory/study-guide/index.html) | Start with ordinary algebra. Follow lessons G01–G145, try the checkpoints and finish with the [mixed review](https://junjiearaoxiong.github.io/measure-theory/study-guide/09.html). |
 | [Notes on stochastic calculus](full_lecture_stochastic_calculus.pdf) | Detailed derivations, from random walks to Itô's lemma |
 | [Python notebook](demo.ipynb) | Simulations of quadratic variation, random-walk scaling and geometric Brownian motion |
 

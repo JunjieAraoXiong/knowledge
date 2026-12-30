@@ -1,0 +1,114 @@
+/* The guide shares the course's white reading column. */
+.course-guide {font:400 var(--index-text)/1.58 var(--serif);overflow-wrap:break-word}
+.course-guide [hidden] {display:none!important}
+html:has(.guide-bar) {scroll-padding-top:52px}
+.guide-bar {
+  position:sticky;top:0;z-index:10;background:var(--plate);
+  border-bottom:1px solid var(--line);font:550 15px/1.3 var(--sans)
+}
+.guide-bar .rail,.course-guide footer,.shortcuts {display:flex;align-items:center;gap:22px}
+.guide-bar a,.course-guide footer a,.shortcuts a {text-decoration:none;display:flex;align-items:center;min-height:51px}
+.guide-bar a:first-child {margin-right:auto;font-weight:620;color:var(--teal-deep)}
+.course-guide footer {font:550 15px/1.3 var(--sans);margin-block:36px 24px;padding-top:8px;border-top:1px solid var(--line)}
+.course-guide footer a:last-child {margin-left:auto}
+.course-guide :is(p,h1,h2,h3,ol,figure) {margin:0}
+.course-guide h2,.course-guide h3 {font:var(--index-subhead);letter-spacing:-.015em;text-wrap:pretty}
+.course-guide h2 {margin:32px 0 10px}
+.course-guide h3 {margin:30px 0 10px}
+.course-guide p {margin:0 0 16px;text-wrap:pretty}
+.course-guide p:last-child {margin-bottom:0}
+.guide-title {padding:38px 0 26px;text-align:center}
+.guide-title :is(h1,h2) {font:var(--index-title);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.guide-title p {margin:14px auto 0}
+.eyebrow,.guide-title .meta {color:var(--slate);font:500 15px/1.45 var(--sans)}
+.eyebrow {display:block;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.guide-title .meta {margin-top:10px}
+.guide-title .meta a {display:inline-block;padding:2px}
+.course-guide main>section {scroll-margin-top:26px}
+.guide-entry {margin-top:42px;border-top:1px solid var(--line)}
+.guide-entry .guide-title {padding-top:34px}
+.guide-list {padding:0;list-style:none;border-top:1px solid var(--line)}
+.guide-list li {border-bottom:1px solid var(--line);margin:0}
+.guide-list a {
+  display:grid;grid-template-columns:3.3em minmax(0,1fr);align-items:baseline;
+  min-height:44px;padding:9px 0;text-decoration:none;color:#233c47;line-height:1.4
+}
+.guide-list .description {display:block;color:var(--slate);font-size:16px;line-height:1.42;margin-top:2px}
+.guide-list .code {color:#5a656a;font-variant-numeric:tabular-nums}
+.course-guide a:is(:hover,:focus-visible) {text-decoration:underline;color:var(--teal-deep)}
+.course-guide #guide-catalog .guide-list a {grid-template-columns:2.4em minmax(0,1fr)}
+.course-guide #guide-catalog .guide-list a>span+span {display:flex;gap:4px 20px;flex-wrap:wrap;align-items:baseline}
+#guide-catalog .guide-list .description {margin-left:auto;color:var(--slate);font:450 15px/1.4 var(--sans)}
+.guide-find {margin:0 auto 4px}
+.guide-find input {
+  font:400 16px/1.4 var(--sans);width:100%;color:inherit;min-height:44px;padding:8px 12px;
+  border:1px solid #b5c5c6;border-radius:6px;background:var(--plate)
+}
+.shortcuts {font:550 16px/1.35 var(--sans);gap:20px;justify-content:center;flex-wrap:wrap}
+#guide-results {margin-top:26px}
+#guide-results [role=status] {color:var(--slate);font:500 16px/1.4 var(--sans)}
+.course-guide main details {margin:14px 0}
+.course-guide main summary {color:var(--teal);font:520 18px/1.45 var(--serif);cursor:pointer;padding:8px 0}
+.course-guide main summary:hover {text-decoration:underline}
+.course-guide main details[open]>summary {margin-bottom:6px}
+.course-guide main .intro {margin:0 0 10px}
+.course-guide .check {margin:24px 0;padding-left:18px;border-left:2px solid var(--line)}
+.course-guide .check details {margin:4px 0 0}
+.course-guide .solutions {padding-top:14px;border-top:1px solid var(--line)}
+.course-guide .related,.course-guide .download {margin:18px 0 0}
+.course-guide .download,.course-guide .xref {font:550 16px/1.4 var(--sans)}
+.course-guide .xref {margin-left:.5em}
+.course-guide figure {text-align:center;margin:26px auto}
+.course-guide figure img {display:block;margin-inline:auto;max-width:100%;height:auto}
+.course-guide figure a {display:inline-block;vertical-align:top;max-width:100%;cursor:zoom-in}
+.course-guide article :is(ol,ul) {padding-left:1.4em;margin-block:16px 24px}
+.course-guide article li {padding-left:.22em;margin:0 0 14px}
+.course-guide .katex {font-size:1.04em}
+.course-guide .katex-display,.table-scroll {
+  max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.25em 0;margin:1em 0;
+  scrollbar-width:thin;scrollbar-color:#92b8b5 transparent
+}
+/* Keep the accessible math tree positioned inside the formula's scroller. */
+.course-guide .katex-display {position:relative}
+.course-guide .katex-display>.katex {min-width:max-content}
+.course-guide .can-scroll {
+  background:
+    linear-gradient(to right, white 40%,transparent) left center / 30px 100% local,
+    linear-gradient(to left, white 40%,transparent) right center / 30px 100% local,
+    linear-gradient(to right, #12403620,transparent) left center / 12px 100% scroll,
+    linear-gradient(to left, #12403620,transparent) right center / 12px 100% scroll;
+  background-repeat:no-repeat
+}
+.course-guide .katex-display:focus-visible {outline-offset:-2px}
+.course-guide .katex-mathml {overflow-wrap:normal}
+.course-guide .katex .base {overflow-wrap:normal}
+.course-guide table {width:100%;border-collapse:collapse;line-height:1.45;font-size:.92em}
+.course-guide :is(th,td) {text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.course-guide :is(td,th):last-child {padding-right:0}
+.course-guide th {font-weight:600}
+.course-guide #sources table {min-width:34rem;font-size:16px}
+.guide-next {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.guide-next a {padding:14px 0 6px;border-top:1px solid var(--line);text-decoration:none;font:460 var(--index-text)/1.4 var(--serif);text-wrap:pretty}
+.guide-next small {display:block;color:var(--slate);font:550 15px/1.35 var(--sans);margin-bottom:5px}
+@media(max-width:740px) {
+  .guide-title {padding:30px 0 22px}
+  .guide-title p {margin-top:10px}
+  .guide-entry {margin-top:28px}
+  .guide-entry .guide-title {padding-top:25px}
+  .guide-list .description {font-size:15px}
+  .guide-bar .rail,.course-guide footer,.shortcuts {gap:13px;font-size:14px}
+  .course-guide .check {padding-left:14px}
+  .course-guide .guide-next {grid-template-columns:1fr;gap:8px}
+  .course-guide main summary {font-size:17px}
+  #guide-catalog .guide-list .description {margin-left:0}
+}
+@media(max-width:480px) {
+  .course-guide #guide-catalog .guide-list a>span+span {display:block}
+  .course-guide #guide-catalog .guide-list .description {font-size:14px}
+  .guide-bar .rail,.course-guide footer {font-size:13px;gap:10px}
+}
+@media print {
+  .guide-bar,.guide-next,.course-guide footer,.guide-find,.shortcuts,.download {display:none}
+  .guide-entry {break-before:page}
+  .course-guide .katex-display {overflow:visible}
+}

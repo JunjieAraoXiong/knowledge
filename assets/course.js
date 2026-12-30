@@ -22,7 +22,8 @@
   ];
 
   const kind = document.body.dataset.site;
-  const site = kind === 'home' ? 'lectures/' : '';
+  // Lecture links originate in the root directory, lectures/ or study-guide/.
+  const site = kind === 'home' ? 'lectures/' : kind === 'guide' ? '../lectures/' : '';
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
   const byId = id => document.getElementById(id);
@@ -128,7 +129,7 @@
     const requested=new URLSearchParams(location.search).get('path');
     if(kind==='reader')return readingPath;
     if(kind==='lab' && requested==='ito')return 'all';
-    return routes.has(requested)?requested:'foundations';
+    return routes.has(requested)?requested:kind==='guide'?'all':'foundations';
   };
   const eligible=(l,track=path())=>routes.get(track).includes(allById.get(l.id));
   const readingPath=kind==='reader'?readerPath():null;
@@ -284,6 +285,10 @@
     const suffix=trackSearch(path());
     const link=name=>bar.querySelector('[data-page='+name+']');
     link('home').href=(kind==='home'?'':'../')+'index.html#subjects';
+    if(kind==='guide'){
+      link('models').href='../index.html#models';
+      link('guide').href='index.html';
+    }
     link('catalog').href=site+'index.html'+(kind==='information'?'#outline':outlineHash());
     link('sources').href=site+'sources.html'+suffix;
     link('readings').href=site+'readings.html'+suffix;
@@ -395,10 +400,6 @@
         a.innerHTML='<b></b><span></span>';
         a.firstChild.textContent=l.id;
         a.lastChild.textContent=l.title;
-        if(l.url.includes('.pdf')){
-          a.title=l.title+' (PDF)';
-          a.setAttribute('aria-label',l.id+' '+a.title);
-        }
         li.append(a);
         row.querySelector('ol').append(li);
         return {a,l,corpus:fold([topic.title,l.id,l.title,l.covers].join(' '))};

@@ -381,10 +381,6 @@ window.createCourseLibrary = function({
     a.dataset.l=l.id;
     a.append(part('span','subject-number',l.id),part('span','lesson-title',l.title));
     if(includeChapter && l.chapter)a.append(part('span','entry-description',l.chapter.title));
-    if(l.url?.includes('.pdf')){
-      a.title='Open the study guide at this lesson (PDF)';
-      a.setAttribute('aria-label',l.id+' '+l.title+' (PDF)');
-    }
     return a;
   }
   function group(title,links){
@@ -400,7 +396,7 @@ window.createCourseLibrary = function({
   function furtherReading(s){
     const footer=part('section','subject-reading');
     const [label,url]=s.reading;
-    footer.append(part('h2',null,'Further reading'),makeLink(localUrl(url),label+' ↗'));
+    footer.append(part('h2',null,'Further reading'),makeLink(localUrl(url),label+(/^https?:/.test(url)?' ↗':'')));
     for(const id of s.review||[]){
       const l=allById.get(id);
       footer.append(makeLink(lessonUrl(l,'all'),'Review '+l.id+' · '+l.title));

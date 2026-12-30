@@ -54,10 +54,15 @@
 }
 .directory-rows a:is(:hover,:focus-visible) :is(.entry-name,.lesson-title) {text-decoration:underline}
 #study-guide h2 {font:var(--index-title);text-align:center}
-#study-guide .sg {columns:1}
+#study-guide p {text-align:center;text-wrap:balance}
+#study-guide .actions {justify-content:center;gap:0 24px}
+#study-guide .sg {columns:1;margin-top:20px}
 #study-guide .sg a {font:400 var(--index-text)/1.45 var(--serif);padding-block:10px}
 #study-guide .sg b {font-weight:400;color:var(--slate)}
 #study-guide .primary-action {background:none;color:var(--teal);padding:0}
+#study-guide .guide-downloads {border-top:1px solid var(--line);font:400 17px/1.45 var(--serif)}
+#study-guide .guide-downloads summary {color:var(--teal);cursor:pointer;padding:14px 0}
+#study-guide .guide-downloads a {display:block;width:fit-content;padding:8px 0}
 #stochastic-calculus h2 {font:var(--index-subhead)}
 #area-demo {max-width:420px;margin-inline:auto}
 .notes-index #site-links #folder-up:not([hidden])~[data-page=home] {display:none}
