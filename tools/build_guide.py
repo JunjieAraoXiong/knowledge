@@ -195,8 +195,8 @@ source = SOURCE[SOURCE.index(r"\specialpage{contents}"):]
 source = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", graphic, source, flags=re.S)
 assert len(figure_ids) == len(ALT) == 23
 source = re.sub(r"\\qquad\s*(\\diagram\{17\})\s*\\\]", lambda m:"\\]\n"+m[1], source)
-source = re.sub(r"\\\(.*?\\\)|\\\[.*?\\\]|(?<!\\)\$.*?(?<!\\)\$|\\begin\{align\*\}.*?\\end\{align\*\}",
-                math, source, flags=re.S)
+math_pattern = re.compile(r"\\\(.*?\\\)|\\\[.*?\\\]|(?<!\\)\$.*?(?<!\\)\$|\\begin\{align\*\}.*?\\end\{align\*\}", re.S)
+source = math_pattern.sub(math, source)
 source = re.sub(r"^\\(?:clearpage|fancyfoot|newcommand|flag).*$|\\end\{document\}", "", source, flags=re.M)
 pages = re.split(r"(?=^\\(?:unit|lesson|proofpage|specialpage|phantomsection\\label\{check))", source, flags=re.M)
 sections, titles, section_for, prefaces, misc = {}, {}, {}, {}, {}
@@ -277,7 +277,7 @@ def frame(title, body, toolbar=""):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · Our scholarly quest</title>
+<title>{title} · Knowledge</title>
 {fonts}
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/course.css">
@@ -401,6 +401,14 @@ def section_page(unit, entries):
     return frame(prefix+" · "+title,"\n".join(material),bar)
 
 
+def proof_practice():
+    body = (OUT / "source/proof-practice.html.in").read_text()
+    bar = ('<nav class="guide-bar" aria-label="Guide navigation"><div class="rail">'
+           '<a href="../index.html#subject-real">← Real Analysis</a>'
+           '<a href="#contents">Contents</a><a href="index.html">Study guide</a></div></nav>')
+    return frame("From induction to limits", math_pattern.sub(math, body), bar)
+
+
 def guide_index():
     rows,proofs,search = [],[],[]
     for unit, entries in sections.items():
@@ -422,6 +430,7 @@ def guide_index():
             if unit=="09":
                 code = "R"+code
             search.append(row(code,label(name),link+"#"+key,titles[unit]))
+    search.append(row("B01", "From induction to limits", "proof-practice.html", "Math 55 and CS 70 to Math 104"))
     quick = (misc["contents"].split(r"\vfill")[-1].replace(" on the next page","")
              .replace(r"\subhead{Three ways through the guide}",""))
     proof_intro = misc["proofmap"].split(r"\vfill")[-1]
@@ -432,6 +441,7 @@ def guide_index():
 <div id="guide-catalog">
 <nav class="shortcuts" aria-label="Guide sections"><a href="#lessons">Lessons</a><a href="#proofs">Proofs</a><a href="#sources">Worksheets</a><a href="#downloads">PDFs</a></nav>
 <section id="lessons"><h2>Lessons</h2>{listing(rows)}
+<p class="related"><a href="proof-practice.html">Proof practice · From Math 55 and CS 70 to Math 104</a></p>
 <details><summary>Three ways through the guide</summary>{prose(quick)}</details></section>
 <section id="proofs"><h2>Proof companion</h2>{listing(proofs)}
 <details><summary>Choosing a proof</summary>{prose(proof_intro)}</details></section>
@@ -447,6 +457,7 @@ if __name__ == "__main__":
     print(f"Converting {len(math_ids)} distinct expressions from {len(sections)} sections.")
     pages = {name:section_page(name,entries) for name, entries in sections.items()}
     pages["index"] = guide_index()
+    pages["proof-practice"] = proof_practice()
     rendered = render_math()
     for key,markup in pages.items():
         result = re.sub("\ue000([0-9]+)\ue001", lambda m:rendered[int(m[1])], markup)

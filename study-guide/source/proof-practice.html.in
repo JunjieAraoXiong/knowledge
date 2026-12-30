@@ -1,0 +1,60 @@
+<header class="guide-title" id="contents">
+  <span class="eyebrow">Math 55 &amp; CS 70 → Math 104</span>
+  <h1>From induction to limits</h1>
+  <p>Keep cutting a strip of paper in half. How many cuts will make the piece you keep shorter than any length you choose?</p>
+</header>
+<nav class="shortcuts" aria-label="Proof practice"><a href="#proofs">Proof skills</a><a href="#limit">Limits</a><a href="#next">Read next</a></nav>
+
+<section id="proofs">
+  <h2>Math 55 and CS 70 · Prove a bound</h2>
+  <p>Start with a strip of length \(1\). After \(n\) cuts the piece you hold has length \(2^{-n}\). To get an upper bound on that length, we’ll first get a lower bound on its denominator.</p>
+  <p>Try to prove \(2^n \ge n+1\) for every integer \(n\ge 0\). If you need a refresher, read <a href="00.html#G01">how to read a claim</a> and <a href="00.html#G03">how induction works</a>.</p>
+  <details class="intro"><summary>Why choose induction?</summary>
+    <p>At each step the left side doubles and the right side grows by one. A comparison at one step can therefore give us the comparison at the next. Checking the first few values alone would leave infinitely many cases open.</p>
+  </details>
+  <p><strong>Base case.</strong> At \(n=0\) we have \(2^0=1=0+1\).</p>
+  <p><strong>Inductive step.</strong> Fix an integer \(k\ge 0\) and assume \(2^k\ge k+1\). Multiply both sides by \(2\).</p>
+  \[2^{k+1}\ge 2k+2\ge k+2.\]
+  <p>The last inequality holds because \(k\ge 0\). Since \(k+2=(k+1)+1\), this proves the claim at the next integer. Induction now gives the bound for every \(n\ge 0\).</p>
+  <aside class="check">
+    <strong>Check.</strong> Can we replace \(\ge\) by \(>\) for every \(n\ge 0\)?
+    <details><summary>Show a counterexample</summary><p>At \(n=0\) both sides are \(1\). A single equality disproves the strict claim. At \(n=1\) the two sides are equal again.</p></details>
+  </aside>
+  <details><summary>Extra practice with strong induction</summary>
+    <p>Start again with one strip. This time keep both pieces after each cut. Each cut divides exactly one piece in two. Prove that ending with \(n\) pieces takes exactly \(n-1\) cuts, whatever their lengths.</p>
+    <details><summary>Show the proof</summary>
+      <p>One piece takes zero cuts. Suppose the claim holds for every positive number of pieces smaller than \(n\), where \(n\ge 2\). The first cut creates two strips. Trace the final pieces back to these two strips. If \(j\) came from one, \(n-j\) came from the other. Both counts are between \(1\) and \(n-1\).</p>
+      <p>We can apply the hypothesis to each strip separately. Including the first cut gives</p>
+      \[1+(j-1)+(n-j-1)=n-1.\]
+      <p>Strong induction lets us use both smaller cases even though we don’t know \(j\) in advance.</p>
+    </details>
+  </details>
+</section>
+
+<section id="limit">
+  <h2>Math 104 · Choose a cutoff</h2>
+  <p>Return to keeping only one half. Taking reciprocals reverses the inequality because both sides are positive.</p>
+  \[0<2^{-n}\le \frac{1}{n+1}.\]
+  <p>To prove \(2^{-n}\to 0\), someone else gets to choose any tolerance \(\varepsilon>0\). We must choose one nonnegative integer \(N\) such that for <em>every</em> integer \(n\ge N\), the distance from zero, \(\left|2^{-n}-0\right|=2^{-n}\), is less than \(\varepsilon\).</p>
+  <p>For example, if \(\varepsilon=0.01\), choose \(N=100\). From cut 100 onward the length is at most \(1/101\), which is less than \(0.01\). We only need a cutoff that works. An earlier one might work too.</p>
+  <p><strong>Find the cutoff.</strong> Work backward from the bound we want.</p>
+  \[\frac{1}{n+1}<\varepsilon
+    \quad\Longleftrightarrow\quad n+1>\frac{1}{\varepsilon}.\]
+  <p><strong>Write the proof forward.</strong> Let \(\varepsilon>0\) be given. Choose \(N=\lceil 1/\varepsilon\rceil\), the smallest integer at least \(1/\varepsilon\). For any integer \(n\ge N\), we have \(n+1\ge N+1>1/\varepsilon\). Therefore</p>
+  \[\left|2^{-n}-0\right|\le \frac{1}{n+1}<\varepsilon.\]
+  <p>This proves convergence. Induction gave us a bound valid at every step. The limit argument told us where that bound becomes small enough.</p>
+  <aside class="check">
+    <strong>Try it.</strong> What goes wrong if you have to pick \(N\) before you see \(\varepsilon\)?
+    <details><summary>Show the answer</summary><p>For any fixed \(N\), choose \(\varepsilon=2^{-N}/2\). Already at \(n=N\) the piece has length \(2\varepsilon\). The order of the choices matters.</p></details>
+  </aside>
+</section>
+
+<section id="next">
+  <h2>Read next</h2>
+  <p><strong>For more discrete proofs,</strong> try <a href="00.html#G04">functions and inverse images</a>, then <a href="00.html#G05">countability</a>. Write out the diagonal argument before checking <a href="proofs-0.html#p0.1">the proof</a>.</p>
+  <p><strong>For real analysis,</strong> continue with <a href="00.html#G06">suprema and completeness</a>, <a href="00.html#G07">Cauchy sequences</a> and <a href="00.html#G08">limit laws</a>. Then read the first example in <a href="01.html#G27">pointwise and uniform convergence</a>. Can you choose one cutoff for every point? Save the rest of that lesson for measure theory.</p>
+  <h2>Course references</h2>
+  <p><a href="https://math.berkeley.edu/courses/overview/lowerdivcourses/math55">Math 55</a> · Weeks 1–3 and 6 cover logic, proofs, sets and induction.</p>
+  <p><a href="https://www.eecs70.org/">CS 70</a> · The opening weeks cover direct proofs, proof techniques and induction.</p>
+  <p><a href="https://math.berkeley.edu/~tataru/104.html">Math 104</a> · Daniel Tataru’s schedule connects sequences of numbers with sequences of functions.</p>
+</section>

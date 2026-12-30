@@ -22,7 +22,11 @@
       slug:'real',title:'Real Analysis',art:'10',
       question:'What does it mean to approach a limit?',
       groups:[
-        ['Proofs and sets',real(1,'Reading a mathematical claim','Sets and intervals','Three ways to prove a claim','Functions and inverse images','Which sets can we list?')],
+        ['Proofs and sets',[
+          ...real(1,'Reading a mathematical claim','Sets and intervals','Three ways to prove a claim','Functions and inverse images','Which sets can we list?'),
+          ['B01','From Math 55 and CS 70 to Math 104','study-guide/proof-practice.html',
+            'math55 cs70 math104 proof practice counterexample strong induction limits epsilon N convergence']
+        ]],
         ['Limits and convergence',real(6,'Supremum, infimum and compactness','Limits and Cauchy sequences','How to combine limits','When an infinite sum has a value')],
         ['Continuity, derivatives and integration',real(10,'Exponentials, logarithms and angles','Continuity and derivatives','What a derivative tells us','From rectangles to antiderivatives','Integrals and infinite intervals','How small is the error?')]
       ],

@@ -32,7 +32,7 @@
     return {li,id:clean(id.textContent),text:clean(id.textContent+' '+title.firstChild.textContent+' '+title.lastChild.textContent)};
   });
   function render(){
-    const query=clean(input.value);
+    const query=clean(input.value).replace(/\b(math|cs)(?=\d)/g,'$1 ');
     const code=query.match(/^(?:lesson |g)?0*(\d+)$/);
     const proof=query.match(/^(?:proof |p)([m0-8]\.\d+)$/);
     const words=query.split(' ');

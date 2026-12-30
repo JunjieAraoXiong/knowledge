@@ -508,7 +508,7 @@ window.createCourseLibrary = function({
     if(outlineField)outlineField.hidden=!outline;
     if(shell.hidden){
       clear.hidden=!info?.query;
-      document.title=(guide?'Study guide':'Lessons')+' · Our scholarly quest';
+      document.title=(guide?'Study guide':'Lessons')+' · Knowledge';
       return;
     }
     if(!directoryView){
@@ -520,9 +520,9 @@ window.createCourseLibrary = function({
     const name=subject?.title || chapter?.title || topic?.title ||
       ({'#models':'3D models','#all':'All chapters','#topics':'Which math should I learn first?',
         '#foundations':'Research paths'})[place] || 'Subjects';
-    document.title=name+' · Our scholarly quest';
+    document.title=home && directoryView && place==='#subjects' ? 'Knowledge' : name+' · Knowledge';
     const homePage=directoryView && (place==='#subjects'||place==='#foundations');
-    const h=part('h1',null,homePage?'Our scholarly quest':name);
+    const h=part('h1',null,homePage?'Knowledge':name);
     h.tabIndex=-1;
     title.replaceChildren(h);
     picker.replaceChildren();
