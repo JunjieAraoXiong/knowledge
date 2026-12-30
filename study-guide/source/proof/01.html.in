@@ -1,0 +1,25 @@
+<h2>Reading and negating a claim</h2>
+<p>A librarian says, “Every book over 300 pages has a blue dot.” You find a 200-page book with a blue dot. Did you catch a mistake?</p>
+<p>A <strong>proof</strong> is a sequence of steps that shows why a claim must follow from the assumptions. You can justify a step with a definition, an assumption, a rule of logic or a fact you already know. The first task is to decide exactly what the claim promises.</p>
+<h3>What would break the rule?</h3>
+<p>A <strong>statement</strong> is a sentence that is true or false. Pick one book. Let \(P\) say that it has over 300 pages and \(Q\) say that it has a blue dot. The <strong>implication</strong> \(P\Rightarrow Q\) reads “if \(P\), then \(Q\).” It fails exactly when the premise \(P\) is true and the conclusion \(Q\) is false.</p>
+<p>For the 200-page book, \(P\) is false. The implication holds whether or not this book has a blue dot, since the rule places no demand on it. A 301-page book without a blue dot would be a <strong>counterexample</strong>, one instance that disproves the librarian’s claim.</p>
+<p>Reading the arrow backward gives the <strong>converse</strong> \(Q\Rightarrow P\). Our 200-page book with a blue dot disproves that version. When checking a claim, write down which condition comes first.</p>
+<h3>Who chooses first?</h3>
+<p>The domain tells us which objects are allowed. Here we use the integers \(\mathbb Z\), including zero and negative whole numbers. The symbol \(\in\) means “belongs to.” The <strong>quantifiers</strong> \(\forall\) and \(\exists\) mean “for every” and “there exists.” Read from left to right.</p>
+\[\forall n\in\mathbb Z\quad \exists m\in\mathbb Z\quad m\gt n.\]
+<p>You give me any integer. I get to choose a larger integer after seeing yours. Adding one suggests a choice that always works.</p>
+<p><strong>Proof.</strong> Let \(n\) be an arbitrary integer. Choose \(m=n+1\). Then \(m\) is an integer and \(m-n=1\gt 0\), so \(m\gt n\). We used only the fact that \(n\) was an integer, so the argument works for every integer.</p>
+<p>Swapping the quantifiers would require one \(m\) larger than every \(n\). Given any proposed \(m\), take \(n=m\). The strict inequality fails.</p>
+<h3>Say exactly what failure means</h3>
+<p>The <strong>negation</strong> of a claim is true exactly when the claim is false. Negate “every” by finding one failure. Negate “there exists” by ruling out every choice. Applied in order, these rules give the negation of our displayed statement.</p>
+\[\exists n\in\mathbb Z\quad \forall m\in\mathbb Z\quad m\le n.\]
+<p>That would mean there is a largest integer. The proof above shows why this is false.</p>
+<aside class="check">
+  <strong>Try it.</strong> For integers \(x\), disprove “if \(x^2\gt 9\), then \(x\gt 3\).” Why does \(x=3\) fail as a counterexample?
+  <details><summary>Show proof</summary><p>At \(x=3\), the premise \(9\gt 9\) is false. We need the premise to hold. Choose \(x=-4\). Then \(x^2=16\gt 9\), yet \(-4\le 3\). This breaks the implication.</p></details>
+</aside>
+<aside class="check">
+  <strong>Try it.</strong> Negate “some integer \(a\) satisfies \(a+b=0\) for every integer \(b\).” Prove your negation.
+  <details><summary>Show proof</summary><p>For every integer \(a\), there exists an integer \(b\) such that \(a+b\ne 0\). Given \(a\), choose \(b=1-a\). It is an integer and \(a+b=1\), as required.</p></details>
+</aside>

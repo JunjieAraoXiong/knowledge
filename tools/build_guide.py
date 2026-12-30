@@ -409,7 +409,95 @@ def proof_practice():
     return frame("From induction to limits", math_pattern.sub(math, body), bar)
 
 
-def guide_index():
+# The first proof path is independent of the numbered proof companion in guide.tex.
+# Each row records the corresponding Berkeley topics and an optional HTML reading.
+PROOF_GROUPS = {
+    1: "Reading and writing proofs",
+    5: "Sets, induction and algorithms",
+    9: "Counting and graphs",
+    13: "Putting the methods together",
+}
+PROOF_TOPICS = [
+    ("1", "1–2", "sec_logic-statements", "Mathematical statements", "logic implication converse quantifiers counterexample"),
+    ("2", "1", "sec_logic-proofs", "Proofs", "even odd parity divisibility witness"),
+    ("2", "2–3", "sec_logic-implications", "Implications", "indirect proof contrapositive"),
+    ("2", "2–3", "sec_logic-proofs", "Proofs", "if and only if equivalence existence uniqueness"),
+    ("3", "12", "sec_structures-functions", "Functions", "maps injection surjection image intersection subsets"),
+    ("6", "4", "sec_seq-induction", "Proof by induction", "base case hypothesis subsets"),
+    ("6", "4", "sec_seq-strong-induction", "Strong induction", "well ordering minimal counterexample postage"),
+    ("6", "4", "sec_seq-induction", "Proof by induction", "algorithm correctness division remainder"),
+    ("4", "5", "sec_addtops-numbth", "Introduction to number theory", "modular arithmetic cancellation"),
+    ("7", "15", "sec_counting-combine-outcomes", "Combining outcomes", "counting binary strings"),
+    ("12", "10", "sec_gt-intro", "Graph theory", "graph vertices edges handshaking"),
+    ("12–13", "10", "sec_trees", "Trees", "graph connectivity leaf longest path"),
+    ("3", "12", "sec_structures-functions", "Functions", "countability uncountable infinite diagonal argument"),
+    ("8", "16–17", "sec-counting-probability", "Applications to probability", "symmetry conditional probability sample space"),
+    ("6, 12", "4, 10", "sec_gt-intro", "Graph theory", "tournament induction graph case study"),
+]
+MATH55_URL = "https://math.berkeley.edu/courses/overview/lowerdivcourses/math55"
+CS70_URL = "https://www.eecs70.org/"
+
+
+def proof_pages():
+    entries, groups, pages = [], [], {}
+    folder = OUT / "source/proof"
+    assert len(list(folder.glob("*.html.in"))) == len(PROOF_TOPICS)
+    for i, (_, _, _, _, keywords) in enumerate(PROOF_TOPICS, 1):
+        if i in PROOF_GROUPS:
+            groups.append(dict(title=PROOF_GROUPS[i], rows=[]))
+        source = (folder / f"{i:02d}.html.in").read_text()
+        heading, body = source.strip().split("\n", 1)
+        title = re.fullmatch(r"<h2>([^<]+)</h2>", heading)[1]
+        assert body.count('<aside class="check">') == 2
+        entry = dict(id=f"D{i:02d}", title=title, url=f"study-guide/proof-{i:02d}.html", covers=keywords)
+        groups[-1]["rows"].append(entry)
+        entries.append((entry, body))
+
+    # Build the directory and the search data from the same titles and order.
+    directory = []
+    for group in groups:
+        links = [row(item["id"][1:], item["title"], Path(item["url"]).name) for item in group["rows"]]
+        directory.append(f'<section><h2>{group["title"]}</h2>{listing(links)}</section>')
+    intro = """<header class="guide-title"><h1>Proof</h1>
+<p class="meta">Math 55 · CS 70</p>
+<p>How do you turn a good guess into an argument that covers every case?</p></header>
+<p>Start with <a href="proof-01.html">reading a claim</a>. You’ll need basic arithmetic and algebra. Try each problem on paper before opening its solution.</p>"""
+    closing = """<section id="next"><h2>After Proof</h2>
+<p>Take the argument about induction into <a href="proof-practice.html">your first limit proof</a>, or use counting to derive <a href="04.html#G66">conditional probability and Bayes’ rule</a>.</p>
+<p>Return to <a href="../index.html#course-math55">Math 55</a> or <a href="../index.html#course-cs70">CS 70</a> for topics specific to each course.</p></section>"""
+    bar = ('<nav class="guide-bar" aria-label="Proof navigation"><div class="rail">'
+           '<a href="../index.html#subjects">← Subjects</a><a href="#lessons">Lessons</a>'
+           '<a href="#next">After Proof</a></div></nav>')
+    pages["proof"] = frame("Proof", intro + '<div id="lessons">' + "\n".join(directory) + "</div>" + closing, bar)
+
+    for i, (entry, raw) in enumerate(entries, 1):
+        title = entry["title"]
+        week, note, slug, reading, _ = PROOF_TOPICS[i-1]
+        previous = entries[i-2][0] if i > 1 else None
+        following = entries[i][0] if i < len(entries) else None
+        prev_link = (f'<a href="proof-{i-1:02d}.html"><small>← Previous</small>{previous["title"]}</a>'
+                     if previous else '<a href="proof.html"><small>← Contents</small>Proof</a>')
+        next_link = (f'<a href="proof-{i+1:02d}.html"><small>Next →</small>{following["title"]}</a>'
+                     if following else '<a href="proof.html#next"><small>Continue →</small>After Proof</a>')
+        body, tasks = math_pattern.sub(math, raw).split('<aside class="check">', 1)
+        bar = ('<nav class="guide-bar" aria-label="Proof navigation"><div class="rail">'
+               '<a href="proof.html">← Proof</a><a href="#practice">Practice</a>'
+               '<a href="#references">References</a></div></nav>')
+        article = f"""<article id="{entry['id']}">
+<header class="guide-title"><span class="eyebrow">Proof · Lesson {i:02d}</span><h1>{title}</h1></header>
+{body}
+<section id="practice"><h2>Practice</h2><aside class="check">{tasks}</section>
+<section id="references" class="proof-references"><h2>References</h2>
+<p>Oscar Levin, <a href="https://discrete.openmathbooks.org/dmoi4/{slug}.html">{reading}</a>, <i>Discrete Mathematics</i>, 4th edition.</p>
+<p><a href="{MATH55_URL}">Math 55</a> · {"Week" if week.isdigit() else "Weeks"} {week}
+<span aria-hidden="true"> / </span> <a href="{CS70_URL}">CS 70</a> · {"Note" if note.isdigit() else "Notes"} {note}</p></section>
+<nav class="guide-next" aria-label="Continue reading">{prev_link}{next_link}</nav></article>"""
+        pages[f"proof-{i:02d}"] = frame(f"{title} · Proof", article, bar)
+    return pages, groups
+
+
+
+def guide_index(proof_groups):
     rows,proofs,search = [],[],[]
     for unit, entries in sections.items():
         is_proof = unit.startswith("proofs-")
@@ -431,6 +519,10 @@ def guide_index():
                 code = "R"+code
             search.append(row(code,label(name),link+"#"+key,titles[unit]))
     search.append(row("B01", "From induction to limits", "proof-practice.html", "Math 55 and CS 70 to Math 104"))
+    search.append(row("D", "Proof", "proof.html", "Math 55 and CS 70"))
+    for group in proof_groups:
+        for lesson in group["rows"]:
+            search.append(row(lesson["id"], lesson["title"], Path(lesson["url"]).name, "Proof · " + group["title"]))
     quick = (misc["contents"].split(r"\vfill")[-1].replace(" on the next page","")
              .replace(r"\subhead{Three ways through the guide}",""))
     proof_intro = misc["proofmap"].split(r"\vfill")[-1]
@@ -441,7 +533,8 @@ def guide_index():
 <div id="guide-catalog">
 <nav class="shortcuts" aria-label="Guide sections"><a href="#lessons">Lessons</a><a href="#proofs">Proofs</a><a href="#sources">Worksheets</a><a href="#downloads">PDFs</a></nav>
 <section id="lessons"><h2>Lessons</h2>{listing(rows)}
-<p class="related"><a href="proof-practice.html">Proof practice · From Math 55 and CS 70 to Math 104</a></p>
+<p class="related"><a href="proof.html">Proof · Math 55 and CS 70</a></p>
+<p class="related"><a href="proof-practice.html">From induction to limits · Math 104</a></p>
 <details><summary>Three ways through the guide</summary>{prose(quick)}</details></section>
 <section id="proofs"><h2>Proof companion</h2>{listing(proofs)}
 <details><summary>Choosing a proof</summary>{prose(proof_intro)}</details></section>
@@ -456,11 +549,16 @@ def guide_index():
 if __name__ == "__main__":
     print(f"Converting {len(math_ids)} distinct expressions from {len(sections)} sections.")
     pages = {name:section_page(name,entries) for name, entries in sections.items()}
-    pages["index"] = guide_index()
+    proof_lessons, proof_groups = proof_pages()
+    pages.update(proof_lessons)
+    pages["index"] = guide_index(proof_groups)
     pages["proof-practice"] = proof_practice()
     rendered = render_math()
     for key,markup in pages.items():
         result = re.sub("\ue000([0-9]+)\ue001", lambda m:rendered[int(m[1])], markup)
         assert not re.search("[\ue000-\ue003]",result)
         (OUT / f"{key}.html").write_text("\n".join(line.rstrip() for line in result.split("\n")).rstrip()+"\n")
-    print(f"Built {len(pages)} pages. {number} lessons, {len(figure_ids)} diagrams.")
+    (ROOT / "assets/proof.js").write_text(
+        "// Generated by tools/build_guide.py from the Proof lessons.\nwindow.proofGroups = "
+        + json.dumps(proof_groups, ensure_ascii=False, indent=2) + ";\n")
+    print(f"Built {len(pages)} pages. {number} guide lessons, {len(PROOF_TOPICS)} Proof lessons, {len(figure_ids)} diagrams.")

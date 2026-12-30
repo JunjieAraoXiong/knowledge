@@ -139,6 +139,8 @@ The links point to the authors’ and universities’ PDFs. The codes match the 
 
 ## Building the guide
 
+The [Proof path](proof.html) is a web supplement for Math 55 and CS 70. Edit its [numbered lesson files](source/proof) and rebuild with the commands below. The first line of each file is its title. The builder generates the contents, lesson navigation, and search entries in `assets/proof.js` from those titles. The reading list in `PROOF_TOPICS` follows the same order.
+
 Edit [guide.tex](source/guide.tex) to update the text. The [HTML builder](../tools/build_guide.py) uses Python 3.10 or later, Node.js and KaTeX 0.16.25. It reads the [diagrams and their text descriptions](figures) in source order. Keep those files in sync when changing a figure.
 
 The separate [proof practice lesson](proof-practice.html) uses [an HTML template with LaTeX formulas](source/proof-practice.html.in). It is a web supplement and keeps the guide’s original lesson numbers intact.

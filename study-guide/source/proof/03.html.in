@@ -1,0 +1,22 @@
+<h2>Contraposition and contradiction</h2>
+<p>Let \(n\) be an integer. You know \(n^2\) is even. Can you prove that \(n\) is even? Writing \(n^2=2k\) leaves you looking for a factor of two in \(n\) itself. It’s easier to see what squaring does to an odd number.</p>
+<h3>Contraposition</h3>
+<p>Write \(\neg P\) for the negation of \(P\). The <strong>contrapositive</strong> of \(P\Rightarrow Q\) is \(\neg Q\Rightarrow\neg P\). These statements fail in exactly the same situation. The original fails when \(P\) holds and \(Q\) fails. The contrapositive fails when \(\neg Q\) holds and \(\neg P\) fails, which says the same thing. Proving either one establishes both.</p>
+<p>Here \(P\) says “\(n^2\) is even” and \(Q\) says “\(n\) is even.” Since every integer has exactly one parity, the contrapositive says that an odd integer has an odd square.</p>
+<p><strong>Proof.</strong> We prove the contrapositive. Let \(n\) be any odd integer, so \(n=2r+1\) for some integer \(r\). Then</p>
+\[n^2=2(2r^2+2r)+1.\]
+<p>The expression in parentheses is an integer. Thus \(n^2\) is odd. By contraposition, if \(n^2\) is even then \(n\) is even.</p>
+<p>Starting with an even \(n\) and showing \(n^2\) is even proves the converse. To check your direction, write the original conclusion down first and negate it to get your starting assumption.</p>
+<h3>Contradiction</h3>
+<p>Suppose someone claims to have found the smallest positive rational number. Could you use their number to make a smaller one? Halving it would work if the result were still positive and rational.</p>
+<p>A <strong>proof by contradiction</strong> assumes the negation of the entire claim and derives an impossibility. A rational number is a quotient of two integers with nonzero denominator.</p>
+<p><strong>Claim.</strong> There is no smallest positive rational number.</p>
+<p><strong>Proof.</strong> Suppose a smallest positive rational number \(q\) exists. Write \(q=a/b\) with integers \(a,b\) and \(b\ne 0\). Then \(q/2=a/(2b)\) is rational, and \(0\lt q/2\lt q\). But minimality requires \(q\le q/2\), since \(q/2\) is positive and rational. These inequalities conflict. Hence no such \(q\) exists.</p>
+<aside class="check">
+  <strong>Try it.</strong> For any integer \(n\), prove by contraposition that if \(3n+2\) is odd, then \(n\) is odd.
+  <details><summary>Show proof</summary><p>Suppose \(n\) is even. Write \(n=2r\) with \(r\) an integer. Then \(3n+2=6r+2=2(3r+1)\), which is even. This proves the contrapositive.</p></details>
+</aside>
+<aside class="check">
+  <strong>Try it.</strong> Two integers sum to \(31\). Prove by contradiction that at least one is at least \(16\).
+  <details><summary>Show proof</summary><p>Let the integers be \(a,b\) with \(a+b=31\). Suppose neither reaches \(16\). Since they are integers, \(a\le 15\) and \(b\le 15\). Adding gives \(a+b\le 30\), contradicting \(a+b=31\). Thus at least one reaches \(16\).</p></details>
+</aside>

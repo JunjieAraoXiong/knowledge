@@ -1,0 +1,24 @@
+<h2>Which lists can be complete?</h2>
+<p>A binary message is a sequence of <strong>bits</strong>. Each bit is either \(0\) or \(1\). You may write one message in each row of a list, forever. Can you include every possible message? The answer depends on whether a message must end.</p>
+
+<h3>Make room for every finite message</h3>
+<p>Call a collection <strong>countable</strong> if it is finite or can be listed using rows \(1,2,3,\ldots\), with every member appearing at some finite row. Repeats are harmless because you can skip a message once you have seen it.</p>
+<p>Begin with the empty message, written \(\lambda\), then group messages by length. Within each group put \(0\) before \(1\) at the first place where two messages differ.</p>
+\[ \lambda \quad|\quad 0,\ 1 \quad|\quad 00,\ 01,\ 10,\ 11 \quad|\quad \cdots \]
+<p><strong>Why this works.</strong> Take any finite message of length \(k\). Each of its \(k\) positions offers two choices, so its group has \(2^k\) messages. Only \(k\) shorter groups precede it, each finite. Our message must appear in a finite row. Since this reasoning works for any finite message, the list is complete.</p>
+<p>A tempting order starts \(0,00,000,\ldots\) and promises to list the messages beginning with \(1\) afterward. Which row would hold the first \(1\)? Every row is already taken. Grouping by length fixes that problem.</p>
+
+<h3>Defeat any list of infinite messages</h3>
+<p>Now a message continues forever. Imagine the first few rows of someone’s proposed list. We want a new message that differs from row 1 somewhere, row 2 somewhere, and so on. Give row \(i\) its own place to disagree, position \(i\).</p>
+\[\begin{array}{c|cccc}
+ & 1 & 2 & 3 & \cdots\\
+1 & \mathbf{0}&1&0&\cdots\\
+2 & 0&\mathbf{1}&1&\cdots\\
+3 & 1&0&\mathbf{1}&\cdots
+\end{array}\]
+<p>Flipping the bold entries gives a new message beginning \(100\). It cannot be any of the three rows shown. Here is the argument for all rows at once.</p>
+<p><strong>Proof.</strong> Suppose a list included every infinite binary message. Write \(a_{ij}\) for the bit in row \(i\), position \(j\). Define an infinite message \(b\) by \(b_i=1-a_{ii}\) for every \(i\ge1\). If \(b\) appeared in row \(r\), then \(b_r=a_{rr}\). But we chose the other bit at position \(r\). This contradiction proves that the collection is uncountable.</p>
+<aside class="check"><strong>Try it.</strong> Can you list every infinite binary message with exactly two ones?
+<details><summary>Show proof</summary><p>Record the positions \(i\lt j\) of the two ones. List by increasing \(j=2,3,\ldots\), and for each \(j\) run through \(i=1,\ldots,j-1\). Every group is finite. Each allowed message occurs in its unique group and position, so the list is complete.</p></details></aside>
+<aside class="check"><strong>Try it.</strong> A friend tries the diagonal argument on that last list. Where does the proof fail?
+<details><summary>Show proof</summary><p>The flipped message still differs from every row. But every message with exactly two ones occurs in the list we constructed. The flipped message therefore cannot have exactly two ones. A diagonal argument must construct a missing member of the very collection under discussion.</p></details></aside>

@@ -56,6 +56,9 @@ html:has(.guide-bar) {scroll-padding-top:52px}
 .course-guide .check details {margin:4px 0 0}
 .course-guide .solutions {padding-top:14px;border-top:1px solid var(--line)}
 .course-guide .related,.course-guide .download {margin:18px 0 0}
+.course-guide .proof-references {border-top:1px solid var(--line);margin-top:32px;color:var(--slate);font-size:.91em}
+.course-guide .proof-references h2 {margin-top:22px;color:var(--navy)}
+.course-guide .proof-references p {margin-bottom:8px}
 .course-guide .download,.course-guide .xref {font:550 16px/1.4 var(--sans)}
 .course-guide .xref {margin-left:.5em}
 .course-guide figure {text-align:center;margin:26px auto}

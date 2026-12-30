@@ -27,14 +27,14 @@
   window.studyCourses = [
     {
       slug:'math55',code:'Math 55',title:'Discrete Mathematics',
-      notes:[...proofs,practice],
-      planned:['Logic and proof writing','Relations and equivalence classes','Counting arguments','Graphs and trees'],
+      proof:true,notes:[proofs[3],proofs[4],practice],
+      planned:['Relations and equivalence classes','Partial orders','Recurrences and inclusion–exclusion'],
       source:'https://math.berkeley.edu/courses/overview/lowerdivcourses/math55'
     },
     {
       slug:'cs70',code:'CS 70',title:'Discrete Mathematics and Probability Theory',
-      notes:[proofs[0],proofs[2],practice,proofs[4],...probability.slice(0,2)],
-      planned:['Induction on graphs','Invariants and stable matching','Discrete probability problems'],
+      proof:true,notes:probability.slice(0,3),
+      planned:['Stable matching','Polynomial interpolation','Discrete probability problems'],
       source:'https://www.eecs70.org/'
     },
     {

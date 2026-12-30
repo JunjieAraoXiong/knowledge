@@ -1,0 +1,28 @@
+<h2>Choosing a proof without a hint</h2>
+<p>A tournament has \(n\ge1\) players. Every pair plays exactly once. There are no draws. Can you always line up the players so that each player except the last beat the next one?</p>
+<p>Try the problem before opening any hint. Write down exactly which games your proposed order needs to win. Then draw the games for three players.</p>
+<details><summary>Hint 1 · Test a tempting shortcut</summary>
+<p>If \(A\) beat \(B\), \(B\) beat \(C\), and \(C\) beat \(A\), nobody beat everyone. Yet \(A,B,C\) is a valid line. The requirement only compares neighbors. A proof that starts by picking an undefeated player can get stuck.</p></details>
+<details><summary>Hint 2 · How might a smaller problem help?</summary>
+<p>Set one player \(x\) aside. If you already had a valid line of everyone else, what would happen if you scanned from the front until you found someone \(x\) beat?</p></details>
+
+<h3>Find a place that preserves the rule</h3>
+<p>Imagine a valid line \(A,B,C,D\). Suppose \(x\) lost to \(A\) and \(B\), beat \(C\), and lost to \(D\). Place \(x\) just before \(C\). We replace one old comparison, \(B\) beating \(C\), with two new wins.</p>
+\[ A\to B\to x\to C\to D \]
+<p>Here an arrow points from the winner to the loser. Only the comparisons next to \(x\) changed. We can exploit this observation for any number of players.</p>
+
+<h3>Write the proof</h3>
+<p>We prove by induction on \(n\ge 1\) that every tournament on \(n\) players has such a line. A single player works because there is no adjacent pair to check.</p>
+<p>Assume the claim for every tournament on \(n\) players. Given \(n+1\) players, set aside \(x\). Each pair of remaining players still has exactly one winner, so the induction hypothesis supplies a valid line \(v_1,\ldots,v_n\).</p>
+<ol>
+<li>If \(x\) beats nobody, append \(x\). In particular \(v_n\) beat \(x\).</li>
+<li>Otherwise, let \(v_j\) be the first player in the line whom \(x\) beat. Insert \(x\) immediately before \(v_j\). The new right-hand comparison works by choice of \(v_j\). If \(j=1\), there is no left neighbor. If \(j>1\), \(x\) did not beat \(v_{j-1}\). Since their game had exactly one winner, \(v_{j-1}\) beat \(x\).</li>
+</ol>
+<p>All other adjacent comparisons are unchanged. The new line contains every player exactly once, completing the induction.</p>
+<p><strong>Check the proof.</strong> Would it suffice to insert \(x\) before <em>any</em> player it beat? If \(x\) beat both \(A\) and \(B\) in the line \(A,B\), placing \(x\) before \(B\) would require \(A\) to beat \(x\). Choosing the first such player is what guarantees the left comparison.</p>
+
+<aside class="check"><strong>Try it.</strong> Suppose the tournament has \(n\) players. Prove that someone wins at least \((n-1)/2\) games.
+<details><summary>Show proof</summary><p>Each of the \(n\) players plays \(n-1\) games. This counts each game twice, so there are \(n(n-1)/2\) games and exactly as many wins. If every player had fewer than \((n-1)/2\) wins, their sum would be less than \(n(n-1)/2\), a contradiction.</p></details></aside>
+<aside class="check"><strong>Try it.</strong> Prove that if all players have different win totals, they can be ordered so that each player beat <em>everyone</em> later in the line.
+<details><summary>Show proof</summary><p>Induct on the number of players, starting with the trivial one-player line. With \(n\ge2\) players, the \(n\) distinct win totals must use all \(n\) values \(0,1,\ldots,n-1\). The player with \(n-1\) wins defeated everyone. Remove that player. Everyone else lost that game, so their win totals are unchanged and still distinct. Order the remaining players by the induction hypothesis and put the undefeated player first.</p></details></aside>
+<p>Now close the notes and write the lineup proof again. Mark the sentence that lets you apply induction, the sentence that controls the left neighbor, and the one that handles the end of the line.</p>

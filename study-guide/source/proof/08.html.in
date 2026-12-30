@@ -1,0 +1,31 @@
+<h2>Invariants and termination</h2>
+<p>Pack \(17\) pencils into boxes of \(5\). Each time you fill a box, record the number of full boxes \(q\) and the number of loose pencils \(r\). The pairs \((q,r)\) change as follows.</p>
+\[(0,17)\to(1,12)\to(2,7)\to(3,2).\]
+<p>What stays the same? Multiply the first number by \(5\) and add the second. You recover \(17\) every time.</p>
+
+<h3>Find a statement that survives one move</h3>
+<p>Suppose we have \(n\) pencils and each box holds \(d\) pencils, where \(n\ge 0\) and \(d\ge 1\) are integers. Set \(q=0\) and \(r=n\). While \(r\ge d\), replace the pair by \((q+1,r-d)\). We want to prove the procedure stops and returns integers satisfying</p>
+\[n=dq+r,\qquad q\ge 0,\qquad 0\le r\lt d.\]
+<p>An <strong>invariant</strong> is a statement that holds initially and remains true after every permitted move. Count all the pencils, both packed and loose. That suggests \(n=dq+r\). We also need \(q,r\ge 0\). The upper bound \(r\lt d\) can fail at the start, so save it for the end.</p>
+
+<h3>Prove the procedure correct</h3>
+<p><strong>Initialization.</strong> At the start \(d\cdot 0+n=n\), and both counts are nonnegative integers.</p>
+<p><strong>Preservation.</strong> Assume the invariant holds before a move. We may move only when \(r\ge d\), so \(r-d\ge 0\). The new counts remain nonnegative integers and</p>
+\[d(q+1)+(r-d)=dq+r=n.\]
+<p>By induction on the number of moves, the invariant holds at every stage we reach.</p>
+<p><strong>Termination.</strong> Every move decreases \(r\) by at least one, since \(d\ge1\). Starting from \(n\) and staying nonnegative, \(r\) can decrease this way at most \(n\) times. The procedure must stop.</p>
+<p><strong>At the exit.</strong> The move condition is false, so \(r\lt d\). Combining this with the invariant proves every required property. The final \(q\) is the quotient and \(r\) the remainder.</p>
+<p><strong>Check progress separately.</strong> A faulty move that leaves both counts unchanged would preserve our invariant forever. When \(n\ge d\), it would also run forever. The decrease in \(r\) rules that out.</p>
+
+<aside class="check">
+  <strong>Try it.</strong> Would the procedure still work if we moved only when \(r>d\)?
+  <details><summary>Show proof</summary>
+    <p>Take \(n=10\) and \(d=5\). The first move gives \((1,5)\). Since \(5>5\) is false, the procedure stops. The remainder equals the box size, violating \(r\lt d\). Allowing the move at equality gives \((2,0)\).</p>
+  </details>
+</aside>
+<aside class="check">
+  <strong>Try it.</strong> Starting with \(n\) pencils, you may fill a box of either \(3\) or \(5\) whenever enough pencils remain. Prove that packing until no move is possible always leaves at most two pencils.
+  <details><summary>Show proof</summary>
+    <p>Let \(a,b\) count full boxes of sizes \(3,5\), respectively. Initially \(a=b=0\) and \(r=n\). Either move keeps \(3a+5b+r=n\) and \(r\ge 0\), because each packed pencil leaves the loose pile. Each move decreases \(r\) by at least three, so packing stops. If \(r\ge 3\), another box of three could be filled. Thus \(0\le r\le2\) at the exit.</p>
+  </details>
+</aside>

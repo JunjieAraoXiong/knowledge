@@ -1,0 +1,27 @@
+<h2>Divisibility and congruences</h2>
+<p>A wheel has seven positions numbered \(0\) through \(6\). Start at \(0\). Moving forward by \(5\) places or by \(19\) places lands you at \(5\). The extra \(14\) steps make two full turns. What happens if you square the two step counts?</p>
+<h3>Turn the picture into an equation</h3>
+<p>Fix a positive integer \(m\). For an integer \(d\), the notation \(m\mid d\) means that \(d=mk\) for some integer \(k\). We say two integers \(a,b\) are <strong>congruent modulo \(m\)</strong> when their difference is a whole number of turns.</p>
+\[a\equiv b\pmod m \quad\Longleftrightarrow\quad m\mid(a-b).\]
+<p>Here \(19-5=7\cdot2\), so \(19\equiv5\pmod 7\). Reversing their order also works because \(-14=7(-2)\). The integer \(k\) may be negative or zero.</p>
+<p>Integer division writes any integer as \(a=mq+r\), where \(q\) counts full turns and \(0\le r<m\) is the remainder. The packing argument in lesson 08 gives this form for \(a\ge0\). For negative \(a\), add enough full turns to make \(a+tm\ge0\). Divide to obtain \(a+tm=mq+r\), then undo the added turns to get \(a=m(q-t)+r\), with the same remainder. For instance, \(-2=7(-1)+5\), so moving back two places also lands at \(5\). Two numbers with the same remainder differ by a multiple of \(m\) because their remainders cancel on subtraction.</p>
+<h3>Find the missing multiple</h3>
+<p><strong>Claim.</strong> If \(a\equiv b\pmod m\), then \(a^2\equiv b^2\pmod m\).</p>
+<p>The conclusion asks for a factor of \(m\) in \(a^2-b^2\). We already have one in \(a-b\). Can we expose \(a-b\) inside the expression we need?</p>
+<p><strong>Proof.</strong> Assume \(a\equiv b\pmod m\). Choose an integer \(k\) such that \(a-b=mk\). Factoring the difference of squares gives</p>
+\[a^2-b^2=(a-b)(a+b)=m\bigl(k(a+b)\bigr).\]
+<p>Since \(k(a+b)\) is an integer, \(m\mid(a^2-b^2)\). This proves the claim. On our wheel the difference is \(19^2-5^2=336\), exactly \(48\) turns.</p>
+<h3>What can you cancel?</h3>
+<p>On a six-position wheel, \(2\cdot4\equiv2\cdot1\pmod6\). Cancelling the \(2\) would suggest that \(4\equiv1\pmod6\), yet their difference is \(3\). Check what the equation actually gives. If \(2(a-b)=6k\), dividing both sides by \(2\) gives \(a-b=3k\). We can conclude congruence modulo \(3\).</p>
+<aside class="check">
+  <strong>Try it.</strong> Prove that adding the same integer \(c\) preserves congruence modulo \(m\). Can you also undo the addition?
+  <details><summary>Show proof</summary>
+    <p>The difference \((a+c)-(b+c)\) equals \(a-b\). If either difference is \(mk\) for some integer \(k\), the other is the same multiple. The implication works in both directions.</p>
+  </details>
+</aside>
+<aside class="check">
+  <strong>Try it.</strong> Prove or disprove the converse of the claim about squares. Start with the seven-position wheel.
+  <details><summary>Show proof</summary>
+    <p>Try numbers that differ only in sign. The squares of \(1\) and \(-1\) are equal, so their difference is \(0=7\cdot0\). But \(1-(-1)=2\) is not divisible by \(7\). This single example disproves the converse.</p>
+  </details>
+</aside>

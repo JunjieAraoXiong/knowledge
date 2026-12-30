@@ -1,0 +1,32 @@
+<h2>Ordinary induction</h2>
+<p>A sandwich shop offers two toppings, tomato and onion. You can order neither, either one, or both. That makes four orders. When the shop adds a third topping, how can you count the new orders without listing them?</p>
+
+<h3>Look for a step you can repeat</h3>
+<p>Each old order gives two choices. Keep it as it was or add the new topping. Every new order comes from exactly one old order, which you can recover by removing the new topping if it is present. So the number doubles.</p>
+<p>A choice of toppings is a subset of the available toppings. Write \(P(n)\) for the statement “Every set of \(n\) elements has exactly \(2^n\) subsets.” We want \(P(n)\) for all integers \(n\ge 0\).</p>
+<p><strong>Ordinary induction</strong> has two jobs. Establish \(P(0)\). Then prove \(P(k)\Rightarrow P(k+1)\) for an arbitrary integer \(k\ge 0\). Starting at zero, we can apply the step once to reach \(1\), twice to reach \(2\), and \(n\) times to reach any particular \(n\).</p>
+
+<h3>Write the proof</h3>
+<p><strong>Base case.</strong> The empty set has exactly one subset, the empty set itself. Since \(2^0=1\), \(P(0)\) holds.</p>
+<p><strong>Induction hypothesis.</strong> Fix an integer \(k\ge 0\) and assume every set with \(k\) elements has \(2^k\) subsets.</p>
+<p><strong>Target.</strong> Take any set \(S\) with \(k+1\) elements. We need exactly \(2^{k+1}\) subsets of \(S\).</p>
+<p>Choose \(x\in S\) and remove it to form a set \(T\) of size \(k\). By the hypothesis, \(T\) has \(2^k\) subsets. Split the subsets of \(S\) into two groups.</p>
+<ul>
+  <li>Those missing \(x\) are precisely the subsets of \(T\).</li>
+  <li>Those containing \(x\) pair up with the subsets of \(T\). Add \(x\) to go one way and remove it to go back.</li>
+</ul>
+<p>These groups cover every subset and have no overlap. Their total is \(2^k+2^k=2^{k+1}\). This proves the step, so the claim follows by induction.</p>
+<p><strong>Check the starting point.</strong> The step alone can carry a false claim forward. Doubling would also carry \(3\cdot 2^k\) to \(3\cdot 2^{k+1}\). The empty set rules out that starting count.</p>
+
+<aside class="check">
+  <strong>Try it.</strong> Prove that \(n\) switches with three settings each have \(3^n\) possible configurations. Every switch can be set independently.
+  <details><summary>Show proof</summary>
+    <p>With zero switches there is one empty configuration, equal to \(3^0\). Suppose \(k\) switches have \(3^k\) configurations. Each extends in three ways according to the last switch. Each extension has a unique first \(k\) settings and a unique last setting. This counts all \(3\cdot 3^k=3^{k+1}\) configurations exactly once, completing the induction.</p>
+  </details>
+</aside>
+<aside class="check">
+  <strong>Try it.</strong> A friend counts only nonempty subsets. Why does doubling fail? Prove the count is \(2^n-1\).
+  <details><summary>Show proof</summary>
+    <p>Doubling the old nonempty choices misses the new singleton \(\{x\}\). At \(n=0\) the count is \(0=2^0-1\). Assume the count is \(2^k-1\) for every set of size \(k\). After adding \(x\), take each old nonempty subset with or without \(x\), then add the singleton. This gives \(2(2^k-1)+1=2^{k+1}-1\), as required.</p>
+  </details>
+</aside>

@@ -1,0 +1,23 @@
+<h2>Degrees and double counting</h2>
+<p>Five students each say they shook hands with exactly three others in the group. Could all five reports be correct? Before trying to draw the handshakes, ask how many reports a single handshake contributes.</p>
+<h3>Build a graph</h3>
+<p>Represent each student by a dot called a <strong>vertex</strong>. Join two dots by an <strong>edge</strong> if those students shook hands. A graph \(G=(V,E)\) consists of a set \(V\) of vertices and a set \(E\) of edges. Here both sets are finite and each edge is an unordered pair of distinct vertices. We record a pair just once, even if the students shook hands repeatedly.</p>
+<p>Vertices joined by an edge are <strong>neighbors</strong>. The <strong>degree</strong> \(\deg(v)\) of a vertex \(v\) is its number of neighbors. For example, with students \(A,B,C\) and edges \(\{A,B\}\) and \(\{B,C\}\), the degrees are \(1,2,1\). Their sum is \(4\), twice the edge count.</p>
+<h3>Count the endpoints in two ways</h3>
+<p>The notation \(|E|\) means the number of edges. The sum below adds the degree of every vertex once. The identity is called the <strong>handshake lemma</strong>.</p>
+\[\sum_{v\in V}\deg(v)=2|E|.\]
+<p><strong>Proof.</strong> On each edge, put a mark beside each of its two endpoints. Every edge carries two marks, giving \(2|E|\) marks in total. Now group the same marks by vertex. At \(v\), each neighbor contributes exactly one mark, so there are \(\deg(v)\) marks. Every mark belongs to exactly one of these groups. Both counts give the total number of marks, proving the identity.</p>
+<p>The five reports would give a degree sum of \(5\cdot3=15\). The lemma makes that sum even, so the reports are impossible.</p>
+<p>An even total alone cannot certify that a list of degrees is possible. On three vertices the list \(2,2,0\) sums to four. But a vertex of degree two must touch both other vertices, leaving no way for one of them to have degree zero.</p>
+<aside class="check">
+  <strong>Try it.</strong> Prove that the number of vertices of odd degree is even.
+  <details><summary>Show proof</summary>
+    <p>Write each odd degree as \(2k+1\) and each even degree as \(2k\), allowing different values of \(k\). If there are \(r\) odd degrees, summing gives an even number plus \(r\). The handshake lemma makes the whole sum even. Subtracting its even part shows that \(r\) is even.</p>
+  </details>
+</aside>
+<aside class="check">
+  <strong>Try it.</strong> Show that in every graph of this kind with \(n\ge 2\) vertices, two vertices have the same degree.
+  <details><summary>Show proof</summary>
+    <p>The possible degrees range from \(0\) to \(n-1\). If a vertex has degree \(n-1\), it touches everyone else, ruling out degree zero. Otherwise \(n-1\) is absent. Either way, at most \(n-1\) degree values are available for \(n\) vertices. The pigeonhole principle forces a repeat.</p>
+  </details>
+</aside>

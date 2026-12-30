@@ -7,10 +7,14 @@
   const course=window.studyCourses?.find(c=>c.slug===slug);
   const back=document.querySelector('.guide-bar a');
   if(course && back){
-    back.href='../index.html#course-'+course.slug;
-    back.textContent='← '+course.code;
+    if(back.getAttribute('href')==='proof.html'){
+      back.search='?course='+course.slug;
+    }else{
+      back.href='../index.html#course-'+course.slug;
+      back.textContent='← '+course.code;
+    }
     for(const link of document.querySelectorAll('main a[href]')){
-      if(/^(?:\d{2}|proofs-[0-8M]|proof-practice)\.html(?:#|$)/.test(link.getAttribute('href'))){
+      if(/^(?:\d{2}|proofs-[0-8M]|proof(?:-practice|-\d{2})?)\.html(?:#|$)/.test(link.getAttribute('href'))){
         link.search='?course='+course.slug;
       }
     }

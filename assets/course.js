@@ -107,6 +107,12 @@
     if(web.length)routes.set(key,web);
     return {...entry,key,groups,num:String(i+1).padStart(2,'0')};
   });
+  // Proof has its own static contents page. Keep permanent subject numbers unchanged.
+  if(window.proofGroups)subjects.unshift({
+    slug:'proof',key:'path-proof',num:'00',title:'Proof',question:'Proof writing for Math 55 and CS 70.',
+    terms:'math55 cs70',
+    url:'study-guide/proof.html',groups:window.proofGroups
+  });
   const subjectFor=key=>subjects.find(s=>s.key===key);
   const chapter = chapters.find(c=>location.pathname.endsWith('/'+c.file));
   const defaultReader = chapter?.lessons.every(l=>l.core) ? 'foundations' : 'all';
@@ -402,7 +408,7 @@
         a.lastChild.textContent=l.title;
         li.append(a);
         row.querySelector('ol').append(li);
-        return {a,l,corpus:fold([topic.title,l.id,l.title,l.covers].join(' '))};
+        return {a,l,corpus:fold([topic.title,topic.url && topic.question,topic.terms,l.id,l.title,l.covers].join(' '))};
       });
       const insertAt={information:5,'high-dimensional-probability':11}[topic.slug] || 1;
       const before=groups.find(g=>+g.c.num===insertAt);
@@ -420,7 +426,7 @@
       filter.textContent=path()==='all'?'AI lessons':'All lessons';
       $('#outline-content h1').textContent=subjectFor(path())?.title || paths[path()]?.title || 'Lessons';
       for(const {row,c,heading,entries} of groups){
-        heading.href=c.key?'../index.html#'+c.key:folderHash(c);
+        heading.href=c.url?'../'+c.url:c.key?'../index.html#'+c.key:folderHash(c);
         let found=false;
         for(const {a,l,corpus} of entries) {
           const match=number ? +number[1]===+l.id

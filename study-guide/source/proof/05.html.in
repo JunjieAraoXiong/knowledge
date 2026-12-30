@@ -1,0 +1,33 @@
+<h2>Sets, functions and equalities</h2>
+<p>Two clubs each send a list of student ID numbers. If the same number appears on both lists, must one student belong to both clubs? The answer depends on whether two students can share an ID.</p>
+
+<h3>Write down what membership means</h3>
+<p>A <strong>set</strong> is a collection whose members matter regardless of order or repetition. Braces list its members. For example, \(\{4,7\}=\{7,4,4\}\) and \(\{4\}\) has just one member.</p>
+<p>Let \(X\) be the set of students and \(Y\) the set of possible IDs. A function \(f\colon X\to Y\) assigns each student \(x\in X\) exactly one ID \(f(x)\). The symbol \(\in\) means “belongs to.”</p>
+<ul>
+  <li><strong>Injective.</strong> Equal outputs force equal inputs. If \(f(a)=f(b)\), then \(a=b\).</li>
+  <li><strong>Surjective.</strong> Every \(y\in Y\) is assigned to at least one student. To prove this, take an arbitrary \(y\) and find an input that gives it.</li>
+  <li><strong>Bijective.</strong> Both properties hold. Each possible ID belongs to exactly one student.</li>
+</ul>
+<p>Write \(A\subseteq X\) to say that every member of club \(A\) is a student. The <em>image</em> \(f(A)\) consists of the IDs of its members. So \(y\in f(A)\) means there exists some \(a\in A\) with \(f(a)=y\). The intersection \(A\cap B\) contains exactly the students in both clubs.</p>
+
+<h3>Follow one ID in each direction</h3>
+<p><strong>Claim.</strong> If \(f\) is injective and \(A,B\subseteq X\), then</p>
+\[f(A\cap B)=f(A)\cap f(B).\]
+<p>Two sets are equal when each is a subset of the other. To prove \(S\subseteq T\), take an arbitrary element of \(S\) and show it belongs to \(T\).</p>
+<p><strong>Left to right.</strong> Take \(y\in f(A\cap B)\). Some \(x\in A\cap B\) satisfies \(f(x)=y\). This same \(x\) belongs to \(A\) and to \(B\), so \(y\in f(A)\cap f(B)\).</p>
+<p><strong>Right to left.</strong> Take \(y\in f(A)\cap f(B)\). We get \(a\in A\) and \(b\in B\) with \(f(a)=y=f(b)\). Injectivity gives \(a=b\). Thus \(a\in A\cap B\), so \(y\in f(A\cap B)\). The two inclusions prove equality.</p>
+<p><strong>Watch the witnesses.</strong> Naming both students \(x\) at the start of the second direction assumes they coincide. Give them separate names until you prove they agree.</p>
+
+<aside class="check">
+  <strong>Try it.</strong> Find two clubs for which the equality fails when students can share an ID.
+  <details><summary>Show proof</summary>
+    <p>Let \(A=\{a\}\) and \(B=\{b\}\) with \(a\ne b\). Assign both students ID \(7\). Then \(A\cap B\) is empty, so its image is empty. Both ID lists contain \(7\), giving \(f(A)\cap f(B)=\{7\}\).</p>
+  </details>
+</aside>
+<aside class="check">
+  <strong>Try it.</strong> Prove that \(f(n)=2n\) is a bijection from the integers to the even integers.
+  <details><summary>Show proof</summary>
+    <p>Every output is even. If \(2a=2b\), division by \(2\) gives \(a=b\), proving injectivity. Take any even integer \(y\). By definition \(y=2k\) for some integer \(k\). Thus \(f(k)=y\), proving surjectivity. Both properties hold.</p>
+  </details>
+</aside>

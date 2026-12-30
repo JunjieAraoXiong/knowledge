@@ -1,0 +1,36 @@
+<h2>Strong induction and the smallest counterexample</h2>
+<p>A post office sells stamps worth \(4\) and \(5\) cents. Can you make every whole number of cents from \(12\) onward? You can make \(12\) with three \(4\)-cent stamps. Getting from \(12\) to \(13\) by adding one stamp would require a \(1\)-cent stamp.</p>
+
+<h3>Choose how far to step back</h3>
+<p>To make a target \(n\), set aside one \(4\)-cent stamp. You now need a way to make \(n-4\). This works once \(n-4\ge 12\), so \(n=16\) is the first target the step can handle.</p>
+<p>In <strong>strong induction</strong> we may assume the claim for every earlier integer in the stated range when proving the next case. Here we can use \(n-4\) even though it lies several steps back.</p>
+
+<h3>Prove the stamp claim</h3>
+<p>Let \(P(n)\) mean \(n=4a+5b\) for some nonnegative integers \(a,b\). These are the numbers of stamps of each kind.</p>
+<p><strong>Base cases.</strong> Cover all targets before the step starts.</p>
+\[\begin{aligned}
+12&=4+4+4\\
+13&=4+4+5\\
+14&=4+5+5\\
+15&=5+5+5
+\end{aligned}\]
+<p><strong>Step.</strong> Fix an integer \(n\ge 16\) and assume \(P(m)\) for every integer \(12\le m\lt n\). Since \(12\le n-4\lt n\), the hypothesis gives \(n-4=4a+5b\). Adding \(4\) yields</p>
+\[n=4(a+1)+5b.\]
+<p>Both counts are nonnegative integers. This proves \(P(n)\), completing the induction.</p>
+<p><strong>Check for a gap.</strong> If you verify only \(12\), adding \(4\) repeatedly reaches \(16,20,24,\ldots\). To reach \(13\) by that rule you would need \(9\), outside the range of your hypothesis.</p>
+
+<h3>Why can we assume all earlier cases?</h3>
+<p>The <strong>well-ordering principle</strong> says every nonempty set of nonnegative integers has a least member. Suppose some amount from \(12\) onward fails. Choose the smallest failure \(s\). The base cases force \(s\ge 16\). Then \(s-4\) lies in range and succeeds by minimality. Adding a stamp makes \(s\), a contradiction. This reasoning explains why a first failure is impossible.</p>
+
+<aside class="check">
+  <strong>Try it.</strong> With \(3\)- and \(7\)-cent stamps, prove every integer amount from \(12\) onward is possible.
+  <details><summary>Show proof</summary>
+    <p>The first three amounts are \(12=4\cdot3\), \(13=2\cdot3+7\), and \(14=2\cdot7\). Fix \(n\ge 15\) and assume all amounts from \(12\) through \(n-1\) are possible. Then \(n-3\) is possible. Add one \(3\)-cent stamp to make \(n\). Strong induction proves the claim.</p>
+  </details>
+</aside>
+<aside class="check">
+  <strong>Try it.</strong> Start a list with \(a_0=1\) and \(a_1=2\). For \(n\ge 2\), set \(a_n=a_{n-1}+a_{n-2}\). Use a smallest counterexample to prove every term is positive.
+  <details><summary>Show proof</summary>
+    <p>If a term is zero or negative, choose the smallest index \(s\) where this happens. Since the first two terms are positive, \(s\ge 2\). Both earlier terms \(a_{s-1}\) and \(a_{s-2}\) are positive by minimality. Their sum is positive, contradicting the choice of \(s\).</p>
+  </details>
+</aside>

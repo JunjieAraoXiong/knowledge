@@ -304,7 +304,7 @@ main>section.view>h2+p,#order-intro {max-width:var(--measure);margin-inline:auto
 <div class="wrap"><nav class="side" aria-label="Proof lab"><a class="crs" href="index.html">Lessons</a><details open><summary>Proof lab: choose a proof</summary><div class="lt"><a href="#start" style="color:inherit;text-decoration:none">Proof lab</a></div><ol id="lab-picker"></ol><p class="grp">Plan your study</p><ol><li><a href="#order"><b></b><span>Study order</span></a></li><li><a href="#before"><b></b><span>Before you start</span></a></li><li><a href="#ready"><b></b><span>Visuals by others</span></a></li><li><a href="#build"><b></b><span>Build your own</span></a></li><li><a href="#limits"><b></b><span>Sources and limits</span></a></li></ol></details></nav>
 <main id="main-content">
 <section class="view" id="start"><h1>Proof lab</h1>
-<p class="lab-intro">Follow the steps from measure theory to prediction, or choose a proof to explore.</p>
+<p class="lab-intro">Learning to write proofs? Start with <a href="../study-guide/proof.html" data-local>Proof</a> for Math 55 and CS 70. <span>Here you can explore proofs from measure theory to prediction.</span></p>
 <table class="map" aria-label="Proofs in study order"><tbody id="lab-table"></tbody></table>
 <div class="proof-options"><details class="lab-help"><summary>Study order, reading tips and resources</summary>
 <nav class="lab-resources" aria-label="Proof resources">
@@ -8195,7 +8195,7 @@ labPlaces.directory = (route, current) => {
   const list = core ? coreProofs : TEXT;
   if (list === directory) return;
   directory = list;
-  document.querySelector('.lab-intro').textContent = core
+  document.querySelector('.lab-intro span').textContent = core
     ? 'Choose a proof to see how measure theory leads to the best prediction under squared loss.'
     : 'Choose a proof to work through an example or jump straight to the interactive steps.';
   const toggle = document.querySelector('.lab-switch');

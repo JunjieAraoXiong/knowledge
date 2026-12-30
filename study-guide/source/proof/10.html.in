@@ -1,0 +1,27 @@
+<h2>Bijections and the pigeonhole principle</h2>
+<p>Three switches control three lights. A setting such as \(101\) turns on the first and third lights. Can nine people each choose a different set of lights to turn on?</p>
+<h3>Count the same choices in a simpler form</h3>
+<p>In lesson 06 we counted subsets by induction. Here we’ll prove the same result by matching subsets with strings of zeros and ones.</p>
+<p>There are two choices for the first switch. Each choice branches into two choices for the second switch, giving four pairs. Each pair has two possible endings. That gives \(2\cdot2\cdot2=8\) strings. We can count the sets of lights this way if we prove that each set corresponds to exactly one string.</p>
+<p><strong>Claim.</strong> A set of \(n\) distinct lights has \(2^n\) subsets, including the empty set.</p>
+<p><strong>Proof.</strong> Number the lights from \(1\) to \(n\). For each subset \(S\), write a string of \(n\) digits. Put a \(1\) in position \(i\) if \(i\in S\) and a \(0\) otherwise.</p>
+<ol>
+  <li><strong>Injective.</strong> Two different subsets disagree about some light. Their strings differ in that position.</li>
+  <li><strong>Surjective.</strong> Given any string of \(n\) zeros and ones, collect the positions containing \(1\). The subset you obtain produces exactly that string.</li>
+</ol>
+<p>This is a bijection, so the two finite collections have the same size. There is one empty string of length zero. Each extra digit doubles the count because every shorter string has two extensions and each extension has just one prefix of that shorter length. After \(n\) doublings we have \(2^n\) strings, hence \(2^n\) subsets.</p>
+<h3>When a repeat is unavoidable</h3>
+<p>Imagine a box for each possible setting. If every box held at most one name, the eight boxes could hold at most eight names. Nine people must therefore include two who chose the same setting. This is the <strong>pigeonhole principle</strong>. Placing more than \(k\) objects into \(k\) boxes forces some box to contain at least two objects.</p>
+<p>Be careful about what a box represents. Grouping people by the <em>number</em> of lights on would put \(101\) and \(110\) together. A match in those boxes proves only that the counts agree.</p>
+<aside class="check">
+  <strong>Try it.</strong> How many subsets of five lights contain light \(2\)? Give a bijection.
+  <details><summary>Show proof</summary>
+    <p>Remove light \(2\) from each such subset. The result is a subset of the other four lights. Adding light \(2\) back reverses this rule in both directions, so we have a bijection. The count is \(2^4=16\).</p>
+  </details>
+</aside>
+<aside class="check">
+  <strong>Try it.</strong> Show that among any eight distinct integers, two have a difference divisible by \(7\).
+  <details><summary>Show proof</summary>
+    <p>Group the integers by their remainders on division by \(7\). There are seven boxes, numbered \(0\) through \(6\). Two integers land in the same box, so they have the form \(7s+r\) and \(7t+r\). Their difference is \(7(s-t)\), a multiple of \(7\).</p>
+  </details>
+</aside>

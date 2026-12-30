@@ -1,0 +1,31 @@
+<h2>Induction on trees</h2>
+<p>Connect six cabins with trails. Every cabin must be reachable from every other, and the network must contain no cycle. A chain uses five trails. So does a central cabin linked to each of the other five. Must every layout use exactly five?</p>
+<h3>What can we safely remove?</h3>
+<p>Use a finite graph with cabins as vertices and trails as edges. A <strong>path</strong> is a sequence of distinct vertices with an edge between consecutive vertices. A graph is <strong>connected</strong> if every two distinct vertices have a path between them. A <strong>cycle</strong> follows a path of at least three vertices and takes an extra edge back to its start.</p>
+<p>A <strong>tree</strong> is a connected graph with at least one vertex and no cycle. Removing the central cabin would leave five isolated cabins. For induction we need a smaller tree. Could we always remove a <strong>leaf</strong>, a vertex of degree one?</p>
+<h3>Look at a longest path</h3>
+<p><strong>Lemma.</strong> Every tree with at least two vertices has at least two leaves.</p>
+<p><strong>Proof.</strong> The graph is finite, so choose a path with as many vertices as possible. Connectivity guarantees at least one edge, so this path has distinct endpoints. Its first vertex is adjacent to its second. Consider any additional neighbor of the first vertex.</p>
+<ol>
+  <li>A neighbor outside the path would extend it by one vertex, contradicting maximal length.</li>
+  <li>A neighbor farther along the path would close a cycle with the intervening path, contradicting the tree definition.</li>
+</ol>
+<p>The first vertex therefore has degree one. Reading the same path backward gives the second leaf at the other end.</p>
+<h3>Prove the edge count</h3>
+<p><strong>Claim.</strong> Every tree with \(n\ge 1\) vertices has \(n-1\) edges.</p>
+<p><strong>Base case.</strong> A single vertex has zero edges, as required.</p>
+<p><strong>Inductive step.</strong> Assume every tree on \(k\) vertices has \(k-1\) edges, for a fixed \(k\ge 1\). Take any tree on \(k+1\) vertices. Remove a leaf, guaranteed by the lemma, and its single edge.</p>
+<p>Deletion cannot create a cycle. Any two remaining vertices had a path between them. That path could never use the leaf as an interior vertex because entering and leaving would require two distinct neighbors. The path survives, so the remaining graph is connected.</p>
+<p>We have a tree on \(k\) vertices. The hypothesis gives \(k-1\) edges. Restoring the leaf adds one edge, giving \(k=(k+1)-1\). This completes the induction.</p>
+<aside class="check">
+  <strong>Try it.</strong> Does having \(n-1\) edges alone guarantee a tree? Try four vertices.
+  <details><summary>Show proof</summary>
+    <p>Join three vertices in a triangle and leave the fourth isolated. There are \(3=4-1\) edges, yet the triangle is a cycle and the isolated vertex prevents connectivity. This disproves the converse.</p>
+  </details>
+</aside>
+<aside class="check">
+  <strong>Try it.</strong> A tree has eight vertices, each of degree one or three. How many leaves does it have?
+  <details><summary>Show proof</summary>
+    <p>The tree has seven edges, so the degree sum is \(14\). If \(x\) vertices are leaves, the other \(8-x\) have degree three. Thus \(x+3(8-x)=14\), giving \(24-2x=14\) and \(x=5\) leaves.</p>
+  </details>
+</aside>

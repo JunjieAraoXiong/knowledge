@@ -365,7 +365,7 @@ window.createCourseLibrary = function({
     return link;
   }
   function subjectLink(s){
-    const a=entry('#'+s.key,s.num,s.title,s.question);
+    const a=entry(s.url?localUrl(s.url):'#'+s.key,s.num,s.title,s.question);
     a.dataset.subject=s.slug;
     a.setAttribute('aria-label',s.title);
     a.setAttribute('aria-description',s.question);
@@ -431,6 +431,24 @@ window.createCourseLibrary = function({
     const research=place==='#foundations';
     picker.hidden=searching || !(topic&&!chapter || place==='#topics');
     if(course){
+      if(course.proof){
+        const path=subjects.find(s=>s.slug==='proof');
+        if(path){
+          if(!searching || matches(path.title,path.question,course.slug)){
+            const link=makeLink(localUrl(path.url)+'?course='+course.slug,'Proof','shared-path');
+            link.append(part('span',null,'Math 55 and CS 70 →'));
+            add('Shared path',[link]);
+          }
+          if(searching){
+            const lessons=path.groups.flatMap(g=>g.rows.filter(l=>lessonMatches(l,g.title)));
+            add('Proof lessons',lessons.map(l=>{
+              const a=lessonLink(l);
+              a.search='?course='+course.slug;
+              return a;
+            }));
+          }
+        }
+      }
       const notes=course.notes.map(([id,title,url,covers])=>({id,title,url,covers}));
       add('Related notes',notes.filter(l=>lessonMatches(l)).map(l=>{
         const a=lessonLink(l);
@@ -464,7 +482,7 @@ window.createCourseLibrary = function({
         const courseLinks=courses.filter(c=>!searching || matches(c.code,c.slug,c.title,...c.planned))
           .map(c=>entry('#course-'+c.slug,c.code,c.title,'','course'));
         add('courses',courseLinks,searching||place==='#courses');
-        add('subjects',subjects.filter(s=>!searching || (!number&&!partNo&&matches(s.title,s.question,s.num))).map(subjectLink),searching||place==='#subjects');
+        add('subjects',subjects.filter(s=>!searching || (!number&&!partNo&&matches(s.title,s.question,s.num,s.terms))).map(subjectLink),searching||place==='#subjects');
         const pathsList=[];
         for(const [i,[key,p]] of Object.entries(paths).entries()){
           if(!searching||(!number&&!partNo&&matches(key,p.title,p.question))){
@@ -502,6 +520,10 @@ window.createCourseLibrary = function({
 
   function restore(info){
     const hash=location.hash;
+    if(hash==='#path-proof'){
+      location.replace(localUrl('study-guide/proof.html'));
+      return;
+    }
     const guide=home && ['#study-guide','#stochastic-calculus','#area-demo','#proof-lab'].includes(hash);
     const outline=isOutline();
     shell.hidden=guide||outline;

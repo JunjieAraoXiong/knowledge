@@ -1,0 +1,18 @@
+<h2>Proving a probability by pairing outcomes</h2>
+<p>Shuffle five cards, three red and two blue. You turn over the first two cards. What is the probability that their colors differ?</p>
+<p>Our first job is to decide what gets counted. If we record only the colors, the outcomes are red–red, red–blue, blue–red and blue–blue. Giving each of these four outcomes probability \(1/4\) would assume something the shuffle never promised.</p>
+
+<h3>Count equally likely outcomes</h3>
+<p>Label the cards \(R_1,R_2,R_3,B_1,B_2\). In a uniform shuffle, each ordering of the five distinct cards is equally likely. Each ordered pair of distinct first cards has exactly \(3\cdot 2\cdot 1=6\) possible endings. That gives all \(5\cdot4=20\) ordered pairs the same probability.</p>
+<p>The <strong>sample space</strong> \(\Omega\) is the set of all possible outcomes. An <strong>event</strong> is a subset of this space. Write \(|\Omega|\) for the number of outcomes. If \(\Omega\) is finite and each outcome has the same chance, each gets probability \(1/|\Omega|\) because their probabilities sum to one. Adding over an event \(A\) gives</p>
+\[\Pr(A)=\frac{|A|}{|\Omega|}.\]
+<p>There are \(3\cdot2=6\) red–blue pairs. Swapping the two positions gives a bijection from red–blue pairs to blue–red pairs because swapping twice restores the original. The two events are disjoint, meaning they have no outcome in common. Adding their counts gives a probability of \((6+6)/20=3/5\).</p>
+
+<h3>Use symmetry when counting looks hard</h3>
+<p>Consider \(n\) coin tosses, with \(n\ge1\), where each of the \(2^n\) sequences is equally likely. Prove that the number of heads is odd with probability \(1/2\). How can you turn an odd count into an even count and still recover the original sequence?</p>
+<p><strong>Proof.</strong> Flip the first result, leaving the others unchanged. The number of heads changes by exactly one, so its parity switches. Applying the same operation again recovers the original sequence. This pairs every odd sequence with exactly one even sequence. Together they exhaust the sample space, so each group contains half of the equally likely outcomes.</p>
+<p>Flipping <em>every</em> result can fail. With two tosses, \(HH\) turns into \(TT\), and both counts are even.</p>
+<aside class="check"><strong>Try it.</strong> In the card problem you learn the first card was red. What is the probability that the colors differ now?
+<details><summary>Show proof</summary><p>Restrict the list of ordered pairs to those beginning with red. There are \(3\cdot4=12\) such pairs and they are still equally likely within this list. Exactly \(3\cdot2=6\) end with blue. The probability given the information is \(6/12=1/2\).</p></details></aside>
+<aside class="check"><strong>Try it.</strong> For which positive integers \(n\) does flipping every toss switch the parity of the heads count? Prove both directions.
+<details><summary>Show proof</summary><p>If there are \(h\) heads, the new count is \(n-h\). The difference is \(n-2h\), which has the same parity as \(n\). Odd \(n\) gives an odd change and switches parity. Conversely, if parity switches, the change must be odd, which forces \(n\) to be odd.</p></details></aside>

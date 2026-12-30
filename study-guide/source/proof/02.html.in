@@ -1,0 +1,21 @@
+<h2>Direct proofs from definitions</h2>
+<p>Place seven counters in pairs. One is left over. Do the same with eleven counters and you get another leftover. Together those two make a final pair. How can we write this argument so it covers <em>every</em> pair of odd integers, including negative ones?</p>
+<h3>Translate the words</h3>
+<p>An integer is <strong>even</strong> if it equals \(2k\) for some integer \(k\). It is <strong>odd</strong> if it equals \(2k+1\) for some integer \(k\). For instance, \(-5=2(-3)+1\). Division by \(2\) gives exactly one remainder, either \(0\) or \(1\). These two possibilities are called the integer’s <strong>parity</strong>.</p>
+<p>A <strong>direct proof</strong> starts with the hypotheses and derives the conclusion. Before writing the proof, translate the conclusion too. To show that \(a+b\) is even, we need to find an integer \(t\) with \(a+b=2t\). A specific choice that makes an existence claim true is called a <strong>witness</strong>.</p>
+<h3>Collect the pairs</h3>
+<p><strong>Claim.</strong> The sum of any two odd integers is even.</p>
+<p><strong>Proof.</strong> Let \(a\) and \(b\) be arbitrary odd integers. By the definition of odd, there are integers \(r\) and \(s\) such that \(a=2r+1\) and \(b=2s+1\). Adding gives</p>
+\[a+b=2r+2s+2=2(r+s+1).\]
+<p>The sum \(r+s+1\) is an integer because adding integers gives an integer. Take \(t=r+s+1\). We have \(a+b=2t\), so \(a+b\) is even.</p>
+<p>Writing both numbers as \(2r+1\) would force \(a=b\). Separate letters let the two numbers vary independently. They can still be equal.</p>
+<h3>Recognize the same goal in new notation</h3>
+<p>For integers \(d\) and \(x\), write \(d\mid x\) if \(x=dk\) for some integer \(k\). Read this as “\(d\) divides \(x\).” Evenness is the special case \(2\mid x\). To prove \(d\mid x\), bring out the factor \(d\) and explain why the remaining factor is an integer.</p>
+<aside class="check">
+  <strong>Try it.</strong> Prove that the square of an odd integer is odd. Identify the witness.
+  <details><summary>Show proof</summary><p>Let \(n=2k+1\) for an integer \(k\). Then \(n^2=4k^2+4k+1=2(2k^2+2k)+1\). The witness \(2k^2+2k\) is an integer, so \(n^2\) is odd.</p></details>
+</aside>
+<aside class="check">
+  <strong>Try it.</strong> Let \(a,b\) be integers. If \(5\mid a\) and \(5\mid b\), prove that \(5\mid(3a-2b)\).
+  <details><summary>Show proof</summary><p>Write \(a=5r\) and \(b=5s\) for integers \(r,s\). Substitution gives \(3a-2b=15r-10s=5(3r-2s)\). Since \(3r-2s\) is an integer, the definition of divisibility gives the result.</p></details>
+</aside>
